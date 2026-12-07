@@ -108,6 +108,7 @@ namespace ModularCafe
         [SerializeField] private GameObject floorPanel;
         [SerializeField] private GameObject roofPanel;
         [SerializeField] private GameObject roofLightPanel;
+        [SerializeField] private GameObject roofLedLightPanel;
 
         [Header("Outside Corner Parts (Fence)")]
         [SerializeField] private GameObject outsideBackRightCorner;
@@ -395,6 +396,11 @@ namespace ModularCafe
         public void SetRoofLightPanel(GameObject roofLightPrefab)
         {
             roofLightPanel = roofLightPrefab;
+        }
+
+        public void SetRoofLedLightPanel(GameObject roofLedLightPrefab)
+        {
+            roofLedLightPanel = roofLedLightPrefab;
         }
 
         public void SetCafeSignAssets(GameObject lettersPrefab, GameObject iconPrefab, Material signMaterial)
@@ -732,17 +738,37 @@ namespace ModularCafe
                 }
             }
 
-            // 7a. Hanging roof lights (every other 1m tile, centered on roof tiles, skipping back-left & front-left obstacles)
-            if (generateRoof && generateRoofLights && roofLightPanel != null)
+            // 7a. Hanging roof lights + LED downlights in between (same 0.5m X/Z offset pattern, skipping back-left & front-left obstacles)
+            if (generateRoof && generateRoofLights && (roofLightPanel != null || roofLedLightPanel != null))
             {
                 Transform lightsGroup = CreateGroup("Roof_Lights", root);
-                for (int x = 1; x < Width - 1; x += 2)
+                if (roofLightPanel != null)
                 {
-                    for (int z = 1; z < Length - 1; z += 2)
+                    for (int x = 1; x < Width - 1; x += 2)
                     {
-                        if (IsRoofLightBlocked(x, z)) continue;
-                        GameObject lightInst = SpawnPart(roofLightPanel, lightsGroup, new Vector3(-x, 0f, z), $"roof_light_MOD_{x:00}_{z:00}");
-                        SetLightsEnabled(lightInst, roofLightsOn);
+                        if (x + 0.5f >= Width - 1f) continue;
+                        for (int z = 3; z < Length - 1; z += 2)
+                        {
+                            if (z + 0.5f >= Length - 1f) continue;
+                            if (IsRoofLightBlocked(x, z)) continue;
+                            GameObject lightInst = SpawnPart(roofLightPanel, lightsGroup, new Vector3(-x - 0.5f, 0f, z + 0.5f), $"roof_hanginglight_MOD_{x:00}_{z:00}");
+                            SetLightsEnabled(lightInst, roofLightsOn);
+                        }
+                    }
+                }
+
+                if (roofLedLightPanel != null)
+                {
+                    for (int x = 2; x < Width - 1; x += 2)
+                    {
+                        if (x + 0.5f >= Width - 1f) continue;
+                        for (int z = 0; z < Length - 1; z += 2)
+                        {
+                            if (z + 0.5f >= Length - 1f) continue;
+                            if (IsRoofLightBlocked(x, z)) continue;
+                            GameObject ledInst = SpawnPart(roofLedLightPanel, lightsGroup, new Vector3(-x - 0.5f, 0f, z + 0.5f), $"roof_ledlight_MOD_{x:00}_{z:00}");
+                            SetLightsEnabled(ledInst, roofLightsOn);
+                        }
                     }
                 }
             }

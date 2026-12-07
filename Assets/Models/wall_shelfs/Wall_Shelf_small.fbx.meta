@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Mat_Wall_Wood.006
     second: {fileID: 2100000, guid: c3665d80a72b42e4aa9acabd1f9f698b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wallshell_light
+    second: {fileID: 2100000, guid: 1a83732490af0204091a166c707cdf99, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -50,6 +50,7 @@ namespace ModularCafe.Editor
         private SerializedProperty floorPanelProp;
         private SerializedProperty roofPanelProp;
         private SerializedProperty roofLightPanelProp;
+        private SerializedProperty roofLedLightPanelProp;
 
         private SerializedProperty outsideBackRightProp;
         private SerializedProperty outsideFrontRightProp;
@@ -108,6 +109,7 @@ namespace ModularCafe.Editor
             floorPanelProp = serializedObject.FindProperty("floorPanel");
             roofPanelProp = serializedObject.FindProperty("roofPanel");
             roofLightPanelProp = serializedObject.FindProperty("roofLightPanel");
+            roofLedLightPanelProp = serializedObject.FindProperty("roofLedLightPanel");
 
             outsideBackRightProp = serializedObject.FindProperty("outsideBackRightCorner");
             outsideFrontRightProp = serializedObject.FindProperty("outsideFrontRightCorner");
@@ -288,7 +290,8 @@ namespace ModularCafe.Editor
             EditorGUILayout.PropertyField(rightDoorProp);
             EditorGUILayout.PropertyField(floorPanelProp);
             EditorGUILayout.PropertyField(roofPanelProp);
-            EditorGUILayout.PropertyField(roofLightPanelProp);
+            EditorGUILayout.PropertyField(roofLightPanelProp, new GUIContent("Roof Hanging Light"));
+            EditorGUILayout.PropertyField(roofLedLightPanelProp, new GUIContent("Roof LED Light"));
             EditorGUILayout.Space(6);
             EditorGUILayout.PropertyField(outsideBackRightProp);
             EditorGUILayout.PropertyField(outsideFrontRightProp);
@@ -339,9 +342,8 @@ namespace ModularCafe.Editor
         internal static void AutoAssignModels(ModularCafeBuilder builder)
         {
             Undo.RecordObject(builder, "Auto-Assign Cafe Models");
-            GameObject backLeftPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ModularCafe/Prefabs/back_left_corner_INSIDE.prefab");
             builder.SetParts(
-                backLeftPrefab != null ? backLeftPrefab : FindModel("back_left_corner_INSIDE"),
+                FindModel("back_left_corner_INSIDE"),
                 FindModel("back_right_corner_INSIDE"),
                 FindModel("front_left_corner_INSIDE"),
                 FindModel("front_right_corner_INSIDE"),
@@ -364,8 +366,8 @@ namespace ModularCafe.Editor
                 FindModel("right_MOD_OUTSIDE")
             );
             builder.SetBackStorage(FindModel("back_storage"));
-            GameObject roofLightPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ModularCafe/Prefabs/roof_light_MOD_INSIDE.prefab");
-            builder.SetRoofLightPanel(roofLightPrefab != null ? roofLightPrefab : FindModel("roof_light_MOD_INSIDE"));
+            builder.SetRoofLightPanel(FindModel("roof_hanginglight_MOD_INSIDE"));
+            builder.SetRoofLedLightPanel(FindModel("roof_ledlight_MOD_INSIDE"));
             Material goldMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/ModularCafe/Materials/Mat_Lightboard_Gold.mat");
             builder.SetCafeSignAssets(FindModel("fraunces_letters"), FindModel("coffee_icon_lightboard"), goldMat);
             builder.SetInsideTablePrefabs(
@@ -384,6 +386,17 @@ namespace ModularCafe.Editor
 
         private static GameObject FindModel(string assetName)
         {
+            // Prefer categorized prefabs under Assets/ModularCafe/Prefabs first
+            string[] prefabGuids = AssetDatabase.FindAssets($"{assetName} t:Prefab", new[] { "Assets/ModularCafe/Prefabs" });
+            foreach (string guid in prefabGuids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (System.IO.Path.GetFileNameWithoutExtension(path) == assetName)
+                {
+                    return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                }
+            }
+
             string[] guids = AssetDatabase.FindAssets($"{assetName} t:Model");
             foreach (string guid in guids)
             {

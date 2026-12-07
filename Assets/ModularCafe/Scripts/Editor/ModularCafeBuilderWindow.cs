@@ -421,7 +421,7 @@ namespace ModularCafe.Editor
             {
                 "backLeftCorner", "backRightCorner", "frontLeftCorner", "frontRightCorner",
                 "backPanel", "frontPanel", "frontDoor", "leftPanel", "leftMiddlePanel", "rightPanel", "rightDoor",
-                "floorPanel", "roofPanel", "roofLightPanel",
+                "floorPanel", "roofPanel", "roofLightPanel", "roofLedLightPanel",
                 "outsideBackRightCorner", "outsideFrontRightCorner",
                 "outsideBackPanel", "outsideFrontPanel", "outsideLeftPanel", "outsideRightPanel",
                 "backStorage", "lightboardLettersPrefab", "lightboardIconPrefab", "lightboardMaterial",
