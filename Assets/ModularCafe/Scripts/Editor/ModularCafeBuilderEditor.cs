@@ -1,0 +1,389 @@
+using UnityEditor;
+using UnityEngine;
+
+namespace ModularCafe.Editor
+{
+    [CustomEditor(typeof(ModularCafeBuilder))]
+    public class ModularCafeBuilderEditor : UnityEditor.Editor
+    {
+        private SerializedProperty widthProp;
+        private SerializedProperty lengthProp;
+        private SerializedProperty generateFloorProp;
+        private SerializedProperty generateRoofProp;
+        private SerializedProperty generateOutsideFenceProp;
+        private SerializedProperty generateInsideTablesProp;
+        private SerializedProperty generateOutsideTablesProp;
+        private SerializedProperty frontDoorPositionProp;
+        private SerializedProperty rightDoorPositionProp;
+        private SerializedProperty extraOutsideWidthProp;
+        private SerializedProperty extraOutsideLengthProp;
+        private SerializedProperty insideTablePrefabsProp;
+        private SerializedProperty outsideRightLineTablePrefabProp;
+        private SerializedProperty outsideTablePrefabsProp;
+        private SerializedProperty tableVariantModeProp;
+        private SerializedProperty tableRandomSeedProp;
+        private SerializedProperty tableSpacingXProp;
+        private SerializedProperty tableSpacingZProp;
+        private SerializedProperty outsideTableSpacingXProp;
+        private SerializedProperty outsideTableSpacingZProp;
+        private SerializedProperty rotateInsideTables90Prop;
+
+        private SerializedProperty backLeftProp;
+        private SerializedProperty backRightProp;
+        private SerializedProperty frontLeftProp;
+        private SerializedProperty frontRightProp;
+        private SerializedProperty backPanelProp;
+        private SerializedProperty frontPanelProp;
+        private SerializedProperty frontDoorProp;
+        private SerializedProperty leftPanelProp;
+        private SerializedProperty leftMiddlePanelProp;
+        private SerializedProperty rightPanelProp;
+        private SerializedProperty rightDoorProp;
+        private SerializedProperty floorPanelProp;
+        private SerializedProperty roofPanelProp;
+
+        private SerializedProperty outsideBackRightProp;
+        private SerializedProperty outsideFrontRightProp;
+        private SerializedProperty outsideBackPanelProp;
+        private SerializedProperty outsideFrontPanelProp;
+        private SerializedProperty outsideLeftPanelProp;
+        private SerializedProperty outsideRightPanelProp;
+
+        private void OnEnable()
+        {
+            widthProp = serializedObject.FindProperty("width");
+            lengthProp = serializedObject.FindProperty("length");
+            generateFloorProp = serializedObject.FindProperty("generateFloor");
+            generateRoofProp = serializedObject.FindProperty("generateRoof");
+            generateOutsideFenceProp = serializedObject.FindProperty("generateOutsideFence");
+            generateInsideTablesProp = serializedObject.FindProperty("generateInsideTables");
+            generateOutsideTablesProp = serializedObject.FindProperty("generateOutsideTables");
+            frontDoorPositionProp = serializedObject.FindProperty("frontDoorPosition");
+            rightDoorPositionProp = serializedObject.FindProperty("rightDoorPosition");
+            extraOutsideWidthProp = serializedObject.FindProperty("extraOutsideWidth");
+            extraOutsideLengthProp = serializedObject.FindProperty("extraOutsideLength");
+            insideTablePrefabsProp = serializedObject.FindProperty("insideTablePrefabs");
+            outsideRightLineTablePrefabProp = serializedObject.FindProperty("outsideRightLineTablePrefab");
+            outsideTablePrefabsProp = serializedObject.FindProperty("outsideTablePrefabs");
+            tableVariantModeProp = serializedObject.FindProperty("tableVariantMode");
+            tableRandomSeedProp = serializedObject.FindProperty("tableRandomSeed");
+            tableSpacingXProp = serializedObject.FindProperty("tableSpacingX");
+            tableSpacingZProp = serializedObject.FindProperty("tableSpacingZ");
+            outsideTableSpacingXProp = serializedObject.FindProperty("outsideTableSpacingX");
+            outsideTableSpacingZProp = serializedObject.FindProperty("outsideTableSpacingZ");
+            rotateInsideTables90Prop = serializedObject.FindProperty("rotateInsideTables90");
+
+            backLeftProp = serializedObject.FindProperty("backLeftCorner");
+            backRightProp = serializedObject.FindProperty("backRightCorner");
+            frontLeftProp = serializedObject.FindProperty("frontLeftCorner");
+            frontRightProp = serializedObject.FindProperty("frontRightCorner");
+            backPanelProp = serializedObject.FindProperty("backPanel");
+            frontPanelProp = serializedObject.FindProperty("frontPanel");
+            frontDoorProp = serializedObject.FindProperty("frontDoor");
+            leftPanelProp = serializedObject.FindProperty("leftPanel");
+            leftMiddlePanelProp = serializedObject.FindProperty("leftMiddlePanel");
+            rightPanelProp = serializedObject.FindProperty("rightPanel");
+            rightDoorProp = serializedObject.FindProperty("rightDoor");
+            floorPanelProp = serializedObject.FindProperty("floorPanel");
+            roofPanelProp = serializedObject.FindProperty("roofPanel");
+
+            outsideBackRightProp = serializedObject.FindProperty("outsideBackRightCorner");
+            outsideFrontRightProp = serializedObject.FindProperty("outsideFrontRightCorner");
+            outsideBackPanelProp = serializedObject.FindProperty("outsideBackPanel");
+            outsideFrontPanelProp = serializedObject.FindProperty("outsideFrontPanel");
+            outsideLeftPanelProp = serializedObject.FindProperty("outsideLeftPanel");
+            outsideRightPanelProp = serializedObject.FindProperty("outsideRightPanel");
+        }
+
+        public override void OnInspectorGUI()
+        {
+            serializedObject.Update();
+            var builder = (ModularCafeBuilder)target;
+
+            EditorGUILayout.LabelField("Modular Cafe Builder", EditorStyles.boldLabel);
+            if (GUILayout.Button("Open Cafe Builder Window", GUILayout.Height(26)))
+            {
+                ModularCafeBuilderWindow.OpenWindow(builder);
+            }
+            EditorGUILayout.Space(6);
+
+            // Dimensions with slider and quick +/- 1m step buttons
+            EditorGUI.BeginChangeCheck();
+            DrawDimensionRow("Width (m)", widthProp, ModularCafeBuilder.MinWidth, ModularCafeBuilder.MaxWidth);
+            DrawDimensionRow("Length (m)", lengthProp, ModularCafeBuilder.MinLength, ModularCafeBuilder.MaxLength);
+            int maxFrontDoorPos = ModularCafeBuilder.MinFrontPanels + Mathf.Max(0, widthProp.intValue - ModularCafeBuilder.MinWidth);
+            DrawDimensionRow("Front Door Position", frontDoorPositionProp, 0, maxFrontDoorPos);
+            int maxRightDoorPos = ModularCafeBuilder.MinRightPanels + Mathf.Max(0, lengthProp.intValue - ModularCafeBuilder.MinLength);
+            DrawDimensionRow("Right Door Position", rightDoorPositionProp, 0, maxRightDoorPos);
+            EditorGUILayout.PropertyField(generateFloorProp);
+            EditorGUILayout.PropertyField(generateRoofProp);
+            EditorGUILayout.PropertyField(generateOutsideFenceProp);
+            if (generateOutsideFenceProp.boolValue)
+            {
+                EditorGUI.indentLevel++;
+                DrawDimensionRow("Extra Outside Width (m)", extraOutsideWidthProp, 0, ModularCafeBuilder.MaxExtraOutsideWidth);
+                DrawDimensionRow("Extra Outside Length (m)", extraOutsideLengthProp, 0, ModularCafeBuilder.MaxExtraOutsideLength);
+                EditorGUI.indentLevel--;
+            }
+            EditorGUILayout.PropertyField(generateInsideTablesProp);
+            if (generateInsideTablesProp.boolValue || (generateOutsideFenceProp.boolValue && generateOutsideTablesProp.boolValue))
+            {
+                EditorGUI.indentLevel++;
+                EditorGUILayout.PropertyField(tableVariantModeProp, new GUIContent("Table Variant Pattern"));
+                if ((TableVariantMode)tableVariantModeProp.enumValueIndex == TableVariantMode.SeededRandom)
+                {
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        EditorGUILayout.PropertyField(tableRandomSeedProp, new GUIContent("Random Seed"));
+                        if (GUILayout.Button("Shuffle", GUILayout.Width(64)))
+                        {
+                            tableRandomSeedProp.intValue = Random.Range(0, 99999);
+                        }
+                    }
+                }
+                if (generateInsideTablesProp.boolValue)
+                {
+                    EditorGUILayout.PropertyField(tableSpacingXProp, new GUIContent("Inside Aisle X (m)"));
+                    EditorGUILayout.PropertyField(tableSpacingZProp, new GUIContent("Inside Aisle Z (m)"));
+                    EditorGUILayout.PropertyField(rotateInsideTables90Prop, new GUIContent("Rotate Inside 90°"));
+                }
+                EditorGUI.indentLevel--;
+            }
+
+            if (generateOutsideFenceProp.boolValue)
+            {
+                EditorGUILayout.PropertyField(generateOutsideTablesProp);
+                if (generateOutsideTablesProp.boolValue)
+                {
+                    EditorGUI.indentLevel++;
+                    EditorGUILayout.PropertyField(outsideTableSpacingXProp, new GUIContent("Outside Aisle X (m)"));
+                    EditorGUILayout.PropertyField(outsideTableSpacingZProp, new GUIContent("Outside Aisle Z (m)"));
+                    EditorGUI.indentLevel--;
+                }
+            }
+            bool layoutChanged = EditorGUI.EndChangeCheck();
+
+            serializedObject.ApplyModifiedProperties();
+
+            if (layoutChanged)
+            {
+                Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Resize Modular Cafe");
+                builder.Rebuild();
+                EditorUtility.SetDirty(builder.gameObject);
+            }
+
+            EditorGUILayout.Space(6);
+            string outsideSummary = builder.GenerateOutsideFence
+                ? $"\nOutside Fence: Back ×{builder.OutsideBackPanelCount}, Front ×{builder.OutsideFrontPanelCount}, Left ×{builder.OutsideLeftPanelCount}, Right ×{builder.OutsideRightPanelCount}"
+                : "\nOutside Fence: Off";
+
+            string tablesSummary = builder.GenerateInsideTables
+                ? $"\nInside Tables: {builder.InsideTableCount} | Outside Tables: {builder.OutsideTableCount}"
+                : $"\nInside Tables: Off | Outside Tables: {builder.OutsideTableCount}";
+
+            EditorGUILayout.HelpBox(
+                $"Inside Footprint: {builder.Width}m × {builder.Length}m (+{builder.ExtraWidth}m W, +{builder.ExtraLength}m L)\n" +
+                $"Inside Walls: Back ×{builder.BackPanelCount}, Front ×{builder.FrontPanelCount}, Left ×{builder.LeftPanelCount}, Right ×{builder.RightPanelCount}\n" +
+                $"Tiles: Floor ×{builder.FloorTileCount}, Roof ×{builder.RoofTileCount}" +
+                outsideSummary +
+                tablesSummary,
+                MessageType.Info);
+
+            EditorGUILayout.Space(6);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Rebuild Cafe", GUILayout.Height(28)))
+                {
+                    Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Rebuild Modular Cafe");
+                    builder.Rebuild();
+                    EditorUtility.SetDirty(builder.gameObject);
+                }
+
+                if (GUILayout.Button("Clear", GUILayout.Height(28), GUILayout.Width(80)))
+                {
+                    Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Clear Modular Cafe");
+                    builder.ClearGenerated();
+                    EditorUtility.SetDirty(builder.gameObject);
+                }
+            }
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Auto-Assign Models"))
+                {
+                    AutoAssignModels(builder);
+                    Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Rebuild Modular Cafe");
+                    builder.Rebuild();
+                    EditorUtility.SetDirty(builder.gameObject);
+                }
+
+                if (GUILayout.Button("Save As Prefab..."))
+                {
+                    SaveAsPrefab(builder);
+                }
+            }
+
+            EditorGUILayout.Space(8);
+            serializedObject.Update();
+            EditorGUILayout.PropertyField(backLeftProp);
+            EditorGUILayout.PropertyField(backRightProp);
+            EditorGUILayout.PropertyField(frontLeftProp);
+            EditorGUILayout.PropertyField(frontRightProp);
+            EditorGUILayout.Space(4);
+            EditorGUILayout.PropertyField(backPanelProp);
+            EditorGUILayout.PropertyField(frontPanelProp);
+            EditorGUILayout.PropertyField(frontDoorProp);
+            EditorGUILayout.PropertyField(leftPanelProp);
+            EditorGUILayout.PropertyField(leftMiddlePanelProp);
+            EditorGUILayout.PropertyField(rightPanelProp);
+            EditorGUILayout.PropertyField(rightDoorProp);
+            EditorGUILayout.PropertyField(floorPanelProp);
+            EditorGUILayout.PropertyField(roofPanelProp);
+            EditorGUILayout.Space(6);
+            EditorGUILayout.PropertyField(outsideBackRightProp);
+            EditorGUILayout.PropertyField(outsideFrontRightProp);
+            EditorGUILayout.Space(4);
+            EditorGUILayout.PropertyField(outsideBackPanelProp);
+            EditorGUILayout.PropertyField(outsideFrontPanelProp);
+            EditorGUILayout.PropertyField(outsideLeftPanelProp);
+            EditorGUILayout.PropertyField(outsideRightPanelProp);
+            EditorGUILayout.Space(6);
+            EditorGUILayout.PropertyField(insideTablePrefabsProp, new GUIContent("Inside Table Variants"), true);
+            EditorGUILayout.PropertyField(outsideRightLineTablePrefabProp, new GUIContent("Outside Right-Line Table"));
+            EditorGUILayout.PropertyField(outsideTablePrefabsProp, new GUIContent("Outside Table Variants"), true);
+            serializedObject.ApplyModifiedProperties();
+        }
+
+        private void DrawDimensionRow(string label, SerializedProperty prop, int minValue, int maxValue)
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                prop.intValue = Mathf.Clamp(
+                    EditorGUILayout.IntSlider(label, prop.intValue, minValue, maxValue),
+                    minValue,
+                    maxValue);
+
+                using (new EditorGUI.DisabledScope(prop.intValue <= minValue))
+                {
+                    if (GUILayout.Button("-1m", GUILayout.Width(42)))
+                    {
+                        prop.intValue = Mathf.Max(minValue, prop.intValue - 1);
+                    }
+                }
+
+                using (new EditorGUI.DisabledScope(prop.intValue >= maxValue))
+                {
+                    if (GUILayout.Button("+1m", GUILayout.Width(42)))
+                    {
+                        prop.intValue = Mathf.Min(maxValue, prop.intValue + 1);
+                    }
+                }
+            }
+        }
+
+        internal static void AutoAssignModels(ModularCafeBuilder builder)
+        {
+            Undo.RecordObject(builder, "Auto-Assign Cafe Models");
+            builder.SetParts(
+                FindModel("back_left_corner_INSIDE"),
+                FindModel("back_right_corner_INSIDE"),
+                FindModel("front_left_corner_INSIDE"),
+                FindModel("front_right_corner_INSIDE"),
+                FindModel("back_panel_INSIDE"),
+                FindModel("front_panel_INSIDE"),
+                FindModel("left_panel_INSIDE"),
+                FindModel("right_panel_INSIDE"),
+                FindModel("floor_panel_COMMON"),
+                FindModel("roof_panel_INSIDE")
+            );
+            builder.SetLeftMiddlePanel(FindModel("left_middle_panel_INSIDE"));
+            builder.SetFrontDoor(FindModel("front_door_INSIDE"));
+            builder.SetRightDoor(FindModel("right_door_INSIDE"));
+            builder.SetOutsideParts(
+                FindModel("back_right_corner_OUTSIDE"),
+                FindModel("front_right_corner_OUTSIDE"),
+                FindModel("back_panel_OUTSIDE"),
+                FindModel("front_panel_OUTSIDE"),
+                FindModel("left_panel_OUTSIDE"),
+                FindModel("right_panel_OUTSIDE")
+            );
+            builder.SetInsideTablePrefabs(
+                FindModel("2chair_square_table"),
+                FindModel("3chair_round_table")
+            );
+            builder.SetOutsideRightLineTablePrefab(FindModel("2chair_round_table"));
+            builder.SetOutsideTablePrefabs(
+                FindModel("4chair_square_table"),
+                FindModel("2chair_round_table"),
+                FindModel("3chair_round_table"),
+                FindModel("2chair_square_table")
+            );
+            EditorUtility.SetDirty(builder);
+        }
+
+        private static GameObject FindModel(string assetName)
+        {
+            string[] guids = AssetDatabase.FindAssets($"{assetName} t:Model");
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (System.IO.Path.GetFileNameWithoutExtension(path) == assetName)
+                {
+                    return AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                }
+            }
+            return null;
+        }
+
+        private static GameObject[] FindModelsInFolder(string folderPath)
+        {
+            if (!AssetDatabase.IsValidFolder(folderPath))
+            {
+                return new GameObject[0];
+            }
+
+            string[] guids = AssetDatabase.FindAssets("t:Model", new[] { folderPath });
+            var results = new System.Collections.Generic.List<GameObject>();
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (go != null)
+                {
+                    results.Add(go);
+                }
+            }
+            return results.ToArray();
+        }
+
+        internal static void SaveAsPrefab(ModularCafeBuilder builder)
+        {
+            string path = EditorUtility.SaveFilePanelInProject(
+                "Save Modular Cafe Prefab",
+                $"ModularCafe_{builder.Width}x{builder.Length}",
+                "prefab",
+                "Choose where to save the generated cafe prefab.");
+
+            if (string.IsNullOrEmpty(path))
+            {
+                return;
+            }
+
+            Transform generated = builder.transform.Find("__GeneratedCafe");
+            if (generated == null)
+            {
+                builder.Rebuild();
+                generated = builder.transform.Find("__GeneratedCafe");
+            }
+
+            if (generated == null) return;
+
+            GameObject copy = Instantiate(generated.gameObject);
+            copy.name = System.IO.Path.GetFileNameWithoutExtension(path);
+            PrefabUtility.SaveAsPrefabAsset(copy, path);
+            DestroyImmediate(copy);
+            AssetDatabase.Refresh();
+            Debug.Log($"Saved Modular Cafe prefab to {path}");
+        }
+    }
+}

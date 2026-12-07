@@ -1,0 +1,921 @@
+using System.Collections.Generic;
+using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+namespace ModularCafe
+{
+    public enum TableVariantMode
+    {
+        Checkerboard,
+        SeededRandom,
+        AlternateByRow,
+        AlternateByColumn
+    }
+
+    [DisallowMultipleComponent]
+    public class ModularCafeBuilder : MonoBehaviour
+    {
+        public const int MinWidth = 10;
+        public const int MaxWidth = 16;
+        public const int MinLength = 8;
+        public const int MaxLength = 12;
+
+        public const int MaxExtraOutsideWidth = 5;
+        public const int MaxExtraOutsideLength = 2;
+
+        public const int MinBackPanels = 1;
+        public const int MinFrontPanels = 2; // 6 total minus 4m front_door_INSIDE
+        public const int MinLeftPanels = 1;
+        public const int MinRightPanels = 2;
+
+        public const int MinOutsideBackPanels = 6;
+        public const int MinOutsideFrontPanels = 13;
+        public const int MinOutsideLeftPanels = 5;
+        public const int MinOutsideRightPanels = 11;
+
+        private const int OutsideBaseRightOffsetX = 4; // 10 - 6
+        private const int OutsideBaseFrontOffsetZ = -3; // 5 - 8
+
+        [Header("Dimensions (Meters)")]
+        [Tooltip("Total cafe width along X in meters (10m to 16m).")]
+        [Range(MinWidth, MaxWidth)]
+        [SerializeField] private int width = MinWidth;
+
+        [Tooltip("Total cafe length along Z in meters (8m to 12m).")]
+        [Range(MinLength, MaxLength)]
+        [SerializeField] private int length = MinLength;
+
+        [Header("Generation Options")]
+        [SerializeField] private bool generateFloor = true;
+        [SerializeField] private bool generateRoof = true;
+        [SerializeField] private bool generateOutsideFence = true;
+        [SerializeField] private bool generateInsideTables = true;
+        [SerializeField] private bool generateOutsideTables = true;
+
+        [Header("Door Placement")]
+        [Tooltip("Number of front_panel_INSIDE segments placed left of the front door (0 = closest to front-left corner).")]
+        [Min(0)]
+        [SerializeField] private int frontDoorPosition = 1;
+
+        [Tooltip("Number of right_panel_INSIDE segments placed left of the right door (0 = closest to back-right corner).")]
+        [Min(0)]
+        [SerializeField] private int rightDoorPosition = 0;
+
+        [Header("Outside Patio Extra Size (Meters)")]
+        [Range(0, MaxExtraOutsideWidth)]
+        [SerializeField] private int extraOutsideWidth = 0;
+        [Range(0, MaxExtraOutsideLength)]
+        [SerializeField] private int extraOutsideLength = 0;
+
+        [Header("Inside Furniture (Responsive)")]
+        [SerializeField] private GameObject[] insideTablePrefabs;
+        [SerializeField] private TableVariantMode tableVariantMode = TableVariantMode.Checkerboard;
+        [SerializeField] private int tableRandomSeed = 42;
+        [Range(0.2f, 2.5f)]
+        [SerializeField] private float tableSpacingX = 0.6f;
+        [Range(0.4f, 2.5f)]
+        [SerializeField] private float tableSpacingZ = 0.6f;
+        [SerializeField] private bool rotateInsideTables90 = false;
+
+        [Header("Outside Furniture (Responsive)")]
+        [SerializeField] private GameObject outsideRightLineTablePrefab;
+        [SerializeField] private GameObject[] outsideTablePrefabs;
+        [Range(0.3f, 3.0f)]
+        [SerializeField] private float outsideTableSpacingX = 0.8f;
+        [Range(0.3f, 3.0f)]
+        [SerializeField] private float outsideTableSpacingZ = 0.8f;
+
+        [Header("Inside Corner Parts")]
+        [SerializeField] private GameObject backLeftCorner;
+        [SerializeField] private GameObject backRightCorner;
+        [SerializeField] private GameObject frontLeftCorner;
+        [SerializeField] private GameObject frontRightCorner;
+
+        [Header("Inside Modular Panels (1m Increments)")]
+        [SerializeField] private GameObject backPanel;
+        [SerializeField] private GameObject frontPanel;
+        [SerializeField] private GameObject frontDoor;
+        [SerializeField] private GameObject leftPanel;
+        [SerializeField] private GameObject leftMiddlePanel;
+        [SerializeField] private GameObject rightPanel;
+        [SerializeField] private GameObject rightDoor;
+        [SerializeField] private GameObject floorPanel;
+        [SerializeField] private GameObject roofPanel;
+
+        [Header("Outside Corner Parts (Fence)")]
+        [SerializeField] private GameObject outsideBackRightCorner;
+        [SerializeField] private GameObject outsideFrontRightCorner;
+
+        [Header("Outside Modular Panels (Fence, 1m Increments)")]
+        [SerializeField] private GameObject outsideBackPanel;
+        [SerializeField] private GameObject outsideFrontPanel;
+        [SerializeField] private GameObject outsideLeftPanel;
+        [SerializeField] private GameObject outsideRightPanel;
+
+        private const string GeneratedRootName = "__GeneratedCafe";
+        private const float TableBaseWidthX = 2.41f;
+        private const float TableBaseDepthZ = 1.00f;
+
+        public int Width
+        {
+            get => Mathf.Clamp(width, MinWidth, MaxWidth);
+            set => width = Mathf.Clamp(value, MinWidth, MaxWidth);
+        }
+
+        public int Length
+        {
+            get => Mathf.Clamp(length, MinLength, MaxLength);
+            set => length = Mathf.Clamp(value, MinLength, MaxLength);
+        }
+
+        public bool GenerateFloor
+        {
+            get => generateFloor;
+            set => generateFloor = value;
+        }
+
+        public bool GenerateRoof
+        {
+            get => generateRoof;
+            set => generateRoof = value;
+        }
+
+        public bool GenerateOutsideFence
+        {
+            get => generateOutsideFence;
+            set => generateOutsideFence = value;
+        }
+
+        public bool GenerateInsideTables
+        {
+            get => generateInsideTables;
+            set => generateInsideTables = value;
+        }
+
+        public bool GenerateOutsideTables
+        {
+            get => generateOutsideTables;
+            set => generateOutsideTables = value;
+        }
+
+        public TableVariantMode VariantMode
+        {
+            get => tableVariantMode;
+            set => tableVariantMode = value;
+        }
+
+        public int TableRandomSeed
+        {
+            get => tableRandomSeed;
+            set => tableRandomSeed = value;
+        }
+
+        public int InsideTableColumns => CalculateInsideTableGrid().x;
+        public int InsideTableRows => CalculateInsideTableGrid().y;
+        public int InsideTableCount
+        {
+            get
+            {
+                if (!generateInsideTables || !HasValidPrefabs(insideTablePrefabs)) return 0;
+                Vector2Int mainGrid = CalculateInsideTableGrid();
+                Vector2Int sideGrid = CalculateBackRightTableGrid();
+                return mainGrid.x * mainGrid.y + sideGrid.x * sideGrid.y;
+            }
+        }
+
+        public int OutsideTableCount
+        {
+            get
+            {
+                if (!generateOutsideFence || !generateOutsideTables) return 0;
+                int count = 0;
+                if (outsideRightLineTablePrefab != null)
+                {
+                    count += CalculateOutsideRightLineCount();
+                }
+                if (HasValidPrefabs(outsideTablePrefabs))
+                {
+                    Vector2Int frontGrid = CalculateOutsideFrontTableGrid();
+                    Vector2Int midRightGrid = CalculateOutsideMidRightTableGrid();
+                    count += frontGrid.x * frontGrid.y + midRightGrid.x * midRightGrid.y;
+                }
+                return count;
+            }
+        }
+
+        public int ExtraOutsideWidth
+        {
+            get => Mathf.Clamp(extraOutsideWidth, 0, MaxExtraOutsideWidth);
+            set => extraOutsideWidth = Mathf.Clamp(value, 0, MaxExtraOutsideWidth);
+        }
+
+        public int ExtraOutsideLength
+        {
+            get => Mathf.Clamp(extraOutsideLength, 0, MaxExtraOutsideLength);
+            set => extraOutsideLength = Mathf.Clamp(value, 0, MaxExtraOutsideLength);
+        }
+
+        public int ExtraWidth => Width - MinWidth;
+        public int ExtraLength => Length - MinLength;
+
+        public int BackPanelCount => MinBackPanels + ExtraWidth;
+        public int FrontPanelCount => MinFrontPanels + ExtraWidth;
+        public int LeftPanelCount => MinLeftPanels + ExtraLength;
+        public int RightPanelCount => MinRightPanels + ExtraLength;
+
+        public int FrontDoorPosition
+        {
+            get => Mathf.Clamp(frontDoorPosition, 0, FrontPanelCount);
+            set => frontDoorPosition = Mathf.Clamp(value, 0, FrontPanelCount);
+        }
+
+        public int RightDoorPosition
+        {
+            get => Mathf.Clamp(rightDoorPosition, 0, RightPanelCount);
+            set => rightDoorPosition = Mathf.Clamp(value, 0, RightPanelCount);
+        }
+        public int FloorWidth => generateOutsideFence ? Width + OutsideBackPanelCount + 1 : Width;
+        public int FloorLength => generateOutsideFence ? Length + OutsideLeftPanelCount : Length;
+        public int FloorTileCount => generateFloor ? FloorWidth * FloorLength : 0;
+        public int RoofTileCount => generateRoof ? Width * Length : 0;
+
+        public int OutsideBackPanelCount => generateOutsideFence ? MinOutsideBackPanels + ExtraOutsideWidth : 0;
+        public int OutsideFrontPanelCount => generateOutsideFence ? MinOutsideFrontPanels + ExtraWidth + ExtraOutsideWidth : 0;
+        public int OutsideLeftPanelCount => generateOutsideFence ? MinOutsideLeftPanels + ExtraOutsideLength : 0;
+        public int OutsideRightPanelCount => generateOutsideFence ? MinOutsideRightPanels + ExtraLength + ExtraOutsideLength : 0;
+
+        public void SetParts(
+            GameObject backLeft,
+            GameObject backRight,
+            GameObject frontLeft,
+            GameObject frontRight,
+            GameObject back,
+            GameObject front,
+            GameObject left,
+            GameObject right,
+            GameObject floor,
+            GameObject roof)
+        {
+            backLeftCorner = backLeft;
+            backRightCorner = backRight;
+            frontLeftCorner = frontLeft;
+            frontRightCorner = frontRight;
+            backPanel = back;
+            frontPanel = front;
+            leftPanel = left;
+            rightPanel = right;
+            floorPanel = floor;
+            roofPanel = roof;
+        }
+
+        public void SetLeftMiddlePanel(GameObject middlePanelPrefab)
+        {
+            leftMiddlePanel = middlePanelPrefab;
+        }
+
+        public void SetFrontDoor(GameObject doorPrefab)
+        {
+            frontDoor = doorPrefab;
+        }
+
+        public void SetRightDoor(GameObject doorPrefab)
+        {
+            rightDoor = doorPrefab;
+        }
+
+        public void SetOutsideParts(
+            GameObject outBackRightCorner,
+            GameObject outFrontRightCorner,
+            GameObject outBackPanel,
+            GameObject outFrontPanel,
+            GameObject outLeftPanel,
+            GameObject outRightPanel)
+        {
+            outsideBackRightCorner = outBackRightCorner;
+            outsideFrontRightCorner = outFrontRightCorner;
+            outsideBackPanel = outBackPanel;
+            outsideFrontPanel = outFrontPanel;
+            outsideLeftPanel = outLeftPanel;
+            outsideRightPanel = outRightPanel;
+        }
+
+        public void SetInsideTablePrefabs(params GameObject[] tablePrefabs)
+        {
+            insideTablePrefabs = tablePrefabs;
+        }
+
+        public void SetOutsideTablePrefabs(params GameObject[] tablePrefabs)
+        {
+            outsideTablePrefabs = tablePrefabs;
+        }
+
+        public void SetOutsideRightLineTablePrefab(GameObject tablePrefab)
+        {
+            outsideRightLineTablePrefab = tablePrefab;
+        }
+
+        private static List<GameObject> GetValidPrefabs(GameObject[] source)
+        {
+            var valid = new List<GameObject>();
+            if (source == null) return valid;
+            for (int i = 0; i < source.Length; i++)
+            {
+                if (source[i] != null)
+                {
+                    valid.Add(source[i]);
+                }
+            }
+            return valid;
+        }
+
+        private static bool HasValidPrefabs(GameObject[] source)
+        {
+            if (source == null) return false;
+            for (int i = 0; i < source.Length; i++)
+            {
+                if (source[i] != null) return true;
+            }
+            return false;
+        }
+
+        private static Bounds GetPrefabLocalBounds(GameObject prefab)
+        {
+            if (prefab == null) return new Bounds(Vector3.zero, new Vector3(TableBaseWidthX, 0.85f, TableBaseDepthZ));
+
+            MeshFilter[] mfs = prefab.GetComponentsInChildren<MeshFilter>(true);
+            bool hasBounds = false;
+            Bounds b = new Bounds();
+            foreach (var mf in mfs)
+            {
+                if (mf.sharedMesh == null) continue;
+                Matrix4x4 m = mf.transform.localToWorldMatrix;
+                Bounds mb = mf.sharedMesh.bounds;
+                Vector3 min = mb.min, max = mb.max;
+                Vector3[] corners =
+                {
+                    m.MultiplyPoint3x4(new Vector3(min.x, min.y, min.z)),
+                    m.MultiplyPoint3x4(new Vector3(min.x, min.y, max.z)),
+                    m.MultiplyPoint3x4(new Vector3(min.x, max.y, min.z)),
+                    m.MultiplyPoint3x4(new Vector3(min.x, max.y, max.z)),
+                    m.MultiplyPoint3x4(new Vector3(max.x, min.y, min.z)),
+                    m.MultiplyPoint3x4(new Vector3(max.x, min.y, max.z)),
+                    m.MultiplyPoint3x4(new Vector3(max.x, max.y, min.z)),
+                    m.MultiplyPoint3x4(new Vector3(max.x, max.y, max.z))
+                };
+                foreach (var c in corners)
+                {
+                    if (!hasBounds) { b = new Bounds(c, Vector3.zero); hasBounds = true; }
+                    else b.Encapsulate(c);
+                }
+            }
+
+            return hasBounds ? b : new Bounds(Vector3.zero, new Vector3(TableBaseWidthX, 0.85f, TableBaseDepthZ));
+        }
+
+        private Vector2 GetEffectiveTableCellSize(List<GameObject> validPrefabs, bool rotate90, bool allowAverageZ)
+        {
+            if (validPrefabs == null || validPrefabs.Count == 0)
+            {
+                return rotate90
+                    ? new Vector2(TableBaseDepthZ, TableBaseWidthX)
+                    : new Vector2(TableBaseWidthX, TableBaseDepthZ);
+            }
+
+            float maxX = 0f;
+            float sumZ = 0f;
+            float maxZ = 0f;
+
+            for (int i = 0; i < validPrefabs.Count; i++)
+            {
+                Bounds b = GetPrefabLocalBounds(validPrefabs[i]);
+                float sx = rotate90 ? b.size.z : b.size.x;
+                float sz = rotate90 ? b.size.x : b.size.z;
+                if (sx > maxX) maxX = sx;
+                if (sz > maxZ) maxZ = sz;
+                sumZ += sz;
+            }
+
+            float effectiveZ = allowAverageZ && validPrefabs.Count > 1 && tableVariantMode == TableVariantMode.Checkerboard
+                ? sumZ / validPrefabs.Count
+                : maxZ;
+
+            return new Vector2(maxX, effectiveZ);
+        }
+
+        private Vector2Int CalculateInsideTableGrid()
+        {
+            return CalculateGridForZone(
+                4.4f + ExtraWidth, 2.2f + ExtraLength,
+                GetValidPrefabs(insideTablePrefabs), tableSpacingX, tableSpacingZ, rotateInsideTables90, true);
+        }
+
+        private Vector2Int CalculateBackRightTableGrid()
+        {
+            // Open floor space created on the back-right when Width increases beyond minimum
+            float usableX = (-9.0f) - (-8.7f - ExtraWidth);
+            float usableZ = 3.6f - 0.6f;
+            if (usableX <= 0f) return Vector2Int.zero;
+            return CalculateGridForZone(
+                usableX, usableZ,
+                GetValidPrefabs(insideTablePrefabs), tableSpacingX, tableSpacingZ, rotateInsideTables90, true);
+        }
+
+        private float GetOutsideRightLineStartX()
+        {
+            return -14.9f - (ExtraWidth + ExtraOutsideWidth); // ~0.8m clearance from right fence inner edge (-15.7)
+        }
+
+        private float GetOutsideRightLineInnerEdgeX()
+        {
+            float startX = GetOutsideRightLineStartX();
+            if (outsideRightLineTablePrefab == null)
+            {
+                return -15.3f - (ExtraWidth + ExtraOutsideWidth);
+            }
+
+            Bounds b = GetPrefabLocalBounds(outsideRightLineTablePrefab);
+            float lineWidthX = Mathf.Max(0.5f, b.size.x);
+            return startX + lineWidthX + 0.6f; // 0.6m walkway beside the right-fence line
+        }
+
+        private int CalculateOutsideRightLineCount()
+        {
+            if (outsideRightLineTablePrefab == null) return 0;
+            Bounds b = GetPrefabLocalBounds(outsideRightLineTablePrefab);
+            float tableDepthZ = Mathf.Max(0.5f, b.size.z);
+            float minGapZ = Mathf.Max(0.2f, outsideTableSpacingZ);
+
+            float zMin = 1.0f;
+            float zMax = 11.0f + ExtraLength + ExtraOutsideLength;
+            float usableZ = zMax - zMin;
+            if (usableZ < tableDepthZ) return 0;
+
+            return Mathf.Max(1, Mathf.FloorToInt((usableZ + minGapZ) / (tableDepthZ + minGapZ)));
+        }
+
+        private Vector2Int CalculateOutsideFrontTableGrid()
+        {
+            float xMin = GetOutsideRightLineInnerEdgeX();
+            float xMax = -2.9f;
+            float zMin = 7.9f + ExtraLength;
+            float zMax = 11.3f + ExtraLength + ExtraOutsideLength;
+            return CalculateGridForZone(
+                xMax - xMin, zMax - zMin,
+                GetValidPrefabs(outsideTablePrefabs), outsideTableSpacingX, outsideTableSpacingZ, false, false);
+        }
+
+        private Vector2Int CalculateOutsideMidRightTableGrid()
+        {
+            float xMin = GetOutsideRightLineInnerEdgeX();
+            float xMax = -9.9f - ExtraWidth;
+            float zMin = 0.7f;
+            float zMax = 7.3f + ExtraLength;
+            return CalculateGridForZone(
+                xMax - xMin, zMax - zMin,
+                GetValidPrefabs(outsideTablePrefabs), outsideTableSpacingX, outsideTableSpacingZ, false, false);
+        }
+
+        private Vector2Int CalculateGridForZone(
+            float usableX,
+            float usableZ,
+            List<GameObject> validPrefabs,
+            float spacingX,
+            float spacingZ,
+            bool rotate90,
+            bool allowAverageZ)
+        {
+            if (usableX <= 0f || usableZ <= 0f) return Vector2Int.zero;
+
+            Vector2 cellSize = GetEffectiveTableCellSize(validPrefabs, rotate90, allowAverageZ);
+
+            float minGapX = Mathf.Max(0.1f, spacingX);
+            float minGapZ = Mathf.Max(0.1f, spacingZ);
+
+            int cols = Mathf.Max(0, Mathf.FloorToInt((usableX + minGapX) / (cellSize.x + minGapX)));
+            int rows = Mathf.Max(0, Mathf.FloorToInt((usableZ + minGapZ) / (cellSize.y + minGapZ)));
+            return new Vector2Int(cols, rows);
+        }
+
+        public void ClearGenerated()
+        {
+            var toDestroy = new List<GameObject>();
+            for (int i = 0; i < transform.childCount; i++)
+            {
+                Transform child = transform.GetChild(i);
+                if (child.name == GeneratedRootName)
+                {
+                    toDestroy.Add(child.gameObject);
+                }
+            }
+
+            foreach (GameObject go in toDestroy)
+            {
+                DestroyManaged(go);
+            }
+        }
+
+        public void Rebuild()
+        {
+            width = Mathf.Clamp(width, MinWidth, MaxWidth);
+            length = Mathf.Clamp(length, MinLength, MaxLength);
+            extraOutsideWidth = Mathf.Clamp(extraOutsideWidth, 0, MaxExtraOutsideWidth);
+            extraOutsideLength = Mathf.Clamp(extraOutsideLength, 0, MaxExtraOutsideLength);
+
+            ClearGenerated();
+
+            int w = ExtraWidth;
+            int l = ExtraLength;
+
+            Transform root = CreateGroup(GeneratedRootName, transform);
+
+            // 1. Corners
+            Transform cornersGroup = CreateGroup("Corners", root);
+            SpawnPart(backLeftCorner, cornersGroup, new Vector3(0f, 0f, 0f), "back_left_corner_INSIDE");
+            SpawnPart(backRightCorner, cornersGroup, new Vector3(-w, 0f, 0f), "back_right_corner_INSIDE");
+            SpawnPart(frontLeftCorner, cornersGroup, new Vector3(0f, 0f, l), "front_left_corner_INSIDE");
+            SpawnPart(frontRightCorner, cornersGroup, new Vector3(-w, 0f, l), "front_right_corner_INSIDE");
+
+            // 2. Back wall panels (1 + extraWidth along -X)
+            Transform backGroup = CreateGroup("Walls_Back", root);
+            for (int i = 0; i < BackPanelCount; i++)
+            {
+                SpawnPart(backPanel, backGroup, new Vector3(-i, 0f, 0f), $"back_panel_INSIDE_{i:00}");
+            }
+
+            // 3. Front wall panels (2 + extraWidth) + front_door_INSIDE (4m wide, slidable between panels)
+            Transform frontGroup = CreateGroup("Walls_Front", root);
+            int frontDoorIdx = FrontDoorPosition;
+            frontDoorPosition = frontDoorIdx;
+
+            // Panels left of the front door (X: -2.5 - i .. -3.5 - i)
+            for (int i = 0; i < frontDoorIdx; i++)
+            {
+                SpawnPart(frontPanel, frontGroup, new Vector3(-i, 0f, l), $"front_panel_INSIDE_{i:00}");
+            }
+
+            // Front door (base X is -7.5..-3.5, which is frontDoorIdx == 1 -> offset 1 - frontDoorIdx)
+            SpawnPart(frontDoor, frontGroup, new Vector3(1 - frontDoorIdx, 0f, l), "front_door_INSIDE");
+
+            // Panels right of the front door (shifted by -4 for the 4m door)
+            for (int i = frontDoorIdx; i < FrontPanelCount; i++)
+            {
+                SpawnPart(frontPanel, frontGroup, new Vector3(-(i + 4), 0f, l), $"front_panel_INSIDE_{i:00}");
+            }
+
+            // 4. Left wall panels (1 + extraLength along +Z); when >= 4 panels, replace the 2 middle panels with 2m left_middle_panel_INSIDE
+            Transform leftGroup = CreateGroup("Walls_Left", root);
+            int leftCount = LeftPanelCount;
+            if (leftCount >= 4 && leftMiddlePanel != null)
+            {
+                int midStart = (leftCount - 2) / 2; // Even: centered; Odd: shifted 1m toward back side
+
+                for (int j = 0; j < midStart; j++)
+                {
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                }
+
+                // left_middle_panel_INSIDE base spans Z: 4..6 (which is slot index 1 -> offset midStart - 1)
+                SpawnPart(leftMiddlePanel, leftGroup, new Vector3(0f, 0f, midStart - 1), "left_middle_panel_INSIDE");
+
+                for (int j = midStart + 2; j < leftCount; j++)
+                {
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                }
+            }
+            else
+            {
+                for (int j = 0; j < leftCount; j++)
+                {
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                }
+            }
+
+            // 5. Right wall panels (2 + extraLength) + right_door_INSIDE (4m wide, slidable between panels)
+            Transform rightGroup = CreateGroup("Walls_Right", root);
+            int doorIndex = RightDoorPosition;
+            rightDoorPosition = doorIndex;
+            int panelsRightOfDoor = RightPanelCount - doorIndex;
+            bool showFurnitureRightOfDoor = panelsRightOfDoor >= 2;
+
+            // Panels left of the door (toward back corner, Z: 0.5 .. 0.5 + doorIndex) -> always hide chair & table
+            for (int j = 0; j < doorIndex; j++)
+            {
+                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j - 4), $"right_panel_INSIDE_{j:00}");
+                SetRightPanelFurnitureVisible(panel, false);
+            }
+
+            // Right door (Z: 0.5 + doorIndex .. 4.5 + doorIndex; base door Z is 0.5..4.5 -> offset doorIndex)
+            SpawnPart(rightDoor, rightGroup, new Vector3(-w, 0f, doorIndex), "right_door_INSIDE");
+
+            // Panels right of the door (toward front corner, Z: 4.5 + doorIndex .. 6.5 + l) -> hide chair & table if only 1 panel
+            for (int j = doorIndex; j < RightPanelCount; j++)
+            {
+                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j), $"right_panel_INSIDE_{j:00}");
+                SetRightPanelFurnitureVisible(panel, showFurnitureRightOfDoor);
+            }
+
+            // 6. Floor grid (starts at 0,0 and spans full outer rectangle)
+            if (generateFloor && floorPanel != null)
+            {
+                Transform floorGroup = CreateGroup("Floor", root);
+                int floorW = FloorWidth;
+                int floorL = FloorLength;
+                for (int x = 0; x < floorW; x++)
+                {
+                    for (int z = 0; z < floorL; z++)
+                    {
+                        SpawnPart(floorPanel, floorGroup, new Vector3(-x, 0f, z), $"floor_panel_{x:00}_{z:00}");
+                    }
+                }
+            }
+
+            // 7. Roof grid (starts at 0,0 and spans full Width x Length, covering outer edges on all sides)
+            if (generateRoof && roofPanel != null)
+            {
+                Transform roofGroup = CreateGroup("Roof", root);
+                for (int x = 0; x < Width; x++)
+                {
+                    for (int z = 0; z < Length; z++)
+                    {
+                        SpawnPart(roofPanel, roofGroup, new Vector3(-x, 0f, z), $"roof_panel_{x:00}_{z:00}");
+                    }
+                }
+            }
+
+            // 8. Outside Fence Perimeter
+            if (generateOutsideFence)
+            {
+                int ow = ExtraOutsideWidth;
+                int ol = ExtraOutsideLength;
+
+                int rightShiftX = OutsideBaseRightOffsetX - (w + ow);
+                int frontShiftZ = OutsideBaseFrontOffsetZ + l + ol;
+
+                Transform outsideGroup = CreateGroup("Outside_Fence", root);
+
+                Transform outCornersGroup = CreateGroup("Corners", outsideGroup);
+                SpawnPart(outsideBackRightCorner, outCornersGroup, new Vector3(rightShiftX, 0f, 0f), "back_right_corner_OUTSIDE");
+                SpawnPart(outsideFrontRightCorner, outCornersGroup, new Vector3(rightShiftX, 0f, frontShiftZ), "front_right_corner_OUTSIDE");
+
+                Transform outBackGroup = CreateGroup("Back", outsideGroup);
+                for (int i = 0; i < OutsideBackPanelCount; i++)
+                {
+                    SpawnPart(outsideBackPanel, outBackGroup, new Vector3(-(w + i), 0f, 0f), $"back_panel_OUTSIDE_{i:00}");
+                }
+
+                Transform outFrontGroup = CreateGroup("Front", outsideGroup);
+                for (int i = 0; i < OutsideFrontPanelCount; i++)
+                {
+                    SpawnPart(outsideFrontPanel, outFrontGroup, new Vector3(-i, 0f, frontShiftZ), $"front_panel_OUTSIDE_{i:00}");
+                }
+
+                Transform outLeftGroup = CreateGroup("Left", outsideGroup);
+                for (int j = 0; j < OutsideLeftPanelCount; j++)
+                {
+                    SpawnPart(outsideLeftPanel, outLeftGroup, new Vector3(0f, 0f, l + j), $"left_panel_OUTSIDE_{j:00}");
+                }
+
+                Transform outRightGroup = CreateGroup("Right", outsideGroup);
+                for (int j = 0; j < OutsideRightPanelCount; j++)
+                {
+                    SpawnPart(outsideRightPanel, outRightGroup, new Vector3(rightShiftX, 0f, j), $"right_panel_OUTSIDE_{j:00}");
+                }
+            }
+
+            // 9. Responsive Inside Tables (main seating zone + back-right expansion zone when width grows)
+            List<GameObject> validInsideTables = GetValidPrefabs(insideTablePrefabs);
+            if (generateInsideTables && validInsideTables.Count > 0)
+            {
+                Vector2 cellSize = GetEffectiveTableCellSize(validInsideTables, rotateInsideTables90, true);
+                Quaternion tableRot = rotateInsideTables90 ? Quaternion.Euler(0f, 90f, 0f) : Quaternion.identity;
+                var rng = new System.Random(tableRandomSeed);
+
+                var centerOffsets = ComputeCenterOffsets(validInsideTables, tableRot);
+
+                Transform tablesGroup = CreateGroup("Inside_Tables", root);
+
+                // 9a. Main front seating zone
+                Vector2Int mainGrid = CalculateInsideTableGrid();
+                PopulateTableZone(
+                    tablesGroup, validInsideTables, centerOffsets, cellSize, tableRot, rng,
+                    mainGrid.x, mainGrid.y,
+                    -7.4f - w, -3.0f,
+                    4.0f, 6.2f + l,
+                    0, "Main");
+
+                // 9b. Back-right expansion zone (fills open space created on the right when Width increases)
+                Vector2Int sideGrid = CalculateBackRightTableGrid();
+                PopulateTableZone(
+                    tablesGroup, validInsideTables, centerOffsets, cellSize, tableRot, rng,
+                    sideGrid.x, sideGrid.y,
+                    -8.7f - w, -9.0f,
+                    0.6f, 3.6f,
+                    1, "BackRight");
+            }
+
+            // 10. Responsive Outside Courtyard Tables
+            List<GameObject> validOutsideTables = GetValidPrefabs(outsideTablePrefabs);
+            if (generateOutsideFence && generateOutsideTables && (outsideRightLineTablePrefab != null || validOutsideTables.Count > 0))
+            {
+                int ow = ExtraOutsideWidth;
+                int ol = ExtraOutsideLength;
+
+                Transform outTablesGroup = CreateGroup("Outside_Tables", root);
+
+                // 10a. Right-side fence line: single straight line of outsideRightLineTablePrefab (2chair_round_table) from back-right to front-right
+                if (outsideRightLineTablePrefab != null)
+                {
+                    int lineCount = CalculateOutsideRightLineCount();
+                    if (lineCount > 0)
+                    {
+                        Bounds lineBounds = GetPrefabLocalBounds(outsideRightLineTablePrefab);
+                        float lineWidthX = Mathf.Max(0.5f, lineBounds.size.x);
+                        float lineDepthZ = Mathf.Max(0.5f, lineBounds.size.z);
+                        Vector3 lineCenterOffset = new Vector3(lineBounds.center.x, 0f, lineBounds.center.z);
+
+                        float posX = GetOutsideRightLineStartX() + lineWidthX * 0.5f;
+                        float zMin = 1.0f;
+                        float zMax = 11.0f + l + ol;
+                        float gapZ = ((zMax - zMin) - lineCount * lineDepthZ) / (lineCount + 1);
+
+                        for (int r = 0; r < lineCount; r++)
+                        {
+                            float posZ = zMin + gapZ + lineDepthZ * 0.5f + r * (lineDepthZ + gapZ);
+                            Vector3 spawnPos = new Vector3(posX, 0f, posZ) - lineCenterOffset;
+                            SpawnPart(outsideRightLineTablePrefab, outTablesGroup, spawnPos, $"RightLine_{outsideRightLineTablePrefab.name}_{r:00}");
+                        }
+                    }
+                }
+
+                // 10b & 10c. Remaining exterior zones populated with all mixed outside table variants
+                if (validOutsideTables.Count > 0)
+                {
+                    Vector2 outCellSize = GetEffectiveTableCellSize(validOutsideTables, false, false);
+                    var outRng = new System.Random(tableRandomSeed + 101);
+                    var outCenterOffsets = ComputeCenterOffsets(validOutsideTables, Quaternion.identity);
+                    float rightLineInnerX = GetOutsideRightLineInnerEdgeX();
+
+                    // Front patio wing (clear of the right-fence line)
+                    Vector2Int frontPatioGrid = CalculateOutsideFrontTableGrid();
+                    PopulateTableZone(
+                        outTablesGroup, validOutsideTables, outCenterOffsets, outCellSize, Quaternion.identity, outRng,
+                        frontPatioGrid.x, frontPatioGrid.y,
+                        rightLineInnerX, -2.9f,
+                        7.9f + l, 11.3f + l + ol,
+                        0, "FrontPatio");
+
+                    // Middle right patio wing (fills space between right-fence line and cafe wall when ExtraOutsideWidth grows)
+                    Vector2Int midRightGrid = CalculateOutsideMidRightTableGrid();
+                    PopulateTableZone(
+                        outTablesGroup, validOutsideTables, outCenterOffsets, outCellSize, Quaternion.identity, outRng,
+                        midRightGrid.x, midRightGrid.y,
+                        rightLineInnerX, -9.9f - w,
+                        0.7f, 7.3f + l,
+                        2, "MidRightPatio");
+                }
+            }
+        }
+
+        private static void SetRightPanelFurnitureVisible(GameObject panelInstance, bool visible)
+        {
+            if (panelInstance == null) return;
+
+            Transform[] children = panelInstance.GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < children.Length; i++)
+            {
+                Transform child = children[i];
+                if (child == panelInstance.transform) continue;
+
+                string lowerName = child.name.ToLowerInvariant();
+                if (lowerName.Contains("chair") || lowerName.Contains("table"))
+                {
+                    child.gameObject.SetActive(visible);
+                }
+            }
+        }
+
+        private static Vector3[] ComputeCenterOffsets(List<GameObject> prefabs, Quaternion rotation)
+        {
+            var offsets = new Vector3[prefabs.Count];
+            for (int i = 0; i < prefabs.Count; i++)
+            {
+                Bounds b = GetPrefabLocalBounds(prefabs[i]);
+                offsets[i] = rotation * new Vector3(b.center.x, 0f, b.center.z);
+            }
+            return offsets;
+        }
+
+        private void PopulateTableZone(
+            Transform parent,
+            List<GameObject> validTables,
+            Vector3[] centerOffsets,
+            Vector2 cellSize,
+            Quaternion tableRot,
+            System.Random rng,
+            int cols,
+            int rows,
+            float xMin,
+            float xMax,
+            float zMin,
+            float zMax,
+            int patternOffset,
+            string zonePrefix)
+        {
+            if (cols <= 0 || rows <= 0 || xMax <= xMin || zMax <= zMin) return;
+
+            float gapX = ((xMax - xMin) - cols * cellSize.x) / (cols + 1);
+            float gapZ = ((zMax - zMin) - rows * cellSize.y) / (rows + 1);
+
+            for (int c = 0; c < cols; c++)
+            {
+                float posX = xMin + gapX + cellSize.x * 0.5f + c * (cellSize.x + gapX);
+                for (int r = 0; r < rows; r++)
+                {
+                    float posZ = zMin + gapZ + cellSize.y * 0.5f + r * (cellSize.y + gapZ);
+
+                    int variantIndex = PickTableVariantIndex(validTables.Count, c + patternOffset, r, rng);
+                    GameObject chosenPrefab = validTables[variantIndex];
+                    Vector3 spawnPos = new Vector3(posX, 0f, posZ) - centerOffsets[variantIndex];
+
+                    GameObject table = SpawnPart(chosenPrefab, parent, spawnPos, $"{zonePrefix}_{chosenPrefab.name}_{c:00}_{r:00}");
+                    if (table != null)
+                    {
+                        table.transform.localRotation = tableRot;
+                    }
+                }
+            }
+        }
+
+        private int PickTableVariantIndex(int variantCount, int col, int row, System.Random rng)
+        {
+            if (variantCount <= 1) return 0;
+
+            switch (tableVariantMode)
+            {
+                case TableVariantMode.Checkerboard:
+                    return (col + row) % variantCount;
+                case TableVariantMode.AlternateByRow:
+                    return row % variantCount;
+                case TableVariantMode.AlternateByColumn:
+                    return col % variantCount;
+                case TableVariantMode.SeededRandom:
+                    return rng.Next(0, variantCount);
+                default:
+                    return 0;
+            }
+        }
+
+        private Transform CreateGroup(string groupName, Transform parent)
+        {
+            var go = new GameObject(groupName);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+            return go.transform;
+        }
+
+        private GameObject SpawnPart(GameObject prefab, Transform parent, Vector3 localPosition, string instanceName)
+        {
+            if (prefab == null)
+            {
+                return null;
+            }
+
+            GameObject instance = null;
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                Object instantiated = PrefabUtility.InstantiatePrefab(prefab, parent);
+                instance = instantiated as GameObject;
+            }
+#endif
+            if (instance == null)
+            {
+                instance = Instantiate(prefab, parent);
+            }
+
+            instance.name = instanceName;
+            instance.transform.localPosition = localPosition;
+            instance.transform.localRotation = Quaternion.identity;
+            instance.transform.localScale = Vector3.one;
+            return instance;
+        }
+
+        private void DestroyManaged(GameObject target)
+        {
+            if (target == null) return;
+
+            if (Application.isPlaying)
+            {
+                Destroy(target);
+            }
+            else
+            {
+                DestroyImmediate(target);
+            }
+        }
+    }
+}
