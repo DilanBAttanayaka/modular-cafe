@@ -50,6 +50,8 @@ namespace ModularCafe
         [Header("Generation Options")]
         [SerializeField] private bool generateFloor = true;
         [SerializeField] private bool generateRoof = true;
+        [SerializeField] private bool generateRoofLights = true;
+        [SerializeField] private bool roofLightsOn = true;
         [SerializeField] private bool generateOutsideFence = true;
         [SerializeField] private bool showBackStorage = true;
         [SerializeField] private bool generateInsideTables = true;
@@ -104,6 +106,7 @@ namespace ModularCafe
         [SerializeField] private GameObject rightDoor;
         [SerializeField] private GameObject floorPanel;
         [SerializeField] private GameObject roofPanel;
+        [SerializeField] private GameObject roofLightPanel;
 
         [Header("Outside Corner Parts (Fence)")]
         [SerializeField] private GameObject outsideBackRightCorner;
@@ -144,6 +147,22 @@ namespace ModularCafe
         {
             get => generateRoof;
             set => generateRoof = value;
+        }
+
+        public bool GenerateRoofLights
+        {
+            get => generateRoofLights;
+            set => generateRoofLights = value;
+        }
+
+        public bool RoofLightsOn
+        {
+            get => roofLightsOn;
+            set
+            {
+                roofLightsOn = value;
+                ApplyRoofLightsState();
+            }
         }
 
         public bool GenerateOutsideFence
@@ -329,6 +348,11 @@ namespace ModularCafe
         public void SetBackStorage(GameObject backStoragePrefab)
         {
             backStorage = backStoragePrefab;
+        }
+
+        public void SetRoofLightPanel(GameObject roofLightPrefab)
+        {
+            roofLightPanel = roofLightPrefab;
         }
 
         private static List<GameObject> GetValidPrefabs(GameObject[] source)
@@ -659,6 +683,21 @@ namespace ModularCafe
                 }
             }
 
+            // 7a. Hanging roof lights (every other 1m tile, centered on roof tiles, skipping back-left & front-left obstacles)
+            if (generateRoof && generateRoofLights && roofLightPanel != null)
+            {
+                Transform lightsGroup = CreateGroup("Roof_Lights", root);
+                for (int x = 1; x < Width - 1; x += 2)
+                {
+                    for (int z = 1; z < Length - 1; z += 2)
+                    {
+                        if (IsRoofLightBlocked(x, z)) continue;
+                        GameObject lightInst = SpawnPart(roofLightPanel, lightsGroup, new Vector3(-x, 0f, z), $"roof_light_MOD_{x:00}_{z:00}");
+                        SetLightsEnabled(lightInst, roofLightsOn);
+                    }
+                }
+            }
+
             // 7b. Optional Back Storage (fixed at 0, 0, 0)
             if (showBackStorage && backStorage != null)
             {
@@ -887,6 +926,40 @@ namespace ModularCafe
                 default:
                     return 0;
             }
+        }
+
+        public void ApplyRoofLightsState()
+        {
+            Transform lightsGroup = transform.Find($"{GeneratedRootName}/Roof_Lights");
+            if (lightsGroup == null) return;
+            SetLightsEnabled(lightsGroup.gameObject, roofLightsOn);
+        }
+
+        private static void SetLightsEnabled(GameObject root, bool enabled)
+        {
+            if (root == null) return;
+            Light[] lights = root.GetComponentsInChildren<Light>(true);
+            for (int i = 0; i < lights.Length; i++)
+            {
+                lights[i].enabled = enabled;
+            }
+        }
+
+        private bool IsRoofLightBlocked(int x, int z)
+        {
+            // Back-left corner obstacle (wall trellis / alcove / upper shelves)
+            if ((x <= 3 && z <= 2) || (x <= 1 && z <= 3))
+            {
+                return true;
+            }
+
+            // Front-left corner obstacle (shifts with ExtraLength)
+            if ((x <= 2 && z >= Length - 3) || (x <= 1 && z >= Length - 4))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         private Transform CreateGroup(string groupName, Transform parent)

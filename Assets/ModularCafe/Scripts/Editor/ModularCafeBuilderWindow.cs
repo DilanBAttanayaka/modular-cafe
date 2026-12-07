@@ -31,6 +31,8 @@ namespace ModularCafe.Editor
 
         private Toggle floorToggle;
         private Toggle roofToggle;
+        private Toggle roofLightsToggle;
+        private Toggle roofLightsOnToggle;
         private Toggle backStorageToggle;
         private Toggle outsideFenceToggle;
         private VisualElement outsideSizeContainer;
@@ -213,6 +215,17 @@ namespace ModularCafe.Editor
             toggleGrid.AddToClassList("mc-toggle-grid");
             floorToggle = AddToggle(toggleGrid, "Floor", val => ApplyBoolProp("generateFloor", val));
             roofToggle = AddToggle(toggleGrid, "Roof", val => ApplyBoolProp("generateRoof", val));
+            roofLightsToggle = AddToggle(toggleGrid, "Roof Lights", val => ApplyBoolProp("generateRoofLights", val));
+            roofLightsOnToggle = AddToggle(toggleGrid, "Lights On", val =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Lights");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("roofLightsOn").boolValue = val;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.ApplyRoofLightsState();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+            });
             backStorageToggle = AddToggle(toggleGrid, "Back Storage", val => ApplyBoolProp("showBackStorage", val));
             outsideFenceToggle = AddToggle(toggleGrid, "Outside Fence", val => ApplyBoolProp("generateOutsideFence", val));
             structureCard.Add(toggleGrid);
@@ -369,7 +382,7 @@ namespace ModularCafe.Editor
             {
                 "backLeftCorner", "backRightCorner", "frontLeftCorner", "frontRightCorner",
                 "backPanel", "frontPanel", "frontDoor", "leftPanel", "leftMiddlePanel", "rightPanel", "rightDoor",
-                "floorPanel", "roofPanel",
+                "floorPanel", "roofPanel", "roofLightPanel",
                 "outsideBackRightCorner", "outsideFrontRightCorner",
                 "outsideBackPanel", "outsideFrontPanel", "outsideLeftPanel", "outsideRightPanel",
                 "backStorage",
@@ -416,6 +429,10 @@ namespace ModularCafe.Editor
 
                 floorToggle.SetValueWithoutNotify(targetBuilder.GenerateFloor);
                 roofToggle.SetValueWithoutNotify(targetBuilder.GenerateRoof);
+                roofLightsToggle.SetValueWithoutNotify(targetBuilder.GenerateRoofLights);
+                roofLightsToggle.SetEnabled(targetBuilder.GenerateRoof);
+                roofLightsOnToggle.SetValueWithoutNotify(targetBuilder.RoofLightsOn);
+                roofLightsOnToggle.SetEnabled(targetBuilder.GenerateRoof && targetBuilder.GenerateRoofLights);
                 backStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
                 outsideFenceToggle.SetValueWithoutNotify(targetBuilder.GenerateOutsideFence);
 
