@@ -31,6 +31,7 @@ namespace ModularCafe.Editor
 
         private Toggle floorToggle;
         private Toggle roofToggle;
+        private Toggle backStorageToggle;
         private Toggle outsideFenceToggle;
         private VisualElement outsideSizeContainer;
         private SliderInt extraOutsideWidthSlider;
@@ -212,6 +213,7 @@ namespace ModularCafe.Editor
             toggleGrid.AddToClassList("mc-toggle-grid");
             floorToggle = AddToggle(toggleGrid, "Floor", val => ApplyBoolProp("generateFloor", val));
             roofToggle = AddToggle(toggleGrid, "Roof", val => ApplyBoolProp("generateRoof", val));
+            backStorageToggle = AddToggle(toggleGrid, "Back Storage", val => ApplyBoolProp("showBackStorage", val));
             outsideFenceToggle = AddToggle(toggleGrid, "Outside Fence", val => ApplyBoolProp("generateOutsideFence", val));
             structureCard.Add(toggleGrid);
 
@@ -370,6 +372,7 @@ namespace ModularCafe.Editor
                 "floorPanel", "roofPanel",
                 "outsideBackRightCorner", "outsideFrontRightCorner",
                 "outsideBackPanel", "outsideFrontPanel", "outsideLeftPanel", "outsideRightPanel",
+                "backStorage",
                 "insideTablePrefabs", "outsideRightLineTablePrefab", "outsideTablePrefabs"
             };
 
@@ -413,6 +416,7 @@ namespace ModularCafe.Editor
 
                 floorToggle.SetValueWithoutNotify(targetBuilder.GenerateFloor);
                 roofToggle.SetValueWithoutNotify(targetBuilder.GenerateRoof);
+                backStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
                 outsideFenceToggle.SetValueWithoutNotify(targetBuilder.GenerateOutsideFence);
 
                 outsideSizeContainer.style.display = targetBuilder.GenerateOutsideFence ? DisplayStyle.Flex : DisplayStyle.None;

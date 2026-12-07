@@ -51,15 +51,16 @@ namespace ModularCafe
         [SerializeField] private bool generateFloor = true;
         [SerializeField] private bool generateRoof = true;
         [SerializeField] private bool generateOutsideFence = true;
+        [SerializeField] private bool showBackStorage = true;
         [SerializeField] private bool generateInsideTables = true;
         [SerializeField] private bool generateOutsideTables = true;
 
         [Header("Door Placement")]
-        [Tooltip("Number of front_panel_INSIDE segments placed left of the front door (0 = closest to front-left corner).")]
+        [Tooltip("Number of front_MOD_INSIDE segments placed left of the front door (0 = closest to front-left corner).")]
         [Min(0)]
         [SerializeField] private int frontDoorPosition = 1;
 
-        [Tooltip("Number of right_panel_INSIDE segments placed left of the right door (0 = closest to back-right corner).")]
+        [Tooltip("Number of right_MOD_INSIDE segments placed left of the right door (0 = closest to back-right corner).")]
         [Min(0)]
         [SerializeField] private int rightDoorPosition = 0;
 
@@ -114,6 +115,9 @@ namespace ModularCafe
         [SerializeField] private GameObject outsideLeftPanel;
         [SerializeField] private GameObject outsideRightPanel;
 
+        [Header("Optional Add-Ons")]
+        [SerializeField] private GameObject backStorage;
+
         private const string GeneratedRootName = "__GeneratedCafe";
         private const float TableBaseWidthX = 2.41f;
         private const float TableBaseDepthZ = 1.00f;
@@ -146,6 +150,12 @@ namespace ModularCafe
         {
             get => generateOutsideFence;
             set => generateOutsideFence = value;
+        }
+
+        public bool ShowBackStorage
+        {
+            get => showBackStorage;
+            set => showBackStorage = value;
         }
 
         public bool GenerateInsideTables
@@ -314,6 +324,11 @@ namespace ModularCafe
         public void SetOutsideRightLineTablePrefab(GameObject tablePrefab)
         {
             outsideRightLineTablePrefab = tablePrefab;
+        }
+
+        public void SetBackStorage(GameObject backStoragePrefab)
+        {
+            backStorage = backStoragePrefab;
         }
 
         private static List<GameObject> GetValidPrefabs(GameObject[] source)
@@ -541,7 +556,7 @@ namespace ModularCafe
             Transform backGroup = CreateGroup("Walls_Back", root);
             for (int i = 0; i < BackPanelCount; i++)
             {
-                SpawnPart(backPanel, backGroup, new Vector3(-i, 0f, 0f), $"back_panel_INSIDE_{i:00}");
+                SpawnPart(backPanel, backGroup, new Vector3(-i, 0f, 0f), $"back_MOD_INSIDE_{i:00}");
             }
 
             // 3. Front wall panels (2 + extraWidth) + front_door_INSIDE (4m wide, slidable between panels)
@@ -552,7 +567,7 @@ namespace ModularCafe
             // Panels left of the front door (X: -2.5 - i .. -3.5 - i)
             for (int i = 0; i < frontDoorIdx; i++)
             {
-                SpawnPart(frontPanel, frontGroup, new Vector3(-i, 0f, l), $"front_panel_INSIDE_{i:00}");
+                SpawnPart(frontPanel, frontGroup, new Vector3(-i, 0f, l), $"front_MOD_INSIDE_{i:00}");
             }
 
             // Front door (base X is -7.5..-3.5, which is frontDoorIdx == 1 -> offset 1 - frontDoorIdx)
@@ -561,10 +576,10 @@ namespace ModularCafe
             // Panels right of the front door (shifted by -4 for the 4m door)
             for (int i = frontDoorIdx; i < FrontPanelCount; i++)
             {
-                SpawnPart(frontPanel, frontGroup, new Vector3(-(i + 4), 0f, l), $"front_panel_INSIDE_{i:00}");
+                SpawnPart(frontPanel, frontGroup, new Vector3(-(i + 4), 0f, l), $"front_MOD_INSIDE_{i:00}");
             }
 
-            // 4. Left wall panels (1 + extraLength along +Z); when >= 4 panels, replace the 2 middle panels with 2m left_middle_panel_INSIDE
+            // 4. Left wall panels (1 + extraLength along +Z); when >= 4 panels, replace the 2 middle panels with 2m left_middle_MOD_INSIDE
             Transform leftGroup = CreateGroup("Walls_Left", root);
             int leftCount = LeftPanelCount;
             if (leftCount >= 4 && leftMiddlePanel != null)
@@ -573,22 +588,22 @@ namespace ModularCafe
 
                 for (int j = 0; j < midStart; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
                 }
 
-                // left_middle_panel_INSIDE base spans Z: 4..6 (which is slot index 1 -> offset midStart - 1)
-                SpawnPart(leftMiddlePanel, leftGroup, new Vector3(0f, 0f, midStart - 1), "left_middle_panel_INSIDE");
+                // left_middle_MOD_INSIDE base spans Z: 4..6 (which is slot index 1 -> offset midStart - 1)
+                SpawnPart(leftMiddlePanel, leftGroup, new Vector3(0f, 0f, midStart - 1), "left_middle_MOD_INSIDE");
 
                 for (int j = midStart + 2; j < leftCount; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
                 }
             }
             else
             {
                 for (int j = 0; j < leftCount; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_panel_INSIDE_{j:00}");
+                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
                 }
             }
 
@@ -602,7 +617,7 @@ namespace ModularCafe
             // Panels left of the door (toward back corner, Z: 0.5 .. 0.5 + doorIndex) -> always hide chair & table
             for (int j = 0; j < doorIndex; j++)
             {
-                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j - 4), $"right_panel_INSIDE_{j:00}");
+                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j - 4), $"right_MOD_INSIDE_{j:00}");
                 SetRightPanelFurnitureVisible(panel, false);
             }
 
@@ -612,7 +627,7 @@ namespace ModularCafe
             // Panels right of the door (toward front corner, Z: 4.5 + doorIndex .. 6.5 + l) -> hide chair & table if only 1 panel
             for (int j = doorIndex; j < RightPanelCount; j++)
             {
-                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j), $"right_panel_INSIDE_{j:00}");
+                GameObject panel = SpawnPart(rightPanel, rightGroup, new Vector3(-w, 0f, j), $"right_MOD_INSIDE_{j:00}");
                 SetRightPanelFurnitureVisible(panel, showFurnitureRightOfDoor);
             }
 
@@ -626,7 +641,7 @@ namespace ModularCafe
                 {
                     for (int z = 0; z < floorL; z++)
                     {
-                        SpawnPart(floorPanel, floorGroup, new Vector3(-x, 0f, z), $"floor_panel_{x:00}_{z:00}");
+                        SpawnPart(floorPanel, floorGroup, new Vector3(-x, 0f, z), $"floor_MOD_{x:00}_{z:00}");
                     }
                 }
             }
@@ -639,9 +654,16 @@ namespace ModularCafe
                 {
                     for (int z = 0; z < Length; z++)
                     {
-                        SpawnPart(roofPanel, roofGroup, new Vector3(-x, 0f, z), $"roof_panel_{x:00}_{z:00}");
+                        SpawnPart(roofPanel, roofGroup, new Vector3(-x, 0f, z), $"roof_MOD_{x:00}_{z:00}");
                     }
                 }
+            }
+
+            // 7b. Optional Back Storage (fixed at 0, 0, 0)
+            if (showBackStorage && backStorage != null)
+            {
+                Transform storageGroup = CreateGroup("Back_Storage", root);
+                SpawnPart(backStorage, storageGroup, Vector3.zero, "back_storage");
             }
 
             // 8. Outside Fence Perimeter
@@ -662,25 +684,25 @@ namespace ModularCafe
                 Transform outBackGroup = CreateGroup("Back", outsideGroup);
                 for (int i = 0; i < OutsideBackPanelCount; i++)
                 {
-                    SpawnPart(outsideBackPanel, outBackGroup, new Vector3(-(w + i), 0f, 0f), $"back_panel_OUTSIDE_{i:00}");
+                    SpawnPart(outsideBackPanel, outBackGroup, new Vector3(-(w + i), 0f, 0f), $"back_MOD_OUTSIDE_{i:00}");
                 }
 
                 Transform outFrontGroup = CreateGroup("Front", outsideGroup);
                 for (int i = 0; i < OutsideFrontPanelCount; i++)
                 {
-                    SpawnPart(outsideFrontPanel, outFrontGroup, new Vector3(-i, 0f, frontShiftZ), $"front_panel_OUTSIDE_{i:00}");
+                    SpawnPart(outsideFrontPanel, outFrontGroup, new Vector3(-i, 0f, frontShiftZ), $"front_MOD_OUTSIDE_{i:00}");
                 }
 
                 Transform outLeftGroup = CreateGroup("Left", outsideGroup);
                 for (int j = 0; j < OutsideLeftPanelCount; j++)
                 {
-                    SpawnPart(outsideLeftPanel, outLeftGroup, new Vector3(0f, 0f, l + j), $"left_panel_OUTSIDE_{j:00}");
+                    SpawnPart(outsideLeftPanel, outLeftGroup, new Vector3(0f, 0f, l + j), $"left_MOD_OUTSIDE_{j:00}");
                 }
 
                 Transform outRightGroup = CreateGroup("Right", outsideGroup);
                 for (int j = 0; j < OutsideRightPanelCount; j++)
                 {
-                    SpawnPart(outsideRightPanel, outRightGroup, new Vector3(rightShiftX, 0f, j), $"right_panel_OUTSIDE_{j:00}");
+                    SpawnPart(outsideRightPanel, outRightGroup, new Vector3(rightShiftX, 0f, j), $"right_MOD_OUTSIDE_{j:00}");
                 }
             }
 

@@ -11,6 +11,7 @@ namespace ModularCafe.Editor
         private SerializedProperty generateFloorProp;
         private SerializedProperty generateRoofProp;
         private SerializedProperty generateOutsideFenceProp;
+        private SerializedProperty showBackStorageProp;
         private SerializedProperty generateInsideTablesProp;
         private SerializedProperty generateOutsideTablesProp;
         private SerializedProperty frontDoorPositionProp;
@@ -48,6 +49,7 @@ namespace ModularCafe.Editor
         private SerializedProperty outsideFrontPanelProp;
         private SerializedProperty outsideLeftPanelProp;
         private SerializedProperty outsideRightPanelProp;
+        private SerializedProperty backStorageProp;
 
         private void OnEnable()
         {
@@ -56,6 +58,7 @@ namespace ModularCafe.Editor
             generateFloorProp = serializedObject.FindProperty("generateFloor");
             generateRoofProp = serializedObject.FindProperty("generateRoof");
             generateOutsideFenceProp = serializedObject.FindProperty("generateOutsideFence");
+            showBackStorageProp = serializedObject.FindProperty("showBackStorage");
             generateInsideTablesProp = serializedObject.FindProperty("generateInsideTables");
             generateOutsideTablesProp = serializedObject.FindProperty("generateOutsideTables");
             frontDoorPositionProp = serializedObject.FindProperty("frontDoorPosition");
@@ -93,6 +96,7 @@ namespace ModularCafe.Editor
             outsideFrontPanelProp = serializedObject.FindProperty("outsideFrontPanel");
             outsideLeftPanelProp = serializedObject.FindProperty("outsideLeftPanel");
             outsideRightPanelProp = serializedObject.FindProperty("outsideRightPanel");
+            backStorageProp = serializedObject.FindProperty("backStorage");
         }
 
         public override void OnInspectorGUI()
@@ -117,6 +121,7 @@ namespace ModularCafe.Editor
             DrawDimensionRow("Right Door Position", rightDoorPositionProp, 0, maxRightDoorPos);
             EditorGUILayout.PropertyField(generateFloorProp);
             EditorGUILayout.PropertyField(generateRoofProp);
+            EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Show Back Storage"));
             EditorGUILayout.PropertyField(generateOutsideFenceProp);
             if (generateOutsideFenceProp.boolValue)
             {
@@ -247,6 +252,8 @@ namespace ModularCafe.Editor
             EditorGUILayout.PropertyField(outsideFrontPanelProp);
             EditorGUILayout.PropertyField(outsideLeftPanelProp);
             EditorGUILayout.PropertyField(outsideRightPanelProp);
+            EditorGUILayout.Space(4);
+            EditorGUILayout.PropertyField(backStorageProp);
             EditorGUILayout.Space(6);
             EditorGUILayout.PropertyField(insideTablePrefabsProp, new GUIContent("Inside Table Variants"), true);
             EditorGUILayout.PropertyField(outsideRightLineTablePrefabProp, new GUIContent("Outside Right-Line Table"));
@@ -289,24 +296,25 @@ namespace ModularCafe.Editor
                 FindModel("back_right_corner_INSIDE"),
                 FindModel("front_left_corner_INSIDE"),
                 FindModel("front_right_corner_INSIDE"),
-                FindModel("back_panel_INSIDE"),
-                FindModel("front_panel_INSIDE"),
-                FindModel("left_panel_INSIDE"),
-                FindModel("right_panel_INSIDE"),
-                FindModel("floor_panel_COMMON"),
-                FindModel("roof_panel_INSIDE")
+                FindModel("back_MOD_INSIDE"),
+                FindModel("front_MOD_INSIDE"),
+                FindModel("left_MOD_INSIDE"),
+                FindModel("right_MOD_INSIDE"),
+                FindModel("floor_MOD_COMMON"),
+                FindModel("roof_MOD_INSIDE")
             );
-            builder.SetLeftMiddlePanel(FindModel("left_middle_panel_INSIDE"));
+            builder.SetLeftMiddlePanel(FindModel("left_middle_MOD_INSIDE"));
             builder.SetFrontDoor(FindModel("front_door_INSIDE"));
             builder.SetRightDoor(FindModel("right_door_INSIDE"));
             builder.SetOutsideParts(
                 FindModel("back_right_corner_OUTSIDE"),
                 FindModel("front_right_corner_OUTSIDE"),
-                FindModel("back_panel_OUTSIDE"),
-                FindModel("front_panel_OUTSIDE"),
-                FindModel("left_panel_OUTSIDE"),
-                FindModel("right_panel_OUTSIDE")
+                FindModel("back_MOD_OUTSIDE"),
+                FindModel("front_MOD_OUTSIDE"),
+                FindModel("left_MOD_OUTSIDE"),
+                FindModel("right_MOD_OUTSIDE")
             );
+            builder.SetBackStorage(FindModel("back_storage"));
             builder.SetInsideTablePrefabs(
                 FindModel("2chair_square_table"),
                 FindModel("3chair_round_table")
