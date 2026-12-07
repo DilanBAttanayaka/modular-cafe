@@ -34,6 +34,12 @@ namespace ModularCafe.Editor
         private Toggle roofLightsToggle;
         private Toggle roofLightsOnToggle;
         private Toggle backStorageToggle;
+        private Toggle cafeSignToggle;
+        private VisualElement cafeSignContainer;
+        private TextField signLine1Field;
+        private TextField signLine2Field;
+        private Slider signScaleSlider;
+        private Slider signSpacingSlider;
         private Toggle outsideFenceToggle;
         private VisualElement outsideSizeContainer;
         private SliderInt extraOutsideWidthSlider;
@@ -236,6 +242,39 @@ namespace ModularCafe.Editor
             structureCard.Add(outsideSizeContainer);
             scroll.Add(structureCard);
 
+            // 4b. Cafe Sign (3D Lightboard) Card
+            var signCard = CreateCard("CAFE SIGN (3D LIGHTBOARD)");
+            cafeSignToggle = new Toggle("Show 3D Cafe Sign");
+            cafeSignToggle.style.marginBottom = 6;
+            cafeSignToggle.RegisterValueChangedCallback(evt =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Sign");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("showCafeSign").boolValue = evt.newValue;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.RebuildCafeSignOnly();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+                RefreshFromTarget();
+            });
+            signCard.Add(cafeSignToggle);
+
+            cafeSignContainer = new VisualElement();
+            signLine1Field = new TextField("Line 1");
+            signLine1Field.style.marginBottom = 4;
+            signLine1Field.RegisterValueChangedCallback(evt => ApplySignStringProp("cafeSignLine1", evt.newValue));
+            cafeSignContainer.Add(signLine1Field);
+
+            signLine2Field = new TextField("Line 2");
+            signLine2Field.style.marginBottom = 6;
+            signLine2Field.RegisterValueChangedCallback(evt => ApplySignStringProp("cafeSignLine2", evt.newValue));
+            cafeSignContainer.Add(signLine2Field);
+
+            signScaleSlider = AddFloatSlider(cafeSignContainer, "Sign Scale", 0.4f, 1.5f, val => ApplySignFloatProp("cafeSignScale", val));
+            signSpacingSlider = AddFloatSlider(cafeSignContainer, "Letter Spacing", 0.0f, 0.12f, val => ApplySignFloatProp("cafeSignLetterSpacing", val));
+            signCard.Add(cafeSignContainer);
+            scroll.Add(signCard);
+
             // 5. Furniture & Tables Card
             var furnitureCard = CreateCard("RESPONSIVE FURNITURE");
             var tableToggles = new VisualElement();
@@ -385,7 +424,7 @@ namespace ModularCafe.Editor
                 "floorPanel", "roofPanel", "roofLightPanel",
                 "outsideBackRightCorner", "outsideFrontRightCorner",
                 "outsideBackPanel", "outsideFrontPanel", "outsideLeftPanel", "outsideRightPanel",
-                "backStorage",
+                "backStorage", "lightboardLettersPrefab", "lightboardIconPrefab", "lightboardMaterial",
                 "insideTablePrefabs", "outsideRightLineTablePrefab", "outsideTablePrefabs"
             };
 
@@ -434,6 +473,12 @@ namespace ModularCafe.Editor
                 roofLightsOnToggle.SetValueWithoutNotify(targetBuilder.RoofLightsOn);
                 roofLightsOnToggle.SetEnabled(targetBuilder.GenerateRoof && targetBuilder.GenerateRoofLights);
                 backStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
+                cafeSignToggle.SetValueWithoutNotify(targetBuilder.ShowCafeSign);
+                cafeSignContainer.style.display = targetBuilder.ShowCafeSign ? DisplayStyle.Flex : DisplayStyle.None;
+                signLine1Field.SetValueWithoutNotify(targetBuilder.CafeSignLine1 ?? "");
+                signLine2Field.SetValueWithoutNotify(targetBuilder.CafeSignLine2 ?? "");
+                signScaleSlider.SetValueWithoutNotify(targetBuilder.CafeSignScale);
+                signSpacingSlider.SetValueWithoutNotify(targetBuilder.CafeSignLetterSpacing);
                 outsideFenceToggle.SetValueWithoutNotify(targetBuilder.GenerateOutsideFence);
 
                 outsideSizeContainer.style.display = targetBuilder.GenerateOutsideFence ? DisplayStyle.Flex : DisplayStyle.None;
@@ -756,6 +801,28 @@ namespace ModularCafe.Editor
             });
             parent.Add(toggle);
             return toggle;
+        }
+
+        private void ApplySignStringProp(string propName, string val)
+        {
+            if (isRefreshing || targetBuilder == null || serializedBuilder == null) return;
+            Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Edit Cafe Sign Text");
+            serializedBuilder.Update();
+            serializedBuilder.FindProperty(propName).stringValue = val ?? "";
+            serializedBuilder.ApplyModifiedProperties();
+            targetBuilder.RebuildCafeSignOnly();
+            EditorUtility.SetDirty(targetBuilder.gameObject);
+        }
+
+        private void ApplySignFloatProp(string propName, float val)
+        {
+            if (isRefreshing || targetBuilder == null || serializedBuilder == null) return;
+            Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Adjust Cafe Sign");
+            serializedBuilder.Update();
+            serializedBuilder.FindProperty(propName).floatValue = val;
+            serializedBuilder.ApplyModifiedProperties();
+            targetBuilder.RebuildCafeSignOnly();
+            EditorUtility.SetDirty(targetBuilder.gameObject);
         }
     }
 }

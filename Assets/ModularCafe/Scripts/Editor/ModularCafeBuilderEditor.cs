@@ -12,6 +12,11 @@ namespace ModularCafe.Editor
         private SerializedProperty generateRoofProp;
         private SerializedProperty generateRoofLightsProp;
         private SerializedProperty roofLightsOnProp;
+        private SerializedProperty showCafeSignProp;
+        private SerializedProperty cafeSignLine1Prop;
+        private SerializedProperty cafeSignLine2Prop;
+        private SerializedProperty cafeSignScaleProp;
+        private SerializedProperty cafeSignLetterSpacingProp;
         private SerializedProperty generateOutsideFenceProp;
         private SerializedProperty showBackStorageProp;
         private SerializedProperty generateInsideTablesProp;
@@ -53,6 +58,9 @@ namespace ModularCafe.Editor
         private SerializedProperty outsideLeftPanelProp;
         private SerializedProperty outsideRightPanelProp;
         private SerializedProperty backStorageProp;
+        private SerializedProperty lightboardLettersProp;
+        private SerializedProperty lightboardIconProp;
+        private SerializedProperty lightboardMaterialProp;
 
         private void OnEnable()
         {
@@ -62,6 +70,11 @@ namespace ModularCafe.Editor
             generateRoofProp = serializedObject.FindProperty("generateRoof");
             generateRoofLightsProp = serializedObject.FindProperty("generateRoofLights");
             roofLightsOnProp = serializedObject.FindProperty("roofLightsOn");
+            showCafeSignProp = serializedObject.FindProperty("showCafeSign");
+            cafeSignLine1Prop = serializedObject.FindProperty("cafeSignLine1");
+            cafeSignLine2Prop = serializedObject.FindProperty("cafeSignLine2");
+            cafeSignScaleProp = serializedObject.FindProperty("cafeSignScale");
+            cafeSignLetterSpacingProp = serializedObject.FindProperty("cafeSignLetterSpacing");
             generateOutsideFenceProp = serializedObject.FindProperty("generateOutsideFence");
             showBackStorageProp = serializedObject.FindProperty("showBackStorage");
             generateInsideTablesProp = serializedObject.FindProperty("generateInsideTables");
@@ -103,6 +116,9 @@ namespace ModularCafe.Editor
             outsideLeftPanelProp = serializedObject.FindProperty("outsideLeftPanel");
             outsideRightPanelProp = serializedObject.FindProperty("outsideRightPanel");
             backStorageProp = serializedObject.FindProperty("backStorage");
+            lightboardLettersProp = serializedObject.FindProperty("lightboardLettersPrefab");
+            lightboardIconProp = serializedObject.FindProperty("lightboardIconPrefab");
+            lightboardMaterialProp = serializedObject.FindProperty("lightboardMaterial");
         }
 
         public override void OnInspectorGUI()
@@ -140,6 +156,16 @@ namespace ModularCafe.Editor
                 EditorGUI.indentLevel--;
             }
             EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Show Back Storage"));
+            EditorGUILayout.PropertyField(showCafeSignProp, new GUIContent("Show Cafe Sign"));
+            if (showCafeSignProp.boolValue)
+            {
+                EditorGUI.indentLevel++;
+                EditorGUILayout.PropertyField(cafeSignLine1Prop, new GUIContent("Sign Line 1"));
+                EditorGUILayout.PropertyField(cafeSignLine2Prop, new GUIContent("Sign Line 2"));
+                EditorGUILayout.PropertyField(cafeSignScaleProp, new GUIContent("Sign Scale"));
+                EditorGUILayout.PropertyField(cafeSignLetterSpacingProp, new GUIContent("Letter Spacing"));
+                EditorGUI.indentLevel--;
+            }
             EditorGUILayout.PropertyField(generateOutsideFenceProp);
             if (generateOutsideFenceProp.boolValue)
             {
@@ -273,6 +299,9 @@ namespace ModularCafe.Editor
             EditorGUILayout.PropertyField(outsideRightPanelProp);
             EditorGUILayout.Space(4);
             EditorGUILayout.PropertyField(backStorageProp);
+            EditorGUILayout.PropertyField(lightboardLettersProp, new GUIContent("Lightboard Letters"));
+            EditorGUILayout.PropertyField(lightboardIconProp, new GUIContent("Lightboard Coffee Icon"));
+            EditorGUILayout.PropertyField(lightboardMaterialProp, new GUIContent("Lightboard Material"));
             EditorGUILayout.Space(6);
             EditorGUILayout.PropertyField(insideTablePrefabsProp, new GUIContent("Inside Table Variants"), true);
             EditorGUILayout.PropertyField(outsideRightLineTablePrefabProp, new GUIContent("Outside Right-Line Table"));
@@ -337,6 +366,8 @@ namespace ModularCafe.Editor
             builder.SetBackStorage(FindModel("back_storage"));
             GameObject roofLightPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ModularCafe/Prefabs/roof_light_MOD_INSIDE.prefab");
             builder.SetRoofLightPanel(roofLightPrefab != null ? roofLightPrefab : FindModel("roof_light_MOD_INSIDE"));
+            Material goldMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/ModularCafe/Materials/Mat_Lightboard_Gold.mat");
+            builder.SetCafeSignAssets(FindModel("fraunces_letters"), FindModel("coffee_icon_lightboard"), goldMat);
             builder.SetInsideTablePrefabs(
                 FindModel("2chair_square_table"),
                 FindModel("3chair_round_table")
