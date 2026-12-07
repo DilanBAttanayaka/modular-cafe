@@ -3,7 +3,17 @@ guid: 89c8a0380df61f244bd0ed9a9863e42b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crust_Warm
+    second: {fileID: 2100000, guid: 340522d64c5073c44bb7e0822e4ce80f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sesame_White
+    second: {fileID: 2100000, guid: 24dcca4b6768e7a4b8e0c2dc862bb7c9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,27 @@ guid: 41aadf7ccc95fae4683d5f05371468a9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White
+    second: {fileID: 2100000, guid: f66fb9cd6c30193448b41635402aa94d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Green
+    second: {fileID: 2100000, guid: 8b922ebadc346e145bf0a4429f44557a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Pink
+    second: {fileID: 2100000, guid: c29c4e81998a8fc47a6a3fa78bc29b40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Yellow
+    second: {fileID: 2100000, guid: affa8d5842133864b91da1c5dccbbf69, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

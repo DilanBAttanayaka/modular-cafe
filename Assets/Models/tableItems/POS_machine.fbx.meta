@@ -3,7 +3,57 @@ guid: fd00480e6a5cf2941818b3dc7ab0de90
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Charcoal.002
+    second: {fileID: 2100000, guid: c7957314de8461f4fa936c6863c52383, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Cream.002
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Dark.002
+    second: {fileID: 2100000, guid: 4e8e7e986cf596d4a810304753db980a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Gold.002
+    second: {fileID: 2100000, guid: cac03cb7e2b41f343a96c1ed6c5ca1c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_KeyGray.002
+    second: {fileID: 2100000, guid: e225f84c101b5f547a902ece28f86d4f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_KeyGreen.002
+    second: {fileID: 2100000, guid: e5c1fb46bfdcf40499e831582be4b7b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_KeyRed.002
+    second: {fileID: 2100000, guid: 9086e54be6c84ba49b14bc3945ce335a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_KeyYellow.002
+    second: {fileID: 2100000, guid: aaaf6e65f1b84184a99258e2eb7112c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_UI_Atlas.002
+    second: {fileID: 2100000, guid: 1090788db8e45c144943fa8800401200, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Wood.002
+    second: {fileID: 2100000, guid: 8d7e2a0262428024ea57a144eff55c30, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

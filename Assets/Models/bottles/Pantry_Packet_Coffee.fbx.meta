@@ -3,7 +3,27 @@ guid: 46745a23f27c2e046a1b91cc4bbc906e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_Back.001
+    second: {fileID: 2100000, guid: c489faeeb5c31cf46bbb8fb696c2e73a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Clip
+    second: {fileID: 2100000, guid: 67400f9697407d348b78dbb46eda8b91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Olive_Green.001
+    second: {fileID: 2100000, guid: 7ff854aa40d64574fafe44de6365a957, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Pantry_Labels.001
+    second: {fileID: 2100000, guid: 1503cf9e2bd944841bb79bf9f17fb657, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

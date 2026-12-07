@@ -3,7 +3,22 @@ guid: 4ec153e9c0159444099a84a594948bce
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crumb_Cream
+    second: {fileID: 2100000, guid: 35c3d397333d9ed4394e9f85637132ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crust_Rustic
+    second: {fileID: 2100000, guid: e46f9a688419b5c4a9420d95b4f34bef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Flour_Dust
+    second: {fileID: 2100000, guid: 2d2b7c78ce09bcd4d80bc6769045a631, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

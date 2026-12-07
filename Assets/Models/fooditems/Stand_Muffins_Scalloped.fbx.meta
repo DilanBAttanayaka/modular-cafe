@@ -3,7 +3,37 @@ guid: bbd9e2dfc152e8645a1f4b032ad56a78
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Choc_Glaze.002
+    second: {fileID: 2100000, guid: 2e271e6ef11c6a847a4b99b4dfa42dc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_Ceramic
+    second: {fileID: 2100000, guid: 9daf9abc56c3a6f47839da1286182f37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White.001
+    second: {fileID: 2100000, guid: 5a643d3df87b74d49864fa32bc685468, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Muffin_Liner.001
+    second: {fileID: 2100000, guid: 0538d3638e1e5e64486de7ad635d2da8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sponge_Vanilla.001
+    second: {fileID: 2100000, guid: 47876bbfca095724a8a1e230d7c058f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Stand.001
+    second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

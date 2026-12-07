@@ -3,7 +3,27 @@ guid: 6d0b055dd24b2a94aa725b6ee4e3b1f2
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Glass_01
+    second: {fileID: 2100000, guid: 245dd9761e0181847b2e69a0b8d47bc3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Green
+    second: {fileID: 2100000, guid: ac880320a7881b44b9174d72f9d3f63a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material.011
+    second: {fileID: 2100000, guid: 7a787efb67e407c429e44f48d566823a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Wood.001
+    second: {fileID: 2100000, guid: c3665d80a72b42e4aa9acabd1f9f698b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

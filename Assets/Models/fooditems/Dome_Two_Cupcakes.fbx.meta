@@ -3,7 +3,42 @@ guid: 48e80d6823f128c43a3622a1e0fb671f
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Biscuit_Crust.001
+    second: {fileID: 2100000, guid: c6f98a38e339aed42b97e76af7add677, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Caramel_Nut.003
+    second: {fileID: 2100000, guid: ddaa286765ef7e94c94437e4fc0df21a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White.002
+    second: {fileID: 2100000, guid: 5a643d3df87b74d49864fa32bc685468, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cupcake_Liner.001
+    second: {fileID: 2100000, guid: ada3504f22d317d46b66128cbaf5c882, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Dome_Glass
+    second: {fileID: 2100000, guid: f555b88886486274c8383ae5078ae4f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Knob
+    second: {fileID: 2100000, guid: e413bee3147c4dd4bac6e70e6a0a6834, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Stand.002
+    second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

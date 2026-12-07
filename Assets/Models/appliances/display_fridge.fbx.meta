@@ -3,7 +3,117 @@ guid: a943382a6818dd447a95d7601ce56763
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Can_Olive.003
+    second: {fileID: 2100000, guid: 7fb0848e49d68414895998d8fcd0da2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Can_Terra.002
+    second: {fileID: 2100000, guid: f05917589a5286f4dad753e742ff9276, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_BerryRed.002
+    second: {fileID: 2100000, guid: 9a089f21b84476e4ba9ffd00340ea9bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Blueberry.002
+    second: {fileID: 2100000, guid: 2eebcba48483f4e44805905b89f313b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Caramel.002
+    second: {fileID: 2100000, guid: 6e1bfafd6d7bc1e46846db6390411348, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Cocoa.002
+    second: {fileID: 2100000, guid: c4e84a3db9c811a40af0e8a84d5a4d32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Croissant.002
+    second: {fileID: 2100000, guid: 2c88d3eca9a5cb44ca9e22ce86e43fab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Atlas.003
+    second: {fileID: 2100000, guid: c62d57d73bee4874e94c079ed99e3dd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Charcoal.003
+    second: {fileID: 2100000, guid: 64419166a0780ef4c852ec3d627f4c0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Cream.002
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Dark.002
+    second: {fileID: 2100000, guid: dde6e0edd45dddd4bbc5e2ce468724b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Gold.003
+    second: {fileID: 2100000, guid: d66542fcabc6e3b44b6ef96a639450c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Interior.002
+    second: {fileID: 2100000, guid: 07da10fdd1672f04a8b70d798dfc312c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_LED.002
+    second: {fileID: 2100000, guid: 034a063177580bd4c83f8a4e7b323940, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Olive.002
+    second: {fileID: 2100000, guid: 8005b460b644e364a80df0e2d14def2e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_OliveDark.002
+    second: {fileID: 2100000, guid: deb83cf082bc19a4b94ade97f497eaf1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Brown.002
+    second: {fileID: 2100000, guid: 7c2e6bfa3925e91458b3a739463afadb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Green.002
+    second: {fileID: 2100000, guid: ac880320a7881b44b9174d72f9d3f63a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Orange.002
+    second: {fileID: 2100000, guid: 9217e36ff2f3ed94a9b855aae54b4ca9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Pink.003
+    second: {fileID: 2100000, guid: b09e7962fedc5f54e81226bcc3eb43d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Juice_Yellow.002
+    second: {fileID: 2100000, guid: a81cc494d3292b14c907ffab5b9fdfc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_fridge_glass
+    second: {fileID: 2100000, guid: 50ed1af38dba12f4d9b329899f9ad92b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

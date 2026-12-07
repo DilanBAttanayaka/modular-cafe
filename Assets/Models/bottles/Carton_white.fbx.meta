@@ -3,7 +3,22 @@ guid: bd40ebf7688042a41b5a6c2a780fce28
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Atlas.003
+    second: {fileID: 2100000, guid: c62d57d73bee4874e94c079ed99e3dd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Cream.002
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Olive.002
+    second: {fileID: 2100000, guid: 8005b460b644e364a80df0e2d14def2e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

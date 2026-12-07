@@ -3,7 +3,42 @@ guid: f8db21f0ad4dd044983e33516c2dd25e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Body_Dark.001
+    second: {fileID: 2100000, guid: 8250ae172643fd34c8b785d5136f746b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Collar_Dark
+    second: {fileID: 2100000, guid: caa09841f29d1874ab7222926a2a0826, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Glass_Pitcher
+    second: {fileID: 2100000, guid: 8f290f601a1aa314c9688118e2bf98e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_LED
+    second: {fileID: 2100000, guid: ed492de79d0b67d4ea318e2efb8d64b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Trim.001
+    second: {fileID: 2100000, guid: 8330eff552ec3bc43ae9e31a88bc0b72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Rubber_Feet.001
+    second: {fileID: 2100000, guid: d28e2de59f15c0c41a4a6059077852fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Steel_Blades
+    second: {fileID: 2100000, guid: 3de309518f219d1479b2e5b3662d4749, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

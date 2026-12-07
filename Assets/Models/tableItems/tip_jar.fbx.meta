@@ -3,7 +3,37 @@ guid: 5a51551d9aac54f4f94e79d237642ce0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_CoinGold.002
+    second: {fileID: 2100000, guid: d4abac1435e7d6a4cb60b1ff32f2034a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Cream.002
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Dark.002
+    second: {fileID: 2100000, guid: 4e8e7e986cf596d4a810304753db980a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Glass.002
+    second: {fileID: 2100000, guid: 31eb7d01d12b3e246b6e15cb072246d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_Gold.002
+    second: {fileID: 2100000, guid: cac03cb7e2b41f343a96c1ed6c5ca1c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_POS_UI_Atlas.002
+    second: {fileID: 2100000, guid: 1090788db8e45c144943fa8800401200, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: b23dfbd36a2fed44a9c01b7c22458f66
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Ceramic_Cup
+    second: {fileID: 2100000, guid: 6658866debd68d2488973e5d11996cf6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

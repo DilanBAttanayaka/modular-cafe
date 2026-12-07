@@ -3,7 +3,42 @@ guid: 07ad3489bdf3e864aa481d4197f976b0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Bean_Dark
+    second: {fileID: 2100000, guid: 5e192759a398baf43bd3f4b5ad9f2a31, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Body_Dark
+    second: {fileID: 2100000, guid: 1ea941b5cbe5d3343b3968ea429d1e99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Brushed_Steel
+    second: {fileID: 2100000, guid: c0e8592eb4c11c54f8d88720dd072b9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Dark_Bay
+    second: {fileID: 2100000, guid: 88397e312c93a0c45998d0679f2dac23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Trim
+    second: {fileID: 2100000, guid: 0108cb93bf9940642998474466800fa8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_appliance_Glass
+    second: {fileID: 2100000, guid: 32ce166e685f9644db51f911fcb25dae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_appliance_light
+    second: {fileID: 2100000, guid: 78bcf576fb56ceb419e644b7b251ea39, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

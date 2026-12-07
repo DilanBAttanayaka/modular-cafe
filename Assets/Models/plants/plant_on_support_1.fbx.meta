@@ -3,7 +3,47 @@ guid: 847b8b4b05246cc4abe096c6283f9ed1
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Bronze
+    second: {fileID: 2100000, guid: eb5c4c357a648d443be517ffb86d06a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Gold
+    second: {fileID: 2100000, guid: 171f57161ccddd849865b22716676b75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafDark
+    second: {fileID: 2100000, guid: bb920dc431e14284fa432a12e66e94a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafLight
+    second: {fileID: 2100000, guid: acc5039ec44333643aafed36f3febbf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafMid
+    second: {fileID: 2100000, guid: adc007af82f11294eaba6aaf4799ad9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafVar
+    second: {fileID: 2100000, guid: a421e8ba218506a429c6db4cd2fce079, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Olive
+    second: {fileID: 2100000, guid: cbb7e795e58be9045989f52b4a2a5cd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Soil
+    second: {fileID: 2100000, guid: 71ef18f28d3896a4d831c391a1f9849e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

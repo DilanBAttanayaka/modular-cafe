@@ -3,7 +3,12 @@ guid: 476e48653943ebe4580531d4367fccc8
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Plants_CuteAtlas.001
+    second: {fileID: 2100000, guid: 73fb0613d50ba8c4bb593457b4399dda, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

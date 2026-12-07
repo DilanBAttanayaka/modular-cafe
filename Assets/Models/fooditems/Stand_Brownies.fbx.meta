@@ -3,7 +3,22 @@ guid: b3582a4c5d4e5d94298a9e799b3eaaa0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Caramel_Nut.002
+    second: {fileID: 2100000, guid: ddaa286765ef7e94c94437e4fc0df21a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Choc_Brownie.002
+    second: {fileID: 2100000, guid: 15c3b493d3a1e7e4e91e0ef6011b72d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Stand.001
+    second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

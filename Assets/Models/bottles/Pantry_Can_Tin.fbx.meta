@@ -3,7 +3,17 @@ guid: bb18a43794ad88d49bc898f9e764041c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Pantry_Labels.001
+    second: {fileID: 2100000, guid: 1503cf9e2bd944841bb79bf9f17fb657, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Tin_Silver.001
+    second: {fileID: 2100000, guid: 9493df821f497c04b9fa4e8da602ebb1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,22 @@ guid: e5243490f567a2f4a84ea78b5d5d12bb
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Choc_Glaze.004
+    second: {fileID: 2100000, guid: 13f010b9e17861b4bb69d14fa82506a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Muffin_Liner
+    second: {fileID: 2100000, guid: 68b26de3cc896b44f8af88c9347cdc0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sponge_Vanilla
+    second: {fileID: 2100000, guid: 65b80e5af1b7e9344b5b7f42dca47180, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

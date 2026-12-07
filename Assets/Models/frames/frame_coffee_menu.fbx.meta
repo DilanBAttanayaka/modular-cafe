@@ -3,7 +3,22 @@ guid: 67336a228b9af694099e8fe085521a06
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_ArtAtlas.008
+    second: {fileID: 2100000, guid: da50fb8872c7e834eac2e7843371236c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Dark.005
+    second: {fileID: 2100000, guid: efdb2d7c16000a548ad589d9f1b10f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Wood
+    second: {fileID: 2100000, guid: c3665d80a72b42e4aa9acabd1f9f698b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

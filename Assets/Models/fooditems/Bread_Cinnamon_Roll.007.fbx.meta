@@ -3,7 +3,22 @@ guid: 80f37fae623505c449a445e61c578699
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cinnamon_Dark
+    second: {fileID: 2100000, guid: 84398489f5d6d6b4e8bd4804ad98b43b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crust_Golden
+    second: {fileID: 2100000, guid: 4b9acf4433ce9ba478315ca33202cdf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Icing_White
+    second: {fileID: 2100000, guid: defc46087d3a56d4390d83806f8bec21, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

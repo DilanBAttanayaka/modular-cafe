@@ -3,7 +3,22 @@ guid: 1b97419f132c64743934aa25ffaa2693
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_Back.001
+    second: {fileID: 2100000, guid: c489faeeb5c31cf46bbb8fb696c2e73a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Kraft_Caramel.001
+    second: {fileID: 2100000, guid: 258de84d80a61124c983a7aef5f82cbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Pantry_Labels.001
+    second: {fileID: 2100000, guid: 1503cf9e2bd944841bb79bf9f17fb657, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

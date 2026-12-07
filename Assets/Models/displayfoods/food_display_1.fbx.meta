@@ -3,7 +3,182 @@ guid: 3b09f12433963714092c3a7431dda3c4
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Biscuit_Crust
+    second: {fileID: 2100000, guid: 6324f2a8b8c851244a068e8b3afdd2b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Biscuit_Crust.002
+    second: {fileID: 2100000, guid: 6324f2a8b8c851244a068e8b3afdd2b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Blueberry
+    second: {fileID: 2100000, guid: 7072fab84477a7940bb90ab7d0d53560, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Caramel_Nut.004
+    second: {fileID: 2100000, guid: bddedd9138ec2914aa635be3e5f83b66, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cheese_Yellow
+    second: {fileID: 2100000, guid: 5f3ff05a01a129b4595b59882a891108, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Choc_Brownie.004
+    second: {fileID: 2100000, guid: 8d438a4ddef645a44978fc7f6eb4caf2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Choc_Glaze.004
+    second: {fileID: 2100000, guid: 13f010b9e17861b4bb69d14fa82506a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White
+    second: {fileID: 2100000, guid: f66fb9cd6c30193448b41635402aa94d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crust_Golden
+    second: {fileID: 2100000, guid: 4b9acf4433ce9ba478315ca33202cdf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Crust_Warm
+    second: {fileID: 2100000, guid: 340522d64c5073c44bb7e0822e4ce80f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Dough_Light
+    second: {fileID: 2100000, guid: 778115da5072ade46808786cdb3ba036, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Cocoa.001
+    second: {fileID: 2100000, guid: c4e84a3db9c811a40af0e8a84d5a4d32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Frame_Dark
+    second: {fileID: 2100000, guid: e4e94b855007daa48986144f79078250, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Cream.001
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Trim.002
+    second: {fileID: 2100000, guid: 37ce0e578f695d04d8f27075a0583a83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Jam_Pink
+    second: {fileID: 2100000, guid: 5cc91f1d7f92d5a47b1a9ea3297c7f06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Jam_Pink.001
+    second: {fileID: 2100000, guid: 5cc91f1d7f92d5a47b1a9ea3297c7f06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Leaf_Green
+    second: {fileID: 2100000, guid: 6a4afd469440c434d8ebaecba34145f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Leaf_Green.002
+    second: {fileID: 2100000, guid: 6a4afd469440c434d8ebaecba34145f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Green
+    second: {fileID: 2100000, guid: 8b922ebadc346e145bf0a4429f44557a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Pink
+    second: {fileID: 2100000, guid: c29c4e81998a8fc47a6a3fa78bc29b40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Macaron_Yellow
+    second: {fileID: 2100000, guid: affa8d5842133864b91da1c5dccbbf69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material
+    second: {fileID: 2100000, guid: 957092d1bcf1bdb43847038a951e5d7b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material.008
+    second: {fileID: 2100000, guid: 16bbaaf05e5ce594bb5f198f92416e78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material.009
+    second: {fileID: 2100000, guid: bca44f71c7e1f4648abb55e38c3ec4fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Poppy_Dark
+    second: {fileID: 2100000, guid: 04a55789f6d3a2548854ec1c944789ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Rubber_Feet.002
+    second: {fileID: 2100000, guid: 87022475380742b4d925c7444681a8d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sesame_White
+    second: {fileID: 2100000, guid: 24dcca4b6768e7a4b8e0c2dc862bb7c9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Sponge_Vanilla
+    second: {fileID: 2100000, guid: 65b80e5af1b7e9344b5b7f42dca47180, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Strawberry_Red
+    second: {fileID: 2100000, guid: 7b9d3e9dcf7662e459b87df8b0022c69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Strawberry_Red.002
+    second: {fileID: 2100000, guid: 7b9d3e9dcf7662e459b87df8b0022c69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Tray_Cream
+    second: {fileID: 2100000, guid: a418c3691aa225f4c950b9aa18fe4cbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Warm_LED
+    second: {fileID: 2100000, guid: a1abd2896d8424f4e86a0498e6ceb1fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Shelf
+    second: {fileID: 2100000, guid: 67f5c8ef62036844a90ecd8ea5869ed6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_fooddisplay_glass
+    second: {fileID: 2100000, guid: 1a72fa7f79ead284aa66220ac4e8f73b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

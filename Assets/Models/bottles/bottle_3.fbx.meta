@@ -3,7 +3,27 @@ guid: 28ba550d09c95014eb2f96c3e1b80489
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Amber.003
+    second: {fileID: 2100000, guid: 8a81657b52a193b42b799a0e25016f14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Cream.003
+    second: {fileID: 2100000, guid: 1db9b0059803c5e4da367ce193829c41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Dark.003
+    second: {fileID: 2100000, guid: efdb2d7c16000a548ad589d9f1b10f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Rope.003
+    second: {fileID: 2100000, guid: 4ac7f24022ccfe647aceb0bdb6ea4b24, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

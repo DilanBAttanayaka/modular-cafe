@@ -3,7 +3,17 @@ guid: 5f1761a8d4d26414f8972113d1bd72cb
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_Ceramic
+    second: {fileID: 2100000, guid: 9daf9abc56c3a6f47839da1286182f37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Stand.001
+    second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

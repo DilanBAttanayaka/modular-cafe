@@ -3,7 +3,22 @@ guid: 0c85d7f1beb563a4483782f4b21ba2a8
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_lightcase
+    second: {fileID: 2100000, guid: 29cdc01e8d8aed047b8f6d2b22dce532, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_lightglass.001
+    second: {fileID: 2100000, guid: 7a56b155feb972d4caa8e1fa906f7853, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wire
+    second: {fileID: 2100000, guid: 51d0948f69f04704ea03e46f519caf1c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

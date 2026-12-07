@@ -3,7 +3,72 @@ guid: b33981b562e6ca044b1e9c22c201f86c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cafe_Sign_Faces.001
+    second: {fileID: 2100000, guid: 49bba1480d5de16478ca0b9560fc28b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gold_Brass
+    second: {fileID: 2100000, guid: c3201806e1bc08743806083a3a541041, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material.007
+    second: {fileID: 2100000, guid: c96e1f1d687f28940902bbc3d9bc41ba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Metal_Dark
+    second: {fileID: 2100000, guid: e6c09f5d0d52f294fb738a947c24da48, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Bronze.001
+    second: {fileID: 2100000, guid: eb5c4c357a648d443be517ffb86d06a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Bulb.001
+    second: {fileID: 2100000, guid: 814b433c96dfa6d4090209c46b2b387f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Gold.001
+    second: {fileID: 2100000, guid: 171f57161ccddd849865b22716676b75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Dark
+    second: {fileID: 2100000, guid: fc43d951b4dde3043bae24adc57f6206, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_dark_green
+    second: {fileID: 2100000, guid: f50f5a521762f934688b3f5a44d7546b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_dark
+    second: {fileID: 2100000, guid: 2b71a37b8e1427f44b8a7ea6db0871bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_dark.001
+    second: {fileID: 2100000, guid: 18c53d0584287c94ba18d3a4d927f61d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_light
+    second: {fileID: 2100000, guid: 39bcc701f4654774291ce6425ed4ddd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_light.001
+    second: {fileID: 2100000, guid: 3abc737845679e34d9b79c649dd9a08e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,17 @@ guid: 599b94d4fa938394eac1ee10e422be4a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cafe_Sign_Faces.002
+    second: {fileID: 2100000, guid: 49bba1480d5de16478ca0b9560fc28b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Warm.001
+    second: {fileID: 2100000, guid: e01fcf1479af853418490e02caa4a33c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

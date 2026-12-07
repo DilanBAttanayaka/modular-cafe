@@ -3,7 +3,57 @@ guid: aec1abce6d23f7d418d27b104896fda5
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Brass_GroupHead
+    second: {fileID: 2100000, guid: a634ceb97696a2f41bc4b6741521e017, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Brass_Trim
+    second: {fileID: 2100000, guid: 073547e5e90332941890863b3dfffd00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Brushed_Steel
+    second: {fileID: 2100000, guid: c0e8592eb4c11c54f8d88720dd072b9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Ceramic_Cup
+    second: {fileID: 2100000, guid: 6658866debd68d2488973e5d11996cf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Dark_Bay
+    second: {fileID: 2100000, guid: 88397e312c93a0c45998d0679f2dac23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gauge_Dial
+    second: {fileID: 2100000, guid: 0b10a22989ccb42449178833c8ae7a3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Gauge_Ink
+    second: {fileID: 2100000, guid: 4f8df754f7e00304d834565540145e71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Painted_Green.001
+    second: {fileID: 2100000, guid: 0c9b222ab778c314ea460fe788bee73e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Rubber_Dark
+    second: {fileID: 2100000, guid: d0217e022c348be4cb5c6d69770184f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Handle
+    second: {fileID: 2100000, guid: 420a3757cc49eb94c918db38b27d2e9f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

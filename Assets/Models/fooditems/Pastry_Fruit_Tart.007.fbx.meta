@@ -3,7 +3,32 @@ guid: 954b51d570186ca40aad475e18d3fe1c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Biscuit_Crust.002
+    second: {fileID: 2100000, guid: 6324f2a8b8c851244a068e8b3afdd2b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Blueberry
+    second: {fileID: 2100000, guid: 7072fab84477a7940bb90ab7d0d53560, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White
+    second: {fileID: 2100000, guid: f66fb9cd6c30193448b41635402aa94d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Leaf_Green.002
+    second: {fileID: 2100000, guid: 6a4afd469440c434d8ebaecba34145f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Strawberry_Red.002
+    second: {fileID: 2100000, guid: 7b9d3e9dcf7662e459b87df8b0022c69, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

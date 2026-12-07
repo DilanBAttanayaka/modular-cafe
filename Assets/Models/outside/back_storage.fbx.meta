@@ -3,7 +3,212 @@ guid: e6eff4801d484fe41a9fc13573e277e6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Brushed_Steel
+    second: {fileID: 2100000, guid: c0e8592eb4c11c54f8d88720dd072b9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Cream_White
+    second: {fileID: 2100000, guid: f66fb9cd6c30193448b41635402aa94d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Atlas.002
+    second: {fileID: 2100000, guid: c62d57d73bee4874e94c079ed99e3dd0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Glass_Clear_Cute
+    second: {fileID: 2100000, guid: f2b1858346efbce4bae1b72d2395a3e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Metal_Dark
+    second: {fileID: 2100000, guid: e6c09f5d0d52f294fb738a947c24da48, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Olive_Green
+    second: {fileID: 2100000, guid: 7ff854aa40d64574fafe44de6365a957, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Pantry_Labels.001
+    second: {fileID: 2100000, guid: 1503cf9e2bd944841bb79bf9f17fb657, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Plants_CuteAtlas.001
+    second: {fileID: 2100000, guid: 73fb0613d50ba8c4bb593457b4399dda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Plants_CuteAtlas.004
+    second: {fileID: 2100000, guid: 73fb0613d50ba8c4bb593457b4399dda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_BroomBristles
+    second: {fileID: 2100000, guid: ecdf8d96492f5ae4c8b7735747fb0db3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_BurlapSeam
+    second: {fileID: 2100000, guid: b9204582283a57941bed8d749009fba4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_Cardboard
+    second: {fileID: 2100000, guid: 98f6b7c381c95f44b89911975c3eb753, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_CardboardDark
+    second: {fileID: 2100000, guid: 61d97e784198f804eaa75d005771277a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_CeilingLight
+    second: {fileID: 2100000, guid: 66348079a4861ae48a1047ada1e909e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_CoffeeSack
+    second: {fileID: 2100000, guid: 87680a44ca9b98e438793a07e2b8463d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_CrateTerra
+    second: {fileID: 2100000, guid: 91895759767ac5c4f87f268b8f51980b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Storage_Tape
+    second: {fileID: 2100000, guid: eb68f186284305545a5b3c1cb162c855, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Cream.003
+    second: {fileID: 2100000, guid: 1db9b0059803c5e4da367ce193829c41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafDark.003
+    second: {fileID: 2100000, guid: bb920dc431e14284fa432a12e66e94a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafLight.003
+    second: {fileID: 2100000, guid: acc5039ec44333643aafed36f3febbf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafMid.003
+    second: {fileID: 2100000, guid: adc007af82f11294eaba6aaf4799ad9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Soil.003
+    second: {fileID: 2100000, guid: 71ef18f28d3896a4d831c391a1f9849e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_BathMat
+    second: {fileID: 2100000, guid: 70b0c53f9ccdab44982bc6e8860ffd02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_BottleAmber
+    second: {fileID: 2100000, guid: debebbf1fa6f0444395faacfb1828571, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_BottleSage
+    second: {fileID: 2100000, guid: 430ba156a46046540a4a68880eb4e7de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_CozyCreamTile
+    second: {fileID: 2100000, guid: 06ec4e9c3291dbe49bc24a4f0c0f18d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_CozyFloorTile
+    second: {fileID: 2100000, guid: 262d3183100da2548befc46bbf7d8a2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_CozySageTile
+    second: {fileID: 2100000, guid: 86b875468d3ad9448a45c937e856c5bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_LaundryBasket
+    second: {fileID: 2100000, guid: 4fedad00561f31041bb02445393b2d89, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_Mirror
+    second: {fileID: 2100000, guid: 0f31048950709fd40a6670c73dff0c3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_Porcelain
+    second: {fileID: 2100000, guid: 0f79bd7c2f940b540b7c0b5210ea8166, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_Towel
+    second: {fileID: 2100000, guid: 574305ad8ba63d944bf0c177f2b392b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_TowelStripe
+    second: {fileID: 2100000, guid: 180b3b69eff26984597425fc04964afd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_WasherDrum
+    second: {fileID: 2100000, guid: baf1c7d4e7bb1894baaa4526863e32d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_WasherLED
+    second: {fileID: 2100000, guid: c454e4dc321395e4888a7ba1f612a4c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Washroom_WasherTrim
+    second: {fileID: 2100000, guid: 0592fc3beabae794d9fe98b4bd46bbd9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Dark
+    second: {fileID: 2100000, guid: fc43d951b4dde3043bae24adc57f6206, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Shelf
+    second: {fileID: 2100000, guid: 67f5c8ef62036844a90ecd8ea5869ed6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Warm
+    second: {fileID: 2100000, guid: e01fcf1479af853418490e02caa4a33c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_dark_green
+    second: {fileID: 2100000, guid: f50f5a521762f934688b3f5a44d7546b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_floor
+    second: {fileID: 2100000, guid: 2fda8380c6885154b9693fc8208f12c2, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

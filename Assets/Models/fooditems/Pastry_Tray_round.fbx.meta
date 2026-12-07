@@ -3,7 +3,12 @@ guid: 2a23ebb8611ce8542891a988aab372d1
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Tray_Cream
+    second: {fileID: 2100000, guid: a418c3691aa225f4c950b9aa18fe4cbe, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

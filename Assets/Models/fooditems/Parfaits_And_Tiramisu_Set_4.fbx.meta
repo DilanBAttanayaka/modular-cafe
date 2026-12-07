@@ -3,7 +3,27 @@ guid: 8383753b3c0c1314992dbdc55acea626
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_BerryRed.001
+    second: {fileID: 2100000, guid: 9a089f21b84476e4ba9ffd00340ea9bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Food_Cocoa.001
+    second: {fileID: 2100000, guid: c4e84a3db9c811a40af0e8a84d5a4d32, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Cream.001
+    second: {fileID: 2100000, guid: 90b2a609520bc354d8dc30383d0c3e51, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Fridge_Glass.001
+    second: {fileID: 2100000, guid: 50ed1af38dba12f4d9b329899f9ad92b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

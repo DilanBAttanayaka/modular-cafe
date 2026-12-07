@@ -3,7 +3,32 @@ guid: f5a71429f91eabd468b7bb3927a8f825
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Base_Dark
+    second: {fileID: 2100000, guid: 19feb81d192c49a449a6e6ef3f6e7a3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Handle_Dark
+    second: {fileID: 2100000, guid: 56fe78506075df643ab93d78513a8e80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Kettle_Steel
+    second: {fileID: 2100000, guid: 9d28c66962842c94d9ecaf640782d335, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Spout_Interior
+    second: {fileID: 2100000, guid: a7a38341de6ba1e44941a4b16d77e118, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Trim_Steel
+    second: {fileID: 2100000, guid: 8e9856b8837e7c249a9ee62b57085f23, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
