@@ -35,6 +35,7 @@ namespace ModularCafe.Editor
         private Toggle roofLightsToggle;
         private Toggle roofLightsOnToggle;
         private Toggle outsideLightsOnToggle;
+        private Toggle outsideFillLightsToggle;
         private Toggle backStorageToggle;
         private Toggle cafeSignToggle;
         private VisualElement cafeSignContainer;
@@ -149,28 +150,6 @@ namespace ModularCafe.Editor
             titleBlock.Add(titleLabel);
             titleBlock.Add(subtitleLabel);
             titleRow.Add(titleBlock);
-
-            // DEVELOPER ONLY - Remove before Asset Store release
-            devDayNightBtn = new Button(() =>
-            {
-                ModularCafeBuilderEditor.ToggleDayNight();
-                UpdateDayNightButtonText();
-            });
-            devDayNightBtn.style.marginLeft = Length.Auto();
-            devDayNightBtn.style.alignSelf = Align.Center;
-            devDayNightBtn.style.height = 24;
-            devDayNightBtn.style.paddingLeft = 8;
-            devDayNightBtn.style.paddingRight = 8;
-            devDayNightBtn.style.backgroundColor = new Color(0.45f, 0.30f, 0.10f, 1f);
-            devDayNightBtn.style.color = new Color(1f, 0.92f, 0.72f, 1f);
-            devDayNightBtn.style.borderTopLeftRadius = 4;
-            devDayNightBtn.style.borderTopRightRadius = 4;
-            devDayNightBtn.style.borderBottomLeftRadius = 4;
-            devDayNightBtn.style.borderBottomRightRadius = 4;
-            devDayNightBtn.tooltip = "DEVELOPER ONLY: Quick Day/Night lighting toggle for testing. Remove before release.";
-            UpdateDayNightButtonText();
-            titleRow.Add(devDayNightBtn);
-
             header.Add(titleRow);
 
             var targetRow = new VisualElement();
@@ -264,27 +243,6 @@ namespace ModularCafe.Editor
             toggleGrid.AddToClassList("mc-toggle-grid");
             floorToggle = AddToggle(toggleGrid, "Floor", val => ApplyBoolProp("generateFloor", val));
             roofToggle = AddToggle(toggleGrid, "Roof", val => ApplyBoolProp("generateRoof", val));
-            roofLightsToggle = AddToggle(toggleGrid, "Roof Lights", val => ApplyBoolProp("generateRoofLights", val));
-            roofLightsOnToggle = AddToggle(toggleGrid, "Lights On", val =>
-            {
-                if (isRefreshing || targetBuilder == null) return;
-                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Lights");
-                serializedBuilder.Update();
-                serializedBuilder.FindProperty("roofLightsOn").boolValue = val;
-                serializedBuilder.ApplyModifiedProperties();
-                targetBuilder.ApplyRoofLightsState();
-                EditorUtility.SetDirty(targetBuilder.gameObject);
-            });
-            outsideLightsOnToggle = AddToggle(toggleGrid, "Outside Lights", val =>
-            {
-                if (isRefreshing || targetBuilder == null) return;
-                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Outside Lights");
-                serializedBuilder.Update();
-                serializedBuilder.FindProperty("outsideLightsOn").boolValue = val;
-                serializedBuilder.ApplyModifiedProperties();
-                targetBuilder.ApplyOutsideLightsState();
-                EditorUtility.SetDirty(targetBuilder.gameObject);
-            });
             backStorageToggle = AddToggle(toggleGrid, "Back Storage", val => ApplyBoolProp("showBackStorage", val));
             outsideFenceToggle = AddToggle(toggleGrid, "Outside Fence", val => ApplyBoolProp("generateOutsideFence", val));
             structureCard.Add(toggleGrid);
@@ -294,6 +252,63 @@ namespace ModularCafe.Editor
             extraOutsideLengthSlider = AddIntSliderRow(outsideSizeContainer, "Extra Patio L (m)", 0, ModularCafeBuilder.MaxExtraOutsideLength, val => ApplyIntProp("extraOutsideLength", val));
             structureCard.Add(outsideSizeContainer);
             scroll.Add(structureCard);
+
+            // 4a. Lighting Control Card
+            var lightingCard = CreateCard("LIGHTING CONTROL");
+            var lightToggleGrid = new VisualElement();
+            lightToggleGrid.AddToClassList("mc-toggle-grid");
+            roofLightsToggle = AddToggle(lightToggleGrid, "Roof Lights", val => ApplyBoolProp("generateRoofLights", val));
+            roofLightsOnToggle = AddToggle(lightToggleGrid, "Inside Lights On", val =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Lights");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("roofLightsOn").boolValue = val;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.ApplyRoofLightsState();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+            });
+            outsideLightsOnToggle = AddToggle(lightToggleGrid, "Outside Lights", val =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Outside Lights");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("outsideLightsOn").boolValue = val;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.ApplyOutsideLightsState();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+                RefreshFromTarget();
+            });
+            outsideFillLightsToggle = AddToggle(lightToggleGrid, "Outside Fill Lights", val =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Outside Fill Lights");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("showOutsideFillLights").boolValue = val;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.ApplyOutsideLightsState();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+            });
+            lightingCard.Add(lightToggleGrid);
+
+            // DEVELOPER ONLY - Remove before Asset Store release
+            devDayNightBtn = new Button(() =>
+            {
+                ModularCafeBuilderEditor.ToggleDayNight();
+                UpdateDayNightButtonText();
+            });
+            devDayNightBtn.style.marginTop = 6;
+            devDayNightBtn.style.height = 24;
+            devDayNightBtn.style.backgroundColor = new Color(0.45f, 0.30f, 0.10f, 1f);
+            devDayNightBtn.style.color = new Color(1f, 0.92f, 0.72f, 1f);
+            devDayNightBtn.style.borderTopLeftRadius = 4;
+            devDayNightBtn.style.borderTopRightRadius = 4;
+            devDayNightBtn.style.borderBottomLeftRadius = 4;
+            devDayNightBtn.style.borderBottomRightRadius = 4;
+            devDayNightBtn.tooltip = "DEVELOPER ONLY: Quick Day/Night lighting toggle for testing. Remove before release.";
+            UpdateDayNightButtonText();
+            lightingCard.Add(devDayNightBtn);
+            scroll.Add(lightingCard);
 
             // 4b. Inside Cafe Sign (3D Lightboard) Card
             CreateSignPanel(
@@ -544,6 +559,8 @@ namespace ModularCafe.Editor
                 roofLightsOnToggle.SetValueWithoutNotify(targetBuilder.RoofLightsOn);
                 roofLightsOnToggle.SetEnabled(targetBuilder.GenerateRoof && targetBuilder.GenerateRoofLights);
                 outsideLightsOnToggle.SetValueWithoutNotify(targetBuilder.OutsideLightsOn);
+                outsideFillLightsToggle.SetValueWithoutNotify(targetBuilder.ShowOutsideFillLights);
+                outsideFillLightsToggle.SetEnabled(targetBuilder.OutsideLightsOn);
                 backStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
                 cafeSignToggle.SetValueWithoutNotify(targetBuilder.ShowCafeSign);
                 cafeSignContainer.style.display = targetBuilder.ShowCafeSign ? DisplayStyle.Flex : DisplayStyle.None;

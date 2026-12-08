@@ -12232,6 +12232,7 @@ MonoBehaviour:
   generateRoofLights: 1
   roofLightsOn: 1
   outsideLightsOn: 1
+  showOutsideFillLights: 1
   showCafeSign: 1
   showFrontLeftSign: 1
   generateOutsideFence: 1

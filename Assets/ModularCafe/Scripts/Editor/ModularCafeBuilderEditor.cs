@@ -13,6 +13,7 @@ namespace ModularCafe.Editor
         private SerializedProperty generateRoofLightsProp;
         private SerializedProperty roofLightsOnProp;
         private SerializedProperty outsideLightsOnProp;
+        private SerializedProperty showOutsideFillLightsProp;
         private SerializedProperty showCafeSignProp;
         private SerializedProperty cafeSignLine1Prop;
         private SerializedProperty cafeSignLine2Prop;
@@ -87,6 +88,7 @@ namespace ModularCafe.Editor
             generateRoofLightsProp = serializedObject.FindProperty("generateRoofLights");
             roofLightsOnProp = serializedObject.FindProperty("roofLightsOn");
             outsideLightsOnProp = serializedObject.FindProperty("outsideLightsOn");
+            showOutsideFillLightsProp = serializedObject.FindProperty("showOutsideFillLights");
             showCafeSignProp = serializedObject.FindProperty("showCafeSign");
             cafeSignLine1Prop = serializedObject.FindProperty("cafeSignLine1");
             cafeSignLine2Prop = serializedObject.FindProperty("cafeSignLine2");
@@ -163,11 +165,6 @@ namespace ModularCafe.Editor
             {
                 ModularCafeBuilderWindow.OpenWindow(builder);
             }
-            // DEVELOPER ONLY - Remove before Asset Store release
-            if (GUILayout.Button(GetDayNightButtonLabel(), GUILayout.Height(22)))
-            {
-                ToggleDayNight();
-            }
             EditorGUILayout.Space(6);
 
             // Dimensions with slider and quick +/- 1m step buttons
@@ -180,19 +177,6 @@ namespace ModularCafe.Editor
             DrawDimensionRow("Right Door Position", rightDoorPositionProp, 0, maxRightDoorPos);
             EditorGUILayout.PropertyField(generateFloorProp);
             EditorGUILayout.PropertyField(generateRoofProp);
-            if (generateRoofProp.boolValue)
-            {
-                EditorGUI.indentLevel++;
-                EditorGUILayout.PropertyField(generateRoofLightsProp, new GUIContent("Roof Lights"));
-                if (generateRoofLightsProp.boolValue)
-                {
-                    EditorGUI.indentLevel++;
-                    EditorGUILayout.PropertyField(roofLightsOnProp, new GUIContent("Lights On"));
-                    EditorGUI.indentLevel--;
-                }
-                EditorGUI.indentLevel--;
-            }
-            EditorGUILayout.PropertyField(outsideLightsOnProp, new GUIContent("Outside Lights On"));
             EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Show Back Storage"));
             EditorGUILayout.PropertyField(showCafeSignProp, new GUIContent("Show Inside Cafe Sign"));
             if (showCafeSignProp.boolValue)
@@ -267,6 +251,48 @@ namespace ModularCafe.Editor
                 Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Resize Modular Cafe");
                 builder.Rebuild();
                 EditorUtility.SetDirty(builder.gameObject);
+            }
+
+            // Lighting Control section
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Lighting Control", EditorStyles.boldLabel);
+            EditorGUI.BeginChangeCheck();
+            using (new EditorGUI.DisabledScope(!generateRoofProp.boolValue))
+            {
+                EditorGUILayout.PropertyField(generateRoofLightsProp, new GUIContent("Roof Lights"));
+            }
+            bool roofLightsChanged = EditorGUI.EndChangeCheck();
+            if (roofLightsChanged)
+            {
+                serializedObject.ApplyModifiedProperties();
+                Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Toggle Roof Lights");
+                builder.Rebuild();
+                EditorUtility.SetDirty(builder.gameObject);
+            }
+
+            EditorGUI.BeginChangeCheck();
+            using (new EditorGUI.DisabledScope(!generateRoofProp.boolValue || !generateRoofLightsProp.boolValue))
+            {
+                EditorGUILayout.PropertyField(roofLightsOnProp, new GUIContent("Inside Lights On"));
+            }
+            EditorGUILayout.PropertyField(outsideLightsOnProp, new GUIContent("Outside Lights On"));
+            using (new EditorGUI.DisabledScope(!outsideLightsOnProp.boolValue))
+            {
+                EditorGUILayout.PropertyField(showOutsideFillLightsProp, new GUIContent("Outside Fill Lights"));
+            }
+            if (EditorGUI.EndChangeCheck())
+            {
+                serializedObject.ApplyModifiedProperties();
+                Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Toggle Cafe Lighting");
+                builder.ApplyRoofLightsState();
+                builder.ApplyOutsideLightsState();
+                EditorUtility.SetDirty(builder.gameObject);
+            }
+
+            // DEVELOPER ONLY - Remove before Asset Store release
+            if (GUILayout.Button(GetDayNightButtonLabel(), GUILayout.Height(22)))
+            {
+                ToggleDayNight();
             }
 
             // Item Categories section (instant visibility toggles)

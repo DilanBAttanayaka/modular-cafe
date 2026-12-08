@@ -53,6 +53,7 @@ namespace ModularCafe
         [SerializeField] private bool generateRoofLights = true;
         [SerializeField] private bool roofLightsOn = true;
         [SerializeField] private bool outsideLightsOn = true;
+        [SerializeField] private bool showOutsideFillLights = true;
         [SerializeField] private bool showCafeSign = true;
         [SerializeField] private bool showFrontLeftSign = true;
         [SerializeField] private bool generateOutsideFence = true;
@@ -207,6 +208,16 @@ namespace ModularCafe
             set
             {
                 outsideLightsOn = value;
+                ApplyOutsideLightsState();
+            }
+        }
+
+        public bool ShowOutsideFillLights
+        {
+            get => showOutsideFillLights;
+            set
+            {
+                showOutsideFillLights = value;
                 ApplyOutsideLightsState();
             }
         }
@@ -1708,7 +1719,7 @@ namespace ModularCafe
             Transform fillLights = root.Find("Outside_FillLights");
             if (fillLights != null)
             {
-                SetLightsEnabled(fillLights.gameObject, outsideLightsOn);
+                SetLightsEnabled(fillLights.gameObject, outsideLightsOn && showOutsideFillLights);
             }
 
             // Left exterior wall sconce lights (on left_MOD_INSIDE, left_middle_MOD_INSIDE, corners)
@@ -1757,7 +1768,7 @@ namespace ModularCafe
                 light.intensity = 5f;
                 light.range = 20f;
                 light.shadows = LightShadows.None;
-                light.enabled = outsideLightsOn;
+                light.enabled = outsideLightsOn && showOutsideFillLights;
             }
         }
 
