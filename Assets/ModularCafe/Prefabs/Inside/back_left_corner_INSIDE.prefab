@@ -642,6 +642,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00018978119
+      objectReference: {fileID: 0}
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.05503604
+      objectReference: {fileID: 0}
     - target: {fileID: 818666238681185295, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
       propertyPath: m_Name
       value: Shelf3_Juice_0
@@ -968,6 +976,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4606162216730641055}
     m_Modifications:
+    - target: {fileID: 427642219279292050, guid: e773310e72e69a54f9024086049a0fd7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.09
+      objectReference: {fileID: 0}
     - target: {fileID: 1680773294822312945, guid: e773310e72e69a54f9024086049a0fd7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.798
@@ -1542,6 +1554,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_5
@@ -1846,6 +1866,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shelf3_Matcha_1
       objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1926,6 +1958,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 3043192893492525453, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.101
+      objectReference: {fileID: 0}
     - target: {fileID: 7257515751688540094, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
       propertyPath: m_Name
       value: S_ML_Plant
@@ -3060,6 +3096,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 3841424010951973113, guid: 15f7fc04936d19b4f8cf0ab9b3e3dae3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.034099996
+      objectReference: {fileID: 0}
     - target: {fileID: 7729651524491546508, guid: 15f7fc04936d19b4f8cf0ab9b3e3dae3, type: 3}
       propertyPath: m_Name
       value: Shelf2_Can2
@@ -3293,6 +3333,10 @@ PrefabInstance:
     - target: {fileID: 1465415293800425925, guid: 8f0103cd90d29e7458449954a2a97dc8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5799370444325235826, guid: 8f0103cd90d29e7458449954a2a97dc8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.0341
       objectReference: {fileID: 0}
     - target: {fileID: 6072007339099195831, guid: 8f0103cd90d29e7458449954a2a97dc8, type: 3}
       propertyPath: m_Name
@@ -3686,6 +3730,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5799370444325235826, guid: 8f0103cd90d29e7458449954a2a97dc8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.034099996
+      objectReference: {fileID: 0}
     - target: {fileID: 6072007339099195831, guid: 8f0103cd90d29e7458449954a2a97dc8, type: 3}
       propertyPath: m_Name
       value: Shelf2_Can1
@@ -3840,6 +3888,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_2
@@ -3902,6 +3958,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 3043192893492525453, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.006
+      objectReference: {fileID: 0}
+    - target: {fileID: 3043192893492525453, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0942
+      objectReference: {fileID: 0}
+    - target: {fileID: 3043192893492525453, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.1113
+      objectReference: {fileID: 0}
     - target: {fileID: 7257515751688540094, guid: 8fcf3d625a5a4a044b04d134ac753716, type: 3}
       propertyPath: m_Name
       value: Shelf3_RightPlant
@@ -4552,6 +4620,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shelf3_Matcha_0
       objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5040,6 +5120,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00018978119
+      objectReference: {fileID: 0}
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.05503604
+      objectReference: {fileID: 0}
     - target: {fileID: 818666238681185295, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
       propertyPath: m_Name
       value: Shelf3_Juice_3
@@ -5274,6 +5362,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shelf3_Matcha_2
       objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5292,6 +5392,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00018978119
+      objectReference: {fileID: 0}
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.05503604
+      objectReference: {fileID: 0}
     - target: {fileID: 818666238681185295, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
       propertyPath: m_Name
       value: Shelf3_Juice_2
@@ -5790,6 +5898,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shelf3_Matcha_5
       objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5944,6 +6064,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_3
@@ -6006,6 +6134,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_1
@@ -6888,6 +7024,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_0
@@ -6993,6 +7137,18 @@ PrefabInstance:
     - target: {fileID: 3763780764523873600, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
       propertyPath: m_Name
       value: Shelf3_Matcha_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8712,6 +8868,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00018978119
+      objectReference: {fileID: 0}
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.05503604
+      objectReference: {fileID: 0}
     - target: {fileID: 818666238681185295, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
       propertyPath: m_Name
       value: Shelf3_Juice_1
@@ -9686,6 +9850,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
+    - target: {fileID: 348489708775141387, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.036
+      objectReference: {fileID: 0}
     - target: {fileID: 3264139260466482115, guid: 1ff24bf94aa34d1439d5759231be8744, type: 3}
       propertyPath: m_Name
       value: Shelf3_Granola_4
@@ -10113,6 +10285,18 @@ PrefabInstance:
     - target: {fileID: 3763780764523873600, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
       propertyPath: m_Name
       value: Shelf3_Matcha_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0086
+      objectReference: {fileID: 0}
+    - target: {fileID: 6665124079469902725, guid: 13436f44e15df7c4bb063d5f8d136e62, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.023
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10594,6 +10778,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8096816636593041836}
     m_Modifications:
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00018978119
+      objectReference: {fileID: 0}
+    - target: {fileID: 336105943307769294, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.05503604
+      objectReference: {fileID: 0}
     - target: {fileID: 818666238681185295, guid: e71fe641a4781d4428e2bb9673292b72, type: 3}
       propertyPath: m_Name
       value: Shelf3_Juice_4
