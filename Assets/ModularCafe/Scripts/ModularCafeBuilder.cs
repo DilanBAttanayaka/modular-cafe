@@ -1202,6 +1202,16 @@ namespace ModularCafe
                 DestroyManaged(existing.gameObject);
             }
 
+            Transform flc = root.Find("Corners/front_left_corner_INSIDE");
+            if (flc != null)
+            {
+                Transform existingExt = flc.Find("Exterior_Cafe_Sign");
+                if (existingExt != null)
+                {
+                    DestroyManaged(existingExt.gameObject);
+                }
+            }
+
             if (showCafeSign && (lightboardIconPrefab != null || lightboardLettersPrefab != null))
             {
                 BuildCafeSign(root);
@@ -1348,6 +1358,138 @@ namespace ModularCafe
                         // With Euler(90, 90, 0), local -Z -> world +Y
                         float offsetY = mb.center.z * effectiveScale;
                         iconInst.transform.localPosition = new Vector3(0.02f, baseCenterY + offsetY, iconCenterZ);
+                    }
+
+                    if (fallbackMat != null)
+                    {
+                        foreach (var mr in iconInst.GetComponentsInChildren<MeshRenderer>(true))
+                        {
+                            mr.sharedMaterial = fallbackMat;
+                        }
+                    }
+                }
+            }
+
+            // 3. Exterior Front-Left Fascia Sign (part of front_left_corner_INSIDE, facing +Z outward)
+            BuildExteriorFrontLeftSign(root, charMeshes, lines, lineWidths, maxTextWidth, fallbackMat, scale, spacing, spaceWidth, lineHeight);
+        }
+
+        private void BuildExteriorFrontLeftSign(
+            Transform root,
+            Dictionary<char, Mesh> charMeshes,
+            List<string> lines,
+            List<float> lineWidths,
+            float maxTextWidth,
+            Material fallbackMat,
+            float scale,
+            float spacing,
+            float spaceWidth,
+            float lineHeight)
+        {
+            Transform flc = root.Find("Corners/front_left_corner_INSIDE");
+            if (flc == null) return;
+
+            Transform existingExt = flc.Find("Exterior_Cafe_Sign");
+            if (existingExt != null)
+            {
+                DestroyManaged(existingExt.gameObject);
+            }
+
+            Transform extGroup = CreateGroup("Exterior_Cafe_Sign", flc);
+
+            // Front-left green fascia (Cube.004): localX=[-2.50..+0.50], localY=[2.50..3.07], front face localZ=7.50
+            float centerX = -0.95f;
+            float baseCenterY = 2.90f;
+            float wallZ = 7.515f;
+            float maxTotalWidth = 2.45f;
+
+            float iconWidth = lightboardIconPrefab != null ? 0.68f : 0f;
+            float iconGap = (lightboardIconPrefab != null && maxTextWidth > 0f) ? 0.16f : 0f;
+            float desiredTotalWidth = (maxTextWidth * scale) + (iconWidth * scale) + (iconGap * scale);
+
+            float effectiveScale = scale;
+            if (desiredTotalWidth > maxTotalWidth && desiredTotalWidth > 0.01f)
+            {
+                effectiveScale *= maxTotalWidth / desiredTotalWidth;
+            }
+
+            float finalTextW = maxTextWidth * effectiveScale;
+            float finalIconW = iconWidth * effectiveScale;
+            float finalGap = iconGap * effectiveScale;
+            float totalW = finalTextW + finalGap + finalIconW;
+
+            // Looking at front fascia from outside (+Z looking toward -Z): +X is LEFT, -X is RIGHT
+            float leftEdgeX = centerX + totalW * 0.5f;
+            float textCenterX = leftEdgeX - finalTextW * 0.5f;
+            float iconCenterX = leftEdgeX - finalTextW - finalGap - finalIconW * 0.5f;
+
+            // 1. Exterior 3D extruded letters
+            if (lines.Count > 0 && charMeshes.Count > 0)
+            {
+                Transform textRoot = CreateGroup("Sign_Text", extGroup);
+                textRoot.localPosition = new Vector3(textCenterX, baseCenterY, wallZ);
+                // In Sign_Text local space: +X is left, -X is right, +Y is up, +Z is outward -> matches front fascia directly!
+                textRoot.localRotation = Quaternion.identity;
+                textRoot.localScale = Vector3.one * effectiveScale;
+
+                float totalTextH = lines.Count == 1 ? 0.32f : (lineHeight + 0.32f);
+                float topBaselineY = totalTextH * 0.5f - 0.32f;
+
+                for (int li = 0; li < lines.Count; li++)
+                {
+                    string line = lines[li];
+                    float lw = lineWidths[li];
+                    float baselineY = topBaselineY - li * lineHeight;
+                    float cursorX = lw * 0.5f;
+
+                    for (int ci = 0; ci < line.Length; ci++)
+                    {
+                        char ch = line[ci];
+                        if (ch == ' ')
+                        {
+                            cursorX -= spaceWidth + spacing;
+                            continue;
+                        }
+
+                        if (!charMeshes.TryGetValue(ch, out Mesh mesh))
+                        {
+                            if (!charMeshes.TryGetValue(char.ToUpperInvariant(ch), out mesh))
+                                continue;
+                        }
+
+                        float glyphW = Mathf.Max(0.04f, mesh.bounds.size.x);
+                        var letterObj = new GameObject($"Char_{li}_{ci}_{ch}");
+                        letterObj.transform.SetParent(textRoot, false);
+                        letterObj.transform.localPosition = new Vector3(cursorX, baselineY, 0f);
+                        letterObj.transform.localRotation = Quaternion.identity;
+                        letterObj.transform.localScale = Vector3.one;
+
+                        var mf = letterObj.AddComponent<MeshFilter>();
+                        mf.sharedMesh = mesh;
+                        var mr = letterObj.AddComponent<MeshRenderer>();
+                        mr.sharedMaterial = fallbackMat;
+
+                        cursorX -= glyphW + spacing;
+                    }
+                }
+            }
+
+            // 2. Exterior persistent Coffee Cup Icon right beside the text
+            if (lightboardIconPrefab != null)
+            {
+                GameObject iconInst = SpawnPart(lightboardIconPrefab, extGroup, new Vector3(iconCenterX, baseCenterY, wallZ + 0.015f), "coffee_icon_lightboard");
+                if (iconInst != null)
+                {
+                    // Stand the exported cup icon right-side-up facing +Z (outward from front fascia)
+                    iconInst.transform.localRotation = Quaternion.Euler(90f, 180f, 0f);
+                    iconInst.transform.localScale = Vector3.one * effectiveScale;
+
+                    var iconMf = iconInst.GetComponentInChildren<MeshFilter>(true);
+                    if (iconMf != null && iconMf.sharedMesh != null)
+                    {
+                        Bounds mb = iconMf.sharedMesh.bounds;
+                        float offsetY = mb.center.z * effectiveScale;
+                        iconInst.transform.localPosition = new Vector3(iconCenterX, baseCenterY + offsetY, wallZ + 0.015f);
                     }
 
                     if (fallbackMat != null)
