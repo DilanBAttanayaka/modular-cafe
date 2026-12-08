@@ -12,6 +12,7 @@ namespace ModularCafe.Editor
         private SerializedProperty generateRoofProp;
         private SerializedProperty generateRoofLightsProp;
         private SerializedProperty roofLightsOnProp;
+        private SerializedProperty outsideLightsOnProp;
         private SerializedProperty showCafeSignProp;
         private SerializedProperty cafeSignLine1Prop;
         private SerializedProperty cafeSignLine2Prop;
@@ -80,6 +81,7 @@ namespace ModularCafe.Editor
             generateRoofProp = serializedObject.FindProperty("generateRoof");
             generateRoofLightsProp = serializedObject.FindProperty("generateRoofLights");
             roofLightsOnProp = serializedObject.FindProperty("roofLightsOn");
+            outsideLightsOnProp = serializedObject.FindProperty("outsideLightsOn");
             showCafeSignProp = serializedObject.FindProperty("showCafeSign");
             cafeSignLine1Prop = serializedObject.FindProperty("cafeSignLine1");
             cafeSignLine2Prop = serializedObject.FindProperty("cafeSignLine2");
@@ -175,6 +177,7 @@ namespace ModularCafe.Editor
                 }
                 EditorGUI.indentLevel--;
             }
+            EditorGUILayout.PropertyField(outsideLightsOnProp, new GUIContent("Outside Lights On"));
             EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Show Back Storage"));
             EditorGUILayout.PropertyField(showCafeSignProp, new GUIContent("Show Cafe Sign"));
             if (showCafeSignProp.boolValue)

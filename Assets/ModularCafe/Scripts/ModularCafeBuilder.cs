@@ -52,6 +52,7 @@ namespace ModularCafe
         [SerializeField] private bool generateRoof = true;
         [SerializeField] private bool generateRoofLights = true;
         [SerializeField] private bool roofLightsOn = true;
+        [SerializeField] private bool outsideLightsOn = true;
         [SerializeField] private bool showCafeSign = true;
         [SerializeField] private bool generateOutsideFence = true;
         [SerializeField] private bool showBackStorage = true;
@@ -186,6 +187,16 @@ namespace ModularCafe
             {
                 roofLightsOn = value;
                 ApplyRoofLightsState();
+            }
+        }
+
+        public bool OutsideLightsOn
+        {
+            get => outsideLightsOn;
+            set
+            {
+                outsideLightsOn = value;
+                ApplyOutsideLightsState();
             }
         }
 
@@ -988,8 +999,112 @@ namespace ModularCafe
                 }
             }
 
-            // 11. Apply category visibility toggles
+            // 11. Halve wall & fence spotlights (alternating every 2m across panels, 4-light doors & corners)
+            ApplyWallSpotlightAlternation(root);
+            ApplyOutsideLightsState();
+
+            // 12. Apply category visibility toggles
             ApplyItemCategoryVisibility();
+        }
+
+        private void ApplyWallSpotlightAlternation(Transform root)
+        {
+            if (root == null) return;
+
+            Transform frontRightCornerInst = root.Find("Corners/front_right_corner_INSIDE");
+
+            // 1. Inside Front Wall (sorted along -X: front_MOD_INSIDE + 4-light front_door_INSIDE + front_right_corner front spotlight)
+            var frontSpots = new List<Transform>();
+            CollectSpotlights(root.Find("Walls_Front"), frontSpots);
+            if (frontRightCornerInst != null)
+            {
+                CollectCornerSpotlights(frontRightCornerInst, frontSpots, isFrontFace: true);
+            }
+            ApplyAlternatingRow(frontSpots, root, sortByNegX: true);
+
+            // 2. Inside Right Wall (sorted along +Z: right_MOD_INSIDE + 4-light right_door_INSIDE + front_right_corner right spotlight)
+            var rightSpots = new List<Transform>();
+            CollectSpotlights(root.Find("Walls_Right"), rightSpots);
+            if (frontRightCornerInst != null)
+            {
+                CollectCornerSpotlights(frontRightCornerInst, rightSpots, isFrontFace: false);
+            }
+            ApplyAlternatingRow(rightSpots, root, sortByNegX: false);
+
+            // 3. Outside Fence sides (each continuous row alternates cleanly every 2m)
+            Transform fence = root.Find("Outside_Fence");
+            if (fence != null)
+            {
+                var fenceBack = new List<Transform>();
+                CollectSpotlights(fence.Find("Back"), fenceBack);
+                ApplyAlternatingRow(fenceBack, root, sortByNegX: true);
+
+                var fenceFront = new List<Transform>();
+                CollectSpotlights(fence.Find("Front"), fenceFront);
+                ApplyAlternatingRow(fenceFront, root, sortByNegX: true);
+
+                var fenceRight = new List<Transform>();
+                CollectSpotlights(fence.Find("Right"), fenceRight);
+                ApplyAlternatingRow(fenceRight, root, sortByNegX: false);
+
+                var fenceLeft = new List<Transform>();
+                CollectSpotlights(fence.Find("Left"), fenceLeft);
+                ApplyAlternatingRow(fenceLeft, root, sortByNegX: false);
+            }
+        }
+
+        private static void CollectSpotlights(Transform group, List<Transform> list)
+        {
+            if (group == null) return;
+            for (int i = 0; i < group.childCount; i++)
+            {
+                Transform panel = group.GetChild(i);
+                for (int j = 0; j < panel.childCount; j++)
+                {
+                    Transform child = panel.GetChild(j);
+                    if (child.name.StartsWith("spotlight", System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        list.Add(child);
+                    }
+                }
+            }
+        }
+
+        private static void CollectCornerSpotlights(Transform corner, List<Transform> list, bool isFrontFace)
+        {
+            for (int i = 0; i < corner.childCount; i++)
+            {
+                Transform child = corner.GetChild(i);
+                if (!child.name.StartsWith("spotlight", System.StringComparison.OrdinalIgnoreCase)) continue;
+
+                // In front_right_corner_INSIDE local space:
+                // Front-facing spotlight is at (-8.94, 2.35, 7.30) (z > 7.15),
+                // Right-facing spotlight is at (-9.26, 2.35, 6.99) (z <= 7.15).
+                bool matchesFront = child.localPosition.z > 7.15f;
+                if (matchesFront == isFrontFace)
+                {
+                    list.Add(child);
+                }
+            }
+        }
+
+        private static void ApplyAlternatingRow(List<Transform> spots, Transform root, bool sortByNegX)
+        {
+            if (spots.Count == 0) return;
+
+            spots.Sort((a, b) =>
+            {
+                Vector3 pa = root.InverseTransformPoint(a.position);
+                Vector3 pb = root.InverseTransformPoint(b.position);
+                float ka = sortByNegX ? -pa.x : pa.z;
+                float kb = sortByNegX ? -pb.x : pb.z;
+                return ka.CompareTo(kb);
+            });
+
+            for (int i = 0; i < spots.Count; i++)
+            {
+                spots[i].gameObject.SetActive((i % 2) == 0);
+            }
         }
 
         public void ApplyItemCategoryVisibility()
@@ -1410,6 +1525,39 @@ namespace ModularCafe
             Transform lightsGroup = transform.Find($"{GeneratedRootName}/Roof_Lights");
             if (lightsGroup == null) return;
             SetLightsEnabled(lightsGroup.gameObject, roofLightsOn);
+        }
+
+        public void ApplyOutsideLightsState()
+        {
+            Transform root = transform.Find(GeneratedRootName);
+            if (root == null) return;
+
+            var spots = new List<Transform>();
+            CollectSpotlights(root.Find("Walls_Front"), spots);
+            CollectSpotlights(root.Find("Walls_Right"), spots);
+            CollectSpotlights(root.Find("Walls_Back"), spots);
+            CollectSpotlights(root.Find("Walls_Left"), spots);
+
+            Transform frontRightCornerInst = root.Find("Corners/front_right_corner_INSIDE");
+            if (frontRightCornerInst != null)
+            {
+                CollectCornerSpotlights(frontRightCornerInst, spots, isFrontFace: true);
+                CollectCornerSpotlights(frontRightCornerInst, spots, isFrontFace: false);
+            }
+
+            Transform fence = root.Find("Outside_Fence");
+            if (fence != null)
+            {
+                CollectSpotlights(fence.Find("Back"), spots);
+                CollectSpotlights(fence.Find("Front"), spots);
+                CollectSpotlights(fence.Find("Right"), spots);
+                CollectSpotlights(fence.Find("Left"), spots);
+            }
+
+            for (int i = 0; i < spots.Count; i++)
+            {
+                SetLightsEnabled(spots[i].gameObject, outsideLightsOn);
+            }
         }
 
         private static void SetLightsEnabled(GameObject root, bool enabled)

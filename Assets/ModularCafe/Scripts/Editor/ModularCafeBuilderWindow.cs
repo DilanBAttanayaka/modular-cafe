@@ -33,6 +33,7 @@ namespace ModularCafe.Editor
         private Toggle roofToggle;
         private Toggle roofLightsToggle;
         private Toggle roofLightsOnToggle;
+        private Toggle outsideLightsOnToggle;
         private Toggle backStorageToggle;
         private Toggle cafeSignToggle;
         private VisualElement cafeSignContainer;
@@ -242,6 +243,16 @@ namespace ModularCafe.Editor
                 serializedBuilder.FindProperty("roofLightsOn").boolValue = val;
                 serializedBuilder.ApplyModifiedProperties();
                 targetBuilder.ApplyRoofLightsState();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+            });
+            outsideLightsOnToggle = AddToggle(toggleGrid, "Outside Lights", val =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Outside Lights");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty("outsideLightsOn").boolValue = val;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.ApplyOutsideLightsState();
                 EditorUtility.SetDirty(targetBuilder.gameObject);
             });
             backStorageToggle = AddToggle(toggleGrid, "Back Storage", val => ApplyBoolProp("showBackStorage", val));
@@ -519,6 +530,7 @@ namespace ModularCafe.Editor
                 roofLightsToggle.SetEnabled(targetBuilder.GenerateRoof);
                 roofLightsOnToggle.SetValueWithoutNotify(targetBuilder.RoofLightsOn);
                 roofLightsOnToggle.SetEnabled(targetBuilder.GenerateRoof && targetBuilder.GenerateRoofLights);
+                outsideLightsOnToggle.SetValueWithoutNotify(targetBuilder.OutsideLightsOn);
                 backStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
                 cafeSignToggle.SetValueWithoutNotify(targetBuilder.ShowCafeSign);
                 cafeSignContainer.style.display = targetBuilder.ShowCafeSign ? DisplayStyle.Flex : DisplayStyle.None;
