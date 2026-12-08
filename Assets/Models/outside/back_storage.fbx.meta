@@ -38,7 +38,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_Pantry_Labels.001
-    second: {fileID: 2100000, guid: 1503cf9e2bd944841bb79bf9f17fb657, type: 2}
+    second: {fileID: 2100000, guid: 4cd0f1fe1f74afc45a803cd2dd56c765, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -202,13 +202,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_cabin_1
+    second: {fileID: 2100000, guid: ba00fca33fc71924384e33987160e68b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_cabin_2
+    second: {fileID: 2100000, guid: f02d0c3f0cb9a574183d416f80e575d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_dark_green
     second: {fileID: 2100000, guid: f50f5a521762f934688b3f5a44d7546b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Mat_floor
-    second: {fileID: 2100000, guid: 2fda8380c6885154b9693fc8208f12c2, type: 2}
+      name: Mat_wall_light
+    second: {fileID: 2100000, guid: 94e1180319887f345a8106a13eee38c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wooden
+    second: {fileID: 2100000, guid: c2b686cdfb8daaf44bce98c36ac462a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mat_light_emmision
+    second: {fileID: 2100000, guid: 545866615f2142746b191512b67c8d83, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -272,7 +292,7 @@ ModelImporter:
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
-    secondaryUVAreaDistortion: 15
+    secondaryUVAreaDistortion: 15.000001
     secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 40

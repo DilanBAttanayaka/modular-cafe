@@ -38,7 +38,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mat_emission
-    second: {fileID: 2100000, guid: 245dd9761e0181847b2e69a0b8d47bc3, type: 2}
+    second: {fileID: 2100000, guid: c7fdacba9d59e4f4ca65c6444527f5a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wall_light
+    second: {fileID: 2100000, guid: 94e1180319887f345a8106a13eee38c3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -59,11 +64,6 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Mat_wood_light
     second: {fileID: 2100000, guid: 39bcc701f4654774291ce6425ed4ddd1, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_wood_light.001
-    second: {fileID: 2100000, guid: 3abc737845679e34d9b79c649dd9a08e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -151,7 +151,7 @@ ModelImporter:
     tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
-    blendShapeNormalImportMode: 0
+    blendShapeNormalImportMode: 1
     normalSmoothingSource: 0
     calculateBlendshapeNormalsDeltaFromImportedNormals: 0
   referencedClips: []

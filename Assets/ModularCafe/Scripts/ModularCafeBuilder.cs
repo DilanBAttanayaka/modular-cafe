@@ -667,7 +667,8 @@ namespace ModularCafe
 
                 for (int j = 0; j < midStart; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    GameObject lp = SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    ApplyLeftPanelPlantVariant(lp, j);
                 }
 
                 // left_middle_MOD_INSIDE base spans Z: 4..6 (which is slot index 1 -> offset midStart - 1)
@@ -675,14 +676,16 @@ namespace ModularCafe
 
                 for (int j = midStart + 2; j < leftCount; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    GameObject lp = SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    ApplyLeftPanelPlantVariant(lp, j);
                 }
             }
             else
             {
                 for (int j = 0; j < leftCount; j++)
                 {
-                    SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    GameObject lp = SpawnPart(leftPanel, leftGroup, new Vector3(0f, 0f, j), $"left_MOD_INSIDE_{j:00}");
+                    ApplyLeftPanelPlantVariant(lp, j);
                 }
             }
 
@@ -917,6 +920,33 @@ namespace ModularCafe
                         0.7f, 7.3f + l,
                         2, "MidRightPatio");
                 }
+            }
+        }
+
+        private static void ApplyLeftPanelPlantVariant(GameObject leftPanelInstance, int slotIndex)
+        {
+            if (leftPanelInstance == null) return;
+            Transform soffitPlants = leftPanelInstance.transform.Find("SoffitPlants");
+            if (soffitPlants == null) return;
+
+            // 4-panel non-repeating A/B pattern across the 5 soffit spots so adjacent panels never look identical
+            int[] patterns = { 0b00000, 0b11111, 0b10110, 0b01001 };
+            int mask = patterns[Mathf.Abs(slotIndex) % patterns.Length];
+
+            for (int i = 0; i < soffitPlants.childCount; i++)
+            {
+                Transform child = soffitPlants.GetChild(i);
+                string n = child.name;
+                if (!n.StartsWith("Spot") || n.Length < 7) continue;
+
+                int spotIdx = n[4] - '0';
+                if (spotIdx < 0 || spotIdx > 4) continue;
+
+                bool useB = ((mask >> spotIdx) & 1) == 1;
+                bool isA = n.Contains("_A_");
+                bool isB = n.Contains("_B_");
+                if (isA) child.gameObject.SetActive(!useB);
+                else if (isB) child.gameObject.SetActive(useB);
             }
         }
 
