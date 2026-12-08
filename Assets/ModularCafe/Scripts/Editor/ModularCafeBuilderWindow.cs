@@ -57,6 +57,18 @@ namespace ModularCafe.Editor
         private Slider outsideAisleXSlider;
         private Slider outsideAisleZSlider;
 
+        // Item Categories toggles
+        private Toggle catFrontTableFoodsToggle;
+        private Toggle catFrontTablePosToggle;
+        private Toggle catFrontTableDecorationsToggle;
+        private Toggle catBackWallFramesToggle;
+        private Toggle catBackWallShelvesToggle;
+        private Toggle catBackWallShelfItemsToggle;
+        private Toggle catFrontEntrancePlantsToggle;
+        private Toggle catFrontEntranceShelvesToggle;
+        private Toggle catFrontEntranceFramesToggle;
+        private Toggle catBackStorageToggle;
+
         private Foldout modelsFoldout;
         private VisualElement modelsContainer;
 
@@ -330,6 +342,41 @@ namespace ModularCafe.Editor
             furnitureCard.Add(outsideTableOptions);
             scroll.Add(furnitureCard);
 
+            // 5b. Item Categories Card (add/remove props category-wise)
+            var categoriesCard = CreateCard("ITEM CATEGORIES");
+
+            AddCategorySubheader(categoriesCard, "Front Table Items");
+            var frontTableGrid = new VisualElement();
+            frontTableGrid.AddToClassList("mc-toggle-grid");
+            catFrontTableFoodsToggle = AddToggle(frontTableGrid, "Foods", val => ApplyCategoryBoolProp("showFrontTableFoods", val));
+            catFrontTablePosToggle = AddToggle(frontTableGrid, "POS Items", val => ApplyCategoryBoolProp("showFrontTablePosItems", val));
+            catFrontTableDecorationsToggle = AddToggle(frontTableGrid, "Decorations", val => ApplyCategoryBoolProp("showFrontTableDecorations", val));
+            categoriesCard.Add(frontTableGrid);
+
+            AddCategorySubheader(categoriesCard, "Back Wall");
+            var backWallGrid = new VisualElement();
+            backWallGrid.AddToClassList("mc-toggle-grid");
+            catBackWallFramesToggle = AddToggle(backWallGrid, "Frames", val => ApplyCategoryBoolProp("showBackWallFrames", val));
+            catBackWallShelvesToggle = AddToggle(backWallGrid, "Shelves", val => ApplyCategoryBoolProp("showBackWallShelves", val));
+            catBackWallShelfItemsToggle = AddToggle(backWallGrid, "Shelf Items", val => ApplyCategoryBoolProp("showBackWallShelfItems", val));
+            categoriesCard.Add(backWallGrid);
+
+            AddCategorySubheader(categoriesCard, "Front Entrance");
+            var frontEntranceGrid = new VisualElement();
+            frontEntranceGrid.AddToClassList("mc-toggle-grid");
+            catFrontEntrancePlantsToggle = AddToggle(frontEntranceGrid, "Plants", val => ApplyCategoryBoolProp("showFrontEntrancePlants", val));
+            catFrontEntranceShelvesToggle = AddToggle(frontEntranceGrid, "Shelves", val => ApplyCategoryBoolProp("showFrontEntranceShelves", val));
+            catFrontEntranceFramesToggle = AddToggle(frontEntranceGrid, "Frames", val => ApplyCategoryBoolProp("showFrontEntranceFrames", val));
+            categoriesCard.Add(frontEntranceGrid);
+
+            AddCategorySubheader(categoriesCard, "Back Storage");
+            var backStorageGrid = new VisualElement();
+            backStorageGrid.AddToClassList("mc-toggle-grid");
+            catBackStorageToggle = AddToggle(backStorageGrid, "Back Storage", val => ApplyCategoryBoolProp("showBackStorage", val));
+            categoriesCard.Add(backStorageGrid);
+
+            scroll.Add(categoriesCard);
+
             // 6. Model Assignments Foldout (clean & tucked away)
             var modelsCard = CreateCard("MODEL ASSIGNMENTS");
             modelsFoldout = new Foldout { text = "Show Modular Prefabs & Table Variants", value = false };
@@ -501,6 +548,19 @@ namespace ModularCafe.Editor
                 outsideTableOptions.style.display = showOutTables ? DisplayStyle.Flex : DisplayStyle.None;
                 outsideAisleXSlider.SetValueWithoutNotify(serializedBuilder.FindProperty("outsideTableSpacingX").floatValue);
                 outsideAisleZSlider.SetValueWithoutNotify(serializedBuilder.FindProperty("outsideTableSpacingZ").floatValue);
+
+                // Item Categories
+                catFrontTableFoodsToggle.SetValueWithoutNotify(targetBuilder.ShowFrontTableFoods);
+                catFrontTablePosToggle.SetValueWithoutNotify(targetBuilder.ShowFrontTablePosItems);
+                catFrontTableDecorationsToggle.SetValueWithoutNotify(targetBuilder.ShowFrontTableDecorations);
+                catBackWallFramesToggle.SetValueWithoutNotify(targetBuilder.ShowBackWallFrames);
+                catBackWallShelvesToggle.SetValueWithoutNotify(targetBuilder.ShowBackWallShelves);
+                catBackWallShelfItemsToggle.SetValueWithoutNotify(targetBuilder.ShowBackWallShelfItems);
+                catBackWallShelfItemsToggle.SetEnabled(targetBuilder.ShowBackWallShelves);
+                catFrontEntrancePlantsToggle.SetValueWithoutNotify(targetBuilder.ShowFrontEntrancePlants);
+                catFrontEntranceShelvesToggle.SetValueWithoutNotify(targetBuilder.ShowFrontEntranceShelves);
+                catFrontEntranceFramesToggle.SetValueWithoutNotify(targetBuilder.ShowFrontEntranceFrames);
+                catBackStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
 
                 // Stats pills
                 statFootprint.text = $"Inside: {targetBuilder.Width}m × {targetBuilder.Length}m";
@@ -812,6 +872,29 @@ namespace ModularCafe.Editor
             serializedBuilder.ApplyModifiedProperties();
             targetBuilder.RebuildCafeSignOnly();
             EditorUtility.SetDirty(targetBuilder.gameObject);
+        }
+
+        private void AddCategorySubheader(VisualElement parent, string title)
+        {
+            var label = new Label(title);
+            label.style.unityFontStyleAndWeight = FontStyle.Bold;
+            label.style.fontSize = 11;
+            label.style.marginTop = 4;
+            label.style.marginBottom = 2;
+            label.style.color = new Color(0.78f, 0.85f, 0.78f, 1f);
+            parent.Add(label);
+        }
+
+        private void ApplyCategoryBoolProp(string propName, bool val)
+        {
+            if (isRefreshing || targetBuilder == null || serializedBuilder == null) return;
+            Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Item Category");
+            serializedBuilder.Update();
+            serializedBuilder.FindProperty(propName).boolValue = val;
+            serializedBuilder.ApplyModifiedProperties();
+            targetBuilder.ApplyItemCategoryVisibility();
+            EditorUtility.SetDirty(targetBuilder.gameObject);
+            RefreshFromTarget();
         }
 
         private void ApplySignFloatProp(string propName, float val)

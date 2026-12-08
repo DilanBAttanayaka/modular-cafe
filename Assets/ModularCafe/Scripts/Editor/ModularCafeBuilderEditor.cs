@@ -19,6 +19,15 @@ namespace ModularCafe.Editor
         private SerializedProperty cafeSignLetterSpacingProp;
         private SerializedProperty generateOutsideFenceProp;
         private SerializedProperty showBackStorageProp;
+        private SerializedProperty showFrontTableFoodsProp;
+        private SerializedProperty showFrontTablePosItemsProp;
+        private SerializedProperty showFrontTableDecorationsProp;
+        private SerializedProperty showBackWallFramesProp;
+        private SerializedProperty showBackWallShelvesProp;
+        private SerializedProperty showBackWallShelfItemsProp;
+        private SerializedProperty showFrontEntrancePlantsProp;
+        private SerializedProperty showFrontEntranceShelvesProp;
+        private SerializedProperty showFrontEntranceFramesProp;
         private SerializedProperty generateInsideTablesProp;
         private SerializedProperty generateOutsideTablesProp;
         private SerializedProperty frontDoorPositionProp;
@@ -78,6 +87,15 @@ namespace ModularCafe.Editor
             cafeSignLetterSpacingProp = serializedObject.FindProperty("cafeSignLetterSpacing");
             generateOutsideFenceProp = serializedObject.FindProperty("generateOutsideFence");
             showBackStorageProp = serializedObject.FindProperty("showBackStorage");
+            showFrontTableFoodsProp = serializedObject.FindProperty("showFrontTableFoods");
+            showFrontTablePosItemsProp = serializedObject.FindProperty("showFrontTablePosItems");
+            showFrontTableDecorationsProp = serializedObject.FindProperty("showFrontTableDecorations");
+            showBackWallFramesProp = serializedObject.FindProperty("showBackWallFrames");
+            showBackWallShelvesProp = serializedObject.FindProperty("showBackWallShelves");
+            showBackWallShelfItemsProp = serializedObject.FindProperty("showBackWallShelfItems");
+            showFrontEntrancePlantsProp = serializedObject.FindProperty("showFrontEntrancePlants");
+            showFrontEntranceShelvesProp = serializedObject.FindProperty("showFrontEntranceShelves");
+            showFrontEntranceFramesProp = serializedObject.FindProperty("showFrontEntranceFrames");
             generateInsideTablesProp = serializedObject.FindProperty("generateInsideTables");
             generateOutsideTablesProp = serializedObject.FindProperty("generateOutsideTables");
             frontDoorPositionProp = serializedObject.FindProperty("frontDoorPosition");
@@ -220,6 +238,47 @@ namespace ModularCafe.Editor
             {
                 Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Resize Modular Cafe");
                 builder.Rebuild();
+                EditorUtility.SetDirty(builder.gameObject);
+            }
+
+            // Item Categories section (instant visibility toggles)
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Item Categories", EditorStyles.boldLabel);
+            EditorGUI.BeginChangeCheck();
+            EditorGUILayout.LabelField("Front Table Items", EditorStyles.miniBoldLabel);
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(showFrontTableFoodsProp, new GUIContent("Foods"));
+            EditorGUILayout.PropertyField(showFrontTablePosItemsProp, new GUIContent("POS Items"));
+            EditorGUILayout.PropertyField(showFrontTableDecorationsProp, new GUIContent("Decorations"));
+            EditorGUI.indentLevel--;
+
+            EditorGUILayout.LabelField("Back Wall", EditorStyles.miniBoldLabel);
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(showBackWallFramesProp, new GUIContent("Frames"));
+            EditorGUILayout.PropertyField(showBackWallShelvesProp, new GUIContent("Shelves"));
+            using (new EditorGUI.DisabledScope(!showBackWallShelvesProp.boolValue))
+            {
+                EditorGUILayout.PropertyField(showBackWallShelfItemsProp, new GUIContent("Shelf Items"));
+            }
+            EditorGUI.indentLevel--;
+
+            EditorGUILayout.LabelField("Front Entrance", EditorStyles.miniBoldLabel);
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(showFrontEntrancePlantsProp, new GUIContent("Plants"));
+            EditorGUILayout.PropertyField(showFrontEntranceShelvesProp, new GUIContent("Shelves"));
+            EditorGUILayout.PropertyField(showFrontEntranceFramesProp, new GUIContent("Frames"));
+            EditorGUI.indentLevel--;
+
+            EditorGUILayout.LabelField("Back Storage", EditorStyles.miniBoldLabel);
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Back Storage (Entire Prefab)"));
+            EditorGUI.indentLevel--;
+
+            if (EditorGUI.EndChangeCheck())
+            {
+                serializedObject.ApplyModifiedProperties();
+                Undo.RegisterFullObjectHierarchyUndo(builder.gameObject, "Toggle Cafe Item Category");
+                builder.ApplyItemCategoryVisibility();
                 EditorUtility.SetDirty(builder.gameObject);
             }
 

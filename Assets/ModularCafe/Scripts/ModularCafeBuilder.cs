@@ -73,6 +73,17 @@ namespace ModularCafe
         [Range(0, MaxExtraOutsideLength)]
         [SerializeField] private int extraOutsideLength = 0;
 
+        [Header("Item Categories")]
+        [SerializeField] private bool showFrontTableFoods = true;
+        [SerializeField] private bool showFrontTablePosItems = true;
+        [SerializeField] private bool showFrontTableDecorations = true;
+        [SerializeField] private bool showBackWallFrames = true;
+        [SerializeField] private bool showBackWallShelves = true;
+        [SerializeField] private bool showBackWallShelfItems = true;
+        [SerializeField] private bool showFrontEntrancePlants = true;
+        [SerializeField] private bool showFrontEntranceShelves = true;
+        [SerializeField] private bool showFrontEntranceFrames = true;
+
         [Header("Inside Furniture (Responsive)")]
         [SerializeField] private GameObject[] insideTablePrefabs;
         [SerializeField] private TableVariantMode tableVariantMode = TableVariantMode.Checkerboard;
@@ -188,6 +199,60 @@ namespace ModularCafe
         {
             get => showBackStorage;
             set => showBackStorage = value;
+        }
+
+        public bool ShowFrontTableFoods
+        {
+            get => showFrontTableFoods;
+            set { showFrontTableFoods = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowFrontTablePosItems
+        {
+            get => showFrontTablePosItems;
+            set { showFrontTablePosItems = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowFrontTableDecorations
+        {
+            get => showFrontTableDecorations;
+            set { showFrontTableDecorations = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowBackWallFrames
+        {
+            get => showBackWallFrames;
+            set { showBackWallFrames = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowBackWallShelves
+        {
+            get => showBackWallShelves;
+            set { showBackWallShelves = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowBackWallShelfItems
+        {
+            get => showBackWallShelfItems;
+            set { showBackWallShelfItems = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowFrontEntrancePlants
+        {
+            get => showFrontEntrancePlants;
+            set { showFrontEntrancePlants = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowFrontEntranceShelves
+        {
+            get => showFrontEntranceShelves;
+            set { showFrontEntranceShelves = value; ApplyItemCategoryVisibility(); }
+        }
+
+        public bool ShowFrontEntranceFrames
+        {
+            get => showFrontEntranceFrames;
+            set { showFrontEntranceFrames = value; ApplyItemCategoryVisibility(); }
         }
 
         public bool ShowCafeSign
@@ -635,7 +700,8 @@ namespace ModularCafe
             Transform backGroup = CreateGroup("Walls_Back", root);
             for (int i = 0; i < BackPanelCount; i++)
             {
-                SpawnPart(backPanel, backGroup, new Vector3(-i, 0f, 0f), $"back_MOD_INSIDE_{i:00}");
+                GameObject bp = SpawnPart(backPanel, backGroup, new Vector3(-i, 0f, 0f), $"back_MOD_INSIDE_{i:00}");
+                ApplyBackPanelFrameVariant(bp, i);
             }
 
             // 3. Front wall panels (2 + extraWidth) + front_door_INSIDE (4m wide, slidable between panels)
@@ -920,6 +986,88 @@ namespace ModularCafe
                         0.7f, 7.3f + l,
                         2, "MidRightPatio");
                 }
+            }
+
+            // 11. Apply category visibility toggles
+            ApplyItemCategoryVisibility();
+        }
+
+        public void ApplyItemCategoryVisibility()
+        {
+            Transform root = transform.Find(GeneratedRootName);
+            if (root == null) return;
+
+            // 1 & 2. Back-left corner counter & back wall items
+            Transform backLeft = root.Find("Corners/back_left_corner_INSIDE");
+            if (backLeft != null)
+            {
+                Transform cp = backLeft.Find("CounterProps");
+                if (cp != null)
+                {
+                    SetChildActive(cp, "FrontTable_Foods", showFrontTableFoods);
+                    SetChildActive(cp, "FrontTable_PosItems", showFrontTablePosItems);
+                    SetChildActive(cp, "FrontTable_Decorations", showFrontTableDecorations);
+                    SetChildActive(cp, "BackWall_Frames", showBackWallFrames);
+                    SetChildActive(cp, "BackWall_Shelves", showBackWallShelves);
+                    SetChildActive(cp, "BackWall_ShelfItems", showBackWallShelves && showBackWallShelfItems);
+                }
+            }
+
+            // 2b. Expandable back wall gallery frames
+            Transform wallsBack = root.Find("Walls_Back");
+            if (wallsBack != null)
+            {
+                for (int i = 0; i < wallsBack.childCount; i++)
+                {
+                    GameObject bp = wallsBack.GetChild(i).gameObject;
+                    if (showBackWallFrames)
+                    {
+                        ApplyBackPanelFrameVariant(bp, i);
+                    }
+                    else
+                    {
+                        Transform wf = bp.transform.Find("WallFrames");
+                        if (wf != null) wf.gameObject.SetActive(false);
+                    }
+                }
+            }
+
+            // 3. Front entrance items
+            Transform frontLeft = root.Find("Corners/front_left_corner_INSIDE");
+            if (frontLeft != null)
+            {
+                SetChildActive(frontLeft, "FrontEntrance_Plants", showFrontEntrancePlants);
+                SetChildActive(frontLeft, "FrontEntrance_Shelves", showFrontEntranceShelves);
+                SetChildActive(frontLeft, "FrontEntrance_Frames", showFrontEntranceFrames);
+            }
+
+            // 4. Back storage (entire prefab)
+            Transform existingStorage = root.Find("Back_Storage");
+            if (showBackStorage)
+            {
+                if (existingStorage == null && backStorage != null)
+                {
+                    Transform storageGroup = CreateGroup("Back_Storage", root);
+                    SpawnPart(backStorage, storageGroup, Vector3.zero, "back_storage");
+                }
+                else if (existingStorage != null)
+                {
+                    existingStorage.gameObject.SetActive(true);
+                }
+            }
+            else if (existingStorage != null)
+            {
+                DestroyManaged(existingStorage.gameObject);
+            }
+        }
+
+        private static void SetChildActive(Transform parent, string childName, bool active)
+        {
+            if (parent == null) return;
+            Transform child = parent.Find(childName);
+            if (child != null)
+            {
+                child.gameObject.SetActive(active);
             }
         }
 
@@ -1289,6 +1437,30 @@ namespace ModularCafe
             }
 
             return false;
+        }
+
+        private static void ApplyBackPanelFrameVariant(GameObject backPanelInstance, int panelIndex)
+        {
+            if (backPanelInstance == null) return;
+            Transform framesRoot = backPanelInstance.transform.Find("WallFrames");
+            if (framesRoot == null) return;
+
+            // Panels 0 and 1 sit behind back_left_corner_INSIDE's menu boards & display fridge
+            if (panelIndex < 2)
+            {
+                framesRoot.gameObject.SetActive(false);
+                return;
+            }
+
+            framesRoot.gameObject.SetActive(true);
+            int variantCount = framesRoot.childCount;
+            if (variantCount <= 0) return;
+
+            int activeVariant = (panelIndex - 2) % variantCount;
+            for (int i = 0; i < variantCount; i++)
+            {
+                framesRoot.GetChild(i).gameObject.SetActive(i == activeVariant);
+            }
         }
 
         private Transform CreateGroup(string groupName, Transform parent)
