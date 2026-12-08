@@ -999,12 +999,66 @@ namespace ModularCafe
                 }
             }
 
+            // 10b. Randomize table decor (at most 1 vase per table; Table_Reserved shown on some tables with or without a vase)
+            ApplyTableDecorVariants(root);
+
             // 11. Halve wall & fence spotlights (alternating every 2m across panels, 4-light doors & corners)
             ApplyWallSpotlightAlternation(root);
             ApplyOutsideLightsState();
 
             // 12. Apply category visibility toggles
             ApplyItemCategoryVisibility();
+        }
+
+        private void ApplyTableDecorVariants(Transform root)
+        {
+            if (root == null) return;
+
+            var rng = new System.Random(tableRandomSeed + 307);
+            ApplyTableDecorInGroup(root.Find("Inside_Tables"), rng);
+            ApplyTableDecorInGroup(root.Find("Outside_Tables"), rng);
+        }
+
+        private static void ApplyTableDecorInGroup(Transform tablesGroup, System.Random rng)
+        {
+            if (tablesGroup == null) return;
+
+            var vases = new List<Transform>();
+            for (int i = 0; i < tablesGroup.childCount; i++)
+            {
+                Transform table = tablesGroup.GetChild(i);
+                vases.Clear();
+                Transform reserved = null;
+
+                for (int c = 0; c < table.childCount; c++)
+                {
+                    Transform child = table.GetChild(c);
+                    if (child.name == "Table_Reserved")
+                    {
+                        reserved = child;
+                    }
+                    else if (child.name.IndexOf("vase", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        vases.Add(child);
+                    }
+                }
+
+                // Roll: 0..54 -> 1 vase only; 55..79 -> 1 vase + reserved; 80..99 -> reserved without vase
+                int roll = rng.Next(100);
+                bool showVase = roll < 80;
+                bool showReserved = roll >= 55;
+
+                int chosenVase = vases.Count > 0 ? rng.Next(vases.Count) : -1;
+                for (int v = 0; v < vases.Count; v++)
+                {
+                    vases[v].gameObject.SetActive(showVase && v == chosenVase);
+                }
+
+                if (reserved != null)
+                {
+                    reserved.gameObject.SetActive(showReserved);
+                }
+            }
         }
 
         private void ApplyWallSpotlightAlternation(Transform root)
