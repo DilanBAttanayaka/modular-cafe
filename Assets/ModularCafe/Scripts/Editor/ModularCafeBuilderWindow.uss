@@ -14,11 +14,16 @@
 
 .mc-root {
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-height: 0;
+    overflow: hidden;
     background-color: var(--mc-bg);
     color: var(--mc-text);
 }
 
 .mc-header {
+    flex-shrink: 0;
     background-color: #232a22;
     border-bottom-width: 1px;
     border-bottom-color: var(--mc-card-border);
@@ -57,6 +62,9 @@
 
 .mc-scroll {
     flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    min-height: 0;
     padding: 10px 12px;
 }
 
@@ -178,10 +186,11 @@
 }
 
 .mc-footer {
+    flex-shrink: 0;
     background-color: #232a22;
     border-top-width: 1px;
     border-top-color: var(--mc-card-border);
-    padding: 10px 12px;
+    padding: 10px 12px 12px 12px;
     flex-direction: row;
     justify-content: space-between;
 }

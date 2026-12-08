@@ -195,6 +195,9 @@ namespace ModularCafe.Editor
             // Main Content
             contentRoot = new VisualElement();
             contentRoot.style.flexGrow = 1;
+            contentRoot.style.flexShrink = 1;
+            contentRoot.style.flexBasis = 0;
+            contentRoot.style.minHeight = 0;
 
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("mc-scroll");
