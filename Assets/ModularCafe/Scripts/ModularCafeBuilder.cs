@@ -54,6 +54,7 @@ namespace ModularCafe
         [SerializeField] private bool roofLightsOn = true;
         [SerializeField] private bool outsideLightsOn = true;
         [SerializeField] private bool showCafeSign = true;
+        [SerializeField] private bool showFrontLeftSign = true;
         [SerializeField] private bool generateOutsideFence = true;
         [SerializeField] private bool showBackStorage = true;
         [SerializeField] private bool generateInsideTables = true;
@@ -135,13 +136,23 @@ namespace ModularCafe
         [Header("Optional Add-Ons")]
         [SerializeField] private GameObject backStorage;
 
-        [Header("Cafe Sign (3D Lightboard)")]
+        [Header("Inside Cafe Sign (3D Lightboard)")]
         [SerializeField] private string cafeSignLine1 = "Knox";
         [SerializeField] private string cafeSignLine2 = "Cafe";
         [Range(0.4f, 1.5f)]
         [SerializeField] private float cafeSignScale = 1.0f;
         [Range(0.0f, 0.12f)]
         [SerializeField] private float cafeSignLetterSpacing = 0.025f;
+
+        [Header("Front-Left Exterior Logo")]
+        [SerializeField] private string frontLeftSignLine1 = "Knox";
+        [SerializeField] private string frontLeftSignLine2 = "Cafe";
+        [Range(0.4f, 1.5f)]
+        [SerializeField] private float frontLeftSignScale = 1.0f;
+        [Range(0.0f, 0.12f)]
+        [SerializeField] private float frontLeftSignLetterSpacing = 0.025f;
+
+        [Header("Cafe Sign Shared Assets")]
         [SerializeField] private GameObject lightboardLettersPrefab;
         [SerializeField] private GameObject lightboardIconPrefab;
         [SerializeField] private Material lightboardMaterial;
@@ -294,6 +305,36 @@ namespace ModularCafe
         {
             get => cafeSignLetterSpacing;
             set => cafeSignLetterSpacing = Mathf.Clamp(value, 0.0f, 0.12f);
+        }
+
+        public bool ShowFrontLeftSign
+        {
+            get => showFrontLeftSign;
+            set => showFrontLeftSign = value;
+        }
+
+        public string FrontLeftSignLine1
+        {
+            get => frontLeftSignLine1;
+            set => frontLeftSignLine1 = value;
+        }
+
+        public string FrontLeftSignLine2
+        {
+            get => frontLeftSignLine2;
+            set => frontLeftSignLine2 = value;
+        }
+
+        public float FrontLeftSignScale
+        {
+            get => frontLeftSignScale;
+            set => frontLeftSignScale = Mathf.Clamp(value, 0.4f, 1.5f);
+        }
+
+        public float FrontLeftSignLetterSpacing
+        {
+            get => frontLeftSignLetterSpacing;
+            set => frontLeftSignLetterSpacing = Mathf.Clamp(value, 0.0f, 0.12f);
         }
 
         public bool GenerateInsideTables
@@ -860,8 +901,8 @@ namespace ModularCafe
                 SpawnPart(backStorage, storageGroup, Vector3.zero, "back_storage");
             }
 
-            // 7c. Customizable 3D Cafe Sign (Fraunces 3D letters + coffee cup icon on left alcove wall)
-            if (showCafeSign && (lightboardIconPrefab != null || lightboardLettersPrefab != null))
+            // 7c. Customizable 3D Cafe Signs (Inside left alcove wall + Front-Left exterior fascia)
+            if ((showCafeSign || showFrontLeftSign) && (lightboardIconPrefab != null || lightboardLettersPrefab != null))
             {
                 BuildCafeSign(root);
             }
@@ -1002,7 +1043,8 @@ namespace ModularCafe
             // 10b. Randomize table decor (at most 1 vase per table; Table_Reserved shown on some tables with or without a vase)
             ApplyTableDecorVariants(root);
 
-            // 11. Halve wall & fence spotlights (alternating every 2m across panels, 4-light doors & corners)
+            // 11. Halve wall & fence spotlights + spawn fixed outside fill point lights
+            BuildOutsideFillLights(root);
             ApplyWallSpotlightAlternation(root);
             ApplyOutsideLightsState();
 
@@ -1371,7 +1413,13 @@ namespace ModularCafe
                 DestroyManaged(existing.gameObject);
             }
 
-            if (showCafeSign && (lightboardIconPrefab != null || lightboardLettersPrefab != null))
+            Transform existingFront = root.Find("FrontLeft_Cafe_Sign");
+            if (existingFront != null)
+            {
+                DestroyManaged(existingFront.gameObject);
+            }
+
+            if ((showCafeSign || showFrontLeftSign) && (lightboardIconPrefab != null || lightboardLettersPrefab != null))
             {
                 BuildCafeSign(root);
             }
@@ -1379,13 +1427,63 @@ namespace ModularCafe
 
         private void BuildCafeSign(Transform root)
         {
-            Transform signGroup = CreateGroup("Cafe_Sign", root);
+            // 1. Interior left-wall sign (under booth soffit, facing -X)
+            if (showCafeSign)
+            {
+                BuildSignInstance(
+                    root,
+                    groupName: "Cafe_Sign",
+                    line1: cafeSignLine1,
+                    line2: cafeSignLine2,
+                    rawScale: cafeSignScale,
+                    rawSpacing: cafeSignLetterSpacing,
+                    centerPos: new Vector3(0.005f, 1.88f, 3.45f + ExtraLength * 0.5f),
+                    iconWallOffset: new Vector3(0.015f, 0f, 0f),
+                    textRotation: Quaternion.Euler(0f, -90f, 0f),
+                    iconRotation: Quaternion.Euler(90f, 90f, 0f),
+                    rightAxis: new Vector3(0f, 0f, -1f),
+                    maxTotalWidth: 2.15f + ExtraLength * 0.65f,
+                    baseScaleMultiplier: 1.0f);
+            }
 
-            // Center horizontally under the left booth soffit (shifts automatically as Length expands)
-            float centerZ = 3.45f + ExtraLength * 0.5f;
-            float wallX = 0.005f;
-            float baseCenterY = 1.88f;
-            float maxTotalWidth = 2.15f + ExtraLength * 0.65f;
+            // 2. Exterior front-left fascia logo (on front_left_corner_INSIDE upper green beam, facing +Z)
+            if (showFrontLeftSign)
+            {
+                BuildSignInstance(
+                    root,
+                    groupName: "FrontLeft_Cafe_Sign",
+                    line1: frontLeftSignLine1,
+                    line2: frontLeftSignLine2,
+                    rawScale: frontLeftSignScale,
+                    rawSpacing: frontLeftSignLetterSpacing,
+                    centerPos: new Vector3(-1.00f, 2.853f, 7.505f + ExtraLength),
+                    iconWallOffset: new Vector3(0f, 0.047f, 0.015f),
+                    textRotation: Quaternion.identity,
+                    iconRotation: Quaternion.Euler(90f, 180f, 0f),
+                    rightAxis: new Vector3(-1f, 0f, 0f),
+                    maxTotalWidth: 2.65f,
+                    baseScaleMultiplier: 1.05f,
+                    customIconGap: 0.16f);
+            }
+        }
+
+        private void BuildSignInstance(
+            Transform root,
+            string groupName,
+            string line1,
+            string line2,
+            float rawScale,
+            float rawSpacing,
+            Vector3 centerPos,
+            Vector3 iconWallOffset,
+            Quaternion textRotation,
+            Quaternion iconRotation,
+            Vector3 rightAxis,
+            float maxTotalWidth,
+            float baseScaleMultiplier,
+            float customIconGap = 0.16f)
+        {
+            Transform signGroup = CreateGroup(groupName, root);
 
             // Build char -> Mesh lookup from fraunces_letters.fbx
             var charMeshes = new Dictionary<char, Mesh>();
@@ -1408,11 +1506,11 @@ namespace ModularCafe
             }
 
             var lines = new List<string>();
-            if (!string.IsNullOrWhiteSpace(cafeSignLine1)) lines.Add(cafeSignLine1.Trim());
-            if (!string.IsNullOrWhiteSpace(cafeSignLine2)) lines.Add(cafeSignLine2.Trim());
+            if (!string.IsNullOrWhiteSpace(line1)) lines.Add(line1.Trim());
+            if (!string.IsNullOrWhiteSpace(line2)) lines.Add(line2.Trim());
 
-            float scale = Mathf.Clamp(cafeSignScale, 0.4f, 1.5f);
-            float spacing = Mathf.Clamp(cafeSignLetterSpacing, 0.0f, 0.12f);
+            float scale = Mathf.Clamp(rawScale, 0.4f, 1.5f) * baseScaleMultiplier;
+            float spacing = Mathf.Clamp(rawSpacing, 0.0f, 0.12f);
             float spaceWidth = 0.14f;
             float lineHeight = 0.40f;
 
@@ -1427,10 +1525,10 @@ namespace ModularCafe
             }
 
             float iconWidth = lightboardIconPrefab != null ? 0.68f : 0f;
-            float iconGap = (lightboardIconPrefab != null && maxTextWidth > 0f) ? 0.16f : 0f;
+            float iconGap = (lightboardIconPrefab != null && maxTextWidth > 0f) ? customIconGap : 0f;
             float desiredTotalWidth = (maxTextWidth * scale) + (iconWidth * scale) + (iconGap * scale);
 
-            // Auto-fit scale so long names never overflow the left alcove wall
+            // Auto-fit scale so long names never overflow the sign wall/fascia
             float effectiveScale = scale;
             if (desiredTotalWidth > maxTotalWidth && desiredTotalWidth > 0.01f)
             {
@@ -1442,18 +1540,16 @@ namespace ModularCafe
             float finalGap = iconGap * effectiveScale;
             float totalW = finalTextW + finalGap + finalIconW;
 
-            // Facing +X wall from inside the cafe: +Z is LEFT, -Z is RIGHT
-            float leftEdgeZ = centerZ + totalW * 0.5f;
-            float textCenterZ = leftEdgeZ - finalTextW * 0.5f;
-            float iconCenterZ = leftEdgeZ - finalTextW - finalGap - finalIconW * 0.5f;
+            Vector3 leftEdge = centerPos - rightAxis * (totalW * 0.5f);
+            Vector3 textCenter = leftEdge + rightAxis * (finalTextW * 0.5f);
+            Vector3 iconCenter = leftEdge + rightAxis * (finalTextW + finalGap + finalIconW * 0.5f);
 
             // 1. Spawn 3D extruded letters
             if (lines.Count > 0 && charMeshes.Count > 0)
             {
                 Transform textRoot = CreateGroup("Sign_Text", signGroup);
-                textRoot.localPosition = new Vector3(wallX, baseCenterY, textCenterZ);
-                // Rotate -90° around Y: letter local -X (reading direction) -> -Z (left-to-right), local +Z (extrusion) -> -X (outward into cafe)
-                textRoot.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                textRoot.localPosition = textCenter;
+                textRoot.localRotation = textRotation;
                 textRoot.localScale = Vector3.one * effectiveScale;
 
                 float totalTextH = lines.Count == 1 ? 0.32f : (lineHeight + 0.32f);
@@ -1464,7 +1560,6 @@ namespace ModularCafe
                     string line = lines[li];
                     float lw = lineWidths[li];
                     float baselineY = topBaselineY - li * lineHeight;
-                    // Center this line horizontally inside Sign_Text (local +X is left, -X is right)
                     float cursorX = lw * 0.5f;
 
                     for (int ci = 0; ci < line.Length; ci++)
@@ -1502,21 +1597,18 @@ namespace ModularCafe
             // 2. Spawn persistent Coffee Cup Icon right beside the text
             if (lightboardIconPrefab != null)
             {
-                GameObject iconInst = SpawnPart(lightboardIconPrefab, signGroup, new Vector3(wallX, baseCenterY, iconCenterZ), "coffee_icon_lightboard");
+                GameObject iconInst = SpawnPart(lightboardIconPrefab, signGroup, iconCenter + iconWallOffset, "coffee_icon_lightboard");
                 if (iconInst != null)
                 {
-                    // Stand the exported cup icon right-side-up facing -X (outward from left wall into cafe)
-                    iconInst.transform.localRotation = Quaternion.Euler(90f, 90f, 0f);
+                    iconInst.transform.localRotation = iconRotation;
                     iconInst.transform.localScale = Vector3.one * effectiveScale;
 
-                    // Align icon visual bounds vertically to baseCenterY and flush against wallX
                     var iconMf = iconInst.GetComponentInChildren<MeshFilter>(true);
                     if (iconMf != null && iconMf.sharedMesh != null)
                     {
                         Bounds mb = iconMf.sharedMesh.bounds;
-                        // With Euler(90, 90, 0), local -Z -> world +Y
                         float offsetY = mb.center.z * effectiveScale;
-                        iconInst.transform.localPosition = new Vector3(0.02f, baseCenterY + offsetY, iconCenterZ);
+                        iconInst.transform.localPosition = iconCenter + iconWallOffset + new Vector3(0f, offsetY, 0f);
                     }
 
                     if (fallbackMat != null)
@@ -1611,6 +1703,61 @@ namespace ModularCafe
             for (int i = 0; i < spots.Count; i++)
             {
                 SetLightsEnabled(spots[i].gameObject, outsideLightsOn);
+            }
+
+            Transform fillLights = root.Find("Outside_FillLights");
+            if (fillLights != null)
+            {
+                SetLightsEnabled(fillLights.gameObject, outsideLightsOn);
+            }
+
+            // Left exterior wall sconce lights (on left_MOD_INSIDE, left_middle_MOD_INSIDE, corners)
+            SetNonAreaLightsEnabled(root.Find("Walls_Left"), outsideLightsOn);
+            SetNonAreaLightsEnabled(root.Find("Corners/front_left_corner_INSIDE"), outsideLightsOn);
+            SetNonAreaLightsEnabled(root.Find("Corners/back_left_corner_INSIDE"), outsideLightsOn);
+        }
+
+        private static void SetNonAreaLightsEnabled(Transform target, bool enabled)
+        {
+            if (target == null) return;
+            Light[] lights = target.GetComponentsInChildren<Light>(true);
+            for (int i = 0; i < lights.Length; i++)
+            {
+                if (lights[i].type == LightType.Rectangle) continue;
+                lights[i].enabled = enabled;
+            }
+        }
+
+        private static readonly Vector3[] OutsideFillLightPositions =
+        {
+            new Vector3(-4.16f, 5.13f, 11.70f),
+            new Vector3( 1.14f, 5.13f, 11.70f),
+            new Vector3(-10.15f, 5.13f, 11.70f),
+            new Vector3(-15.67f, 5.13f, 11.70f),
+            new Vector3(-15.67f, 5.13f,  6.29f),
+            new Vector3(-15.67f, 5.13f, -0.12f),
+            new Vector3( 6.10f, 5.13f,  6.10f),
+            new Vector3( 6.10f, 5.13f, -0.13f),
+            new Vector3( 6.31f, 5.13f, 11.70f),
+        };
+
+        private void BuildOutsideFillLights(Transform root)
+        {
+            Transform group = CreateGroup("Outside_FillLights", root);
+            for (int i = 0; i < OutsideFillLightPositions.Length; i++)
+            {
+                var go = new GameObject($"Outside_FillLight_{i:00}");
+                go.transform.SetParent(group, false);
+                go.transform.localPosition = OutsideFillLightPositions[i];
+
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.lightmapBakeType = LightmapBakeType.Realtime;
+                light.color = Color.white;
+                light.intensity = 5f;
+                light.range = 20f;
+                light.shadows = LightShadows.None;
+                light.enabled = outsideLightsOn;
             }
         }
 

@@ -18,6 +18,11 @@ namespace ModularCafe.Editor
         private SerializedProperty cafeSignLine2Prop;
         private SerializedProperty cafeSignScaleProp;
         private SerializedProperty cafeSignLetterSpacingProp;
+        private SerializedProperty showFrontLeftSignProp;
+        private SerializedProperty frontLeftSignLine1Prop;
+        private SerializedProperty frontLeftSignLine2Prop;
+        private SerializedProperty frontLeftSignScaleProp;
+        private SerializedProperty frontLeftSignLetterSpacingProp;
         private SerializedProperty generateOutsideFenceProp;
         private SerializedProperty showBackStorageProp;
         private SerializedProperty showFrontTableFoodsProp;
@@ -87,6 +92,11 @@ namespace ModularCafe.Editor
             cafeSignLine2Prop = serializedObject.FindProperty("cafeSignLine2");
             cafeSignScaleProp = serializedObject.FindProperty("cafeSignScale");
             cafeSignLetterSpacingProp = serializedObject.FindProperty("cafeSignLetterSpacing");
+            showFrontLeftSignProp = serializedObject.FindProperty("showFrontLeftSign");
+            frontLeftSignLine1Prop = serializedObject.FindProperty("frontLeftSignLine1");
+            frontLeftSignLine2Prop = serializedObject.FindProperty("frontLeftSignLine2");
+            frontLeftSignScaleProp = serializedObject.FindProperty("frontLeftSignScale");
+            frontLeftSignLetterSpacingProp = serializedObject.FindProperty("frontLeftSignLetterSpacing");
             generateOutsideFenceProp = serializedObject.FindProperty("generateOutsideFence");
             showBackStorageProp = serializedObject.FindProperty("showBackStorage");
             showFrontTableFoodsProp = serializedObject.FindProperty("showFrontTableFoods");
@@ -153,6 +163,11 @@ namespace ModularCafe.Editor
             {
                 ModularCafeBuilderWindow.OpenWindow(builder);
             }
+            // DEVELOPER ONLY - Remove before Asset Store release
+            if (GUILayout.Button(GetDayNightButtonLabel(), GUILayout.Height(22)))
+            {
+                ToggleDayNight();
+            }
             EditorGUILayout.Space(6);
 
             // Dimensions with slider and quick +/- 1m step buttons
@@ -179,14 +194,24 @@ namespace ModularCafe.Editor
             }
             EditorGUILayout.PropertyField(outsideLightsOnProp, new GUIContent("Outside Lights On"));
             EditorGUILayout.PropertyField(showBackStorageProp, new GUIContent("Show Back Storage"));
-            EditorGUILayout.PropertyField(showCafeSignProp, new GUIContent("Show Cafe Sign"));
+            EditorGUILayout.PropertyField(showCafeSignProp, new GUIContent("Show Inside Cafe Sign"));
             if (showCafeSignProp.boolValue)
             {
                 EditorGUI.indentLevel++;
-                EditorGUILayout.PropertyField(cafeSignLine1Prop, new GUIContent("Sign Line 1"));
-                EditorGUILayout.PropertyField(cafeSignLine2Prop, new GUIContent("Sign Line 2"));
-                EditorGUILayout.PropertyField(cafeSignScaleProp, new GUIContent("Sign Scale"));
-                EditorGUILayout.PropertyField(cafeSignLetterSpacingProp, new GUIContent("Letter Spacing"));
+                EditorGUILayout.PropertyField(cafeSignLine1Prop, new GUIContent("Inside Line 1"));
+                EditorGUILayout.PropertyField(cafeSignLine2Prop, new GUIContent("Inside Line 2"));
+                EditorGUILayout.PropertyField(cafeSignScaleProp, new GUIContent("Inside Scale"));
+                EditorGUILayout.PropertyField(cafeSignLetterSpacingProp, new GUIContent("Inside Spacing"));
+                EditorGUI.indentLevel--;
+            }
+            EditorGUILayout.PropertyField(showFrontLeftSignProp, new GUIContent("Show Front-Left Logo"));
+            if (showFrontLeftSignProp.boolValue)
+            {
+                EditorGUI.indentLevel++;
+                EditorGUILayout.PropertyField(frontLeftSignLine1Prop, new GUIContent("Front-Left Line 1"));
+                EditorGUILayout.PropertyField(frontLeftSignLine2Prop, new GUIContent("Front-Left Line 2"));
+                EditorGUILayout.PropertyField(frontLeftSignScaleProp, new GUIContent("Front-Left Scale"));
+                EditorGUILayout.PropertyField(frontLeftSignLetterSpacingProp, new GUIContent("Front-Left Spacing"));
                 EditorGUI.indentLevel--;
             }
             EditorGUILayout.PropertyField(generateOutsideFenceProp);
@@ -520,6 +545,78 @@ namespace ModularCafe.Editor
             DestroyImmediate(copy);
             AssetDatabase.Refresh();
             Debug.Log($"Saved Modular Cafe prefab to {path}");
+        }
+
+        // DEVELOPER ONLY - Remove before Asset Store release
+        public static bool IsNightMode()
+        {
+            var sun = RenderSettings.sun;
+            if (sun == null)
+            {
+                var dl = GameObject.Find("Directional Light");
+                if (dl != null) sun = dl.GetComponent<Light>();
+            }
+            return sun != null && sun.intensity < 1.0f;
+        }
+
+        // DEVELOPER ONLY - Remove before Asset Store release
+        public static string GetDayNightButtonLabel()
+        {
+            return IsNightMode()
+                ? "Switch to Day  [DEVELOPER ONLY]"
+                : "Switch to Night  [DEVELOPER ONLY]";
+        }
+
+        // DEVELOPER ONLY - Remove before Asset Store release
+        public static void ToggleDayNight()
+        {
+            bool toDay = IsNightMode();
+
+            var sun = RenderSettings.sun;
+            if (sun == null)
+            {
+                var dl = GameObject.Find("Directional Light");
+                if (dl != null) sun = dl.GetComponent<Light>();
+            }
+
+            if (sun != null)
+            {
+                Undo.RecordObject(sun, "Toggle Day/Night (Developer Only)");
+                Undo.RecordObject(sun.transform, "Toggle Day/Night (Developer Only)");
+                sun.transform.eulerAngles = toDay ? new Vector3(44f, 138f, 0f) : new Vector3(38f, 145f, 0f);
+                ColorUtility.TryParseHtmlString(toDay ? "#FFF6E8" : "#8BA8D9", out Color lightCol);
+                sun.color = lightCol;
+                sun.intensity = toDay ? 2.5f : 0.14f;
+                EditorUtility.SetDirty(sun);
+            }
+
+            var sky = RenderSettings.skybox;
+            if (sky != null)
+            {
+                Undo.RecordObject(sky, "Toggle Skybox Day/Night (Developer Only)");
+                ColorUtility.TryParseHtmlString(toDay ? "#73ADF2FF" : "#0A1426", out Color skyTint);
+                ColorUtility.TryParseHtmlString(toDay ? "#B8BDBFFF" : "#0D1117", out Color gndCol);
+                sky.SetColor("_SkyTint", skyTint);
+                sky.SetColor("_GroundColor", gndCol);
+                sky.SetFloat("_AtmosphereThickness", toDay ? 0.78f : 0.25f);
+                sky.SetFloat("_Exposure", toDay ? 1.25f : 0.18f);
+                sky.SetFloat("_SunDisk", toDay ? 2f : 0f);
+                EditorUtility.SetDirty(sky);
+            }
+
+            ColorUtility.TryParseHtmlString(toDay ? "#C2DBF5" : "#162238", out Color ambSky);
+            ColorUtility.TryParseHtmlString(toDay ? "#D6E6F2" : "#121A29", out Color ambEq);
+            ColorUtility.TryParseHtmlString(toDay ? "#8C8E8C" : "#0B0E14", out Color ambGnd);
+            ColorUtility.TryParseHtmlString(toDay ? "#D6E6F2" : "#0E1522", out Color fogCol);
+
+            RenderSettings.ambientSkyColor = ambSky;
+            RenderSettings.ambientEquatorColor = ambEq;
+            RenderSettings.ambientGroundColor = ambGnd;
+            RenderSettings.ambientIntensity = toDay ? 1.0f : 0.45f;
+            RenderSettings.fogColor = fogCol;
+
+            DynamicGI.UpdateEnvironment();
+            SceneView.RepaintAll();
         }
     }
 }

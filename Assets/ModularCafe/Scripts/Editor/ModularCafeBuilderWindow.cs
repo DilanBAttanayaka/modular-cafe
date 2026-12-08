@@ -15,6 +15,7 @@ namespace ModularCafe.Editor
 
         // UI references
         private ObjectField targetField;
+        private Button devDayNightBtn;
         private VisualElement contentRoot;
         private VisualElement emptyStateRoot;
         private VisualElement blueprintView;
@@ -41,6 +42,13 @@ namespace ModularCafe.Editor
         private TextField signLine2Field;
         private Slider signScaleSlider;
         private Slider signSpacingSlider;
+
+        private Toggle frontLeftSignToggle;
+        private VisualElement frontLeftSignContainer;
+        private TextField frontLeftLine1Field;
+        private TextField frontLeftLine2Field;
+        private Slider frontLeftScaleSlider;
+        private Slider frontLeftSpacingSlider;
         private Toggle outsideFenceToggle;
         private VisualElement outsideSizeContainer;
         private SliderInt extraOutsideWidthSlider;
@@ -141,6 +149,28 @@ namespace ModularCafe.Editor
             titleBlock.Add(titleLabel);
             titleBlock.Add(subtitleLabel);
             titleRow.Add(titleBlock);
+
+            // DEVELOPER ONLY - Remove before Asset Store release
+            devDayNightBtn = new Button(() =>
+            {
+                ModularCafeBuilderEditor.ToggleDayNight();
+                UpdateDayNightButtonText();
+            });
+            devDayNightBtn.style.marginLeft = Length.Auto();
+            devDayNightBtn.style.alignSelf = Align.Center;
+            devDayNightBtn.style.height = 24;
+            devDayNightBtn.style.paddingLeft = 8;
+            devDayNightBtn.style.paddingRight = 8;
+            devDayNightBtn.style.backgroundColor = new Color(0.45f, 0.30f, 0.10f, 1f);
+            devDayNightBtn.style.color = new Color(1f, 0.92f, 0.72f, 1f);
+            devDayNightBtn.style.borderTopLeftRadius = 4;
+            devDayNightBtn.style.borderTopRightRadius = 4;
+            devDayNightBtn.style.borderBottomLeftRadius = 4;
+            devDayNightBtn.style.borderBottomRightRadius = 4;
+            devDayNightBtn.tooltip = "DEVELOPER ONLY: Quick Day/Night lighting toggle for testing. Remove before release.";
+            UpdateDayNightButtonText();
+            titleRow.Add(devDayNightBtn);
+
             header.Add(titleRow);
 
             var targetRow = new VisualElement();
@@ -265,38 +295,21 @@ namespace ModularCafe.Editor
             structureCard.Add(outsideSizeContainer);
             scroll.Add(structureCard);
 
-            // 4b. Cafe Sign (3D Lightboard) Card
-            var signCard = CreateCard("CAFE SIGN (3D LIGHTBOARD)");
-            cafeSignToggle = new Toggle("Show 3D Cafe Sign");
-            cafeSignToggle.style.marginBottom = 6;
-            cafeSignToggle.RegisterValueChangedCallback(evt =>
-            {
-                if (isRefreshing || targetBuilder == null) return;
-                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, "Toggle Cafe Sign");
-                serializedBuilder.Update();
-                serializedBuilder.FindProperty("showCafeSign").boolValue = evt.newValue;
-                serializedBuilder.ApplyModifiedProperties();
-                targetBuilder.RebuildCafeSignOnly();
-                EditorUtility.SetDirty(targetBuilder.gameObject);
-                RefreshFromTarget();
-            });
-            signCard.Add(cafeSignToggle);
+            // 4b. Inside Cafe Sign (3D Lightboard) Card
+            CreateSignPanel(
+                scroll,
+                "INSIDE CAFE SIGN (3D LIGHTBOARD)",
+                "Show Inside Cafe Sign",
+                "showCafeSign", "cafeSignLine1", "cafeSignLine2", "cafeSignScale", "cafeSignLetterSpacing",
+                out cafeSignToggle, out cafeSignContainer, out signLine1Field, out signLine2Field, out signScaleSlider, out signSpacingSlider);
 
-            cafeSignContainer = new VisualElement();
-            signLine1Field = new TextField("Line 1");
-            signLine1Field.style.marginBottom = 4;
-            signLine1Field.RegisterValueChangedCallback(evt => ApplySignStringProp("cafeSignLine1", evt.newValue));
-            cafeSignContainer.Add(signLine1Field);
-
-            signLine2Field = new TextField("Line 2");
-            signLine2Field.style.marginBottom = 6;
-            signLine2Field.RegisterValueChangedCallback(evt => ApplySignStringProp("cafeSignLine2", evt.newValue));
-            cafeSignContainer.Add(signLine2Field);
-
-            signScaleSlider = AddFloatSlider(cafeSignContainer, "Sign Scale", 0.4f, 1.5f, val => ApplySignFloatProp("cafeSignScale", val));
-            signSpacingSlider = AddFloatSlider(cafeSignContainer, "Letter Spacing", 0.0f, 0.12f, val => ApplySignFloatProp("cafeSignLetterSpacing", val));
-            signCard.Add(cafeSignContainer);
-            scroll.Add(signCard);
+            // 4c. Front-Left Exterior Logo Card
+            CreateSignPanel(
+                scroll,
+                "FRONT-LEFT EXTERIOR LOGO",
+                "Show Front-Left Exterior Logo",
+                "showFrontLeftSign", "frontLeftSignLine1", "frontLeftSignLine2", "frontLeftSignScale", "frontLeftSignLetterSpacing",
+                out frontLeftSignToggle, out frontLeftSignContainer, out frontLeftLine1Field, out frontLeftLine2Field, out frontLeftScaleSlider, out frontLeftSpacingSlider);
 
             // 5. Furniture & Tables Card
             var furnitureCard = CreateCard("RESPONSIVE FURNITURE");
@@ -538,6 +551,13 @@ namespace ModularCafe.Editor
                 signLine2Field.SetValueWithoutNotify(targetBuilder.CafeSignLine2 ?? "");
                 signScaleSlider.SetValueWithoutNotify(targetBuilder.CafeSignScale);
                 signSpacingSlider.SetValueWithoutNotify(targetBuilder.CafeSignLetterSpacing);
+
+                frontLeftSignToggle.SetValueWithoutNotify(targetBuilder.ShowFrontLeftSign);
+                frontLeftSignContainer.style.display = targetBuilder.ShowFrontLeftSign ? DisplayStyle.Flex : DisplayStyle.None;
+                frontLeftLine1Field.SetValueWithoutNotify(targetBuilder.FrontLeftSignLine1 ?? "");
+                frontLeftLine2Field.SetValueWithoutNotify(targetBuilder.FrontLeftSignLine2 ?? "");
+                frontLeftScaleSlider.SetValueWithoutNotify(targetBuilder.FrontLeftSignScale);
+                frontLeftSpacingSlider.SetValueWithoutNotify(targetBuilder.FrontLeftSignLetterSpacing);
                 outsideFenceToggle.SetValueWithoutNotify(targetBuilder.GenerateOutsideFence);
 
                 outsideSizeContainer.style.display = targetBuilder.GenerateOutsideFence ? DisplayStyle.Flex : DisplayStyle.None;
@@ -575,6 +595,7 @@ namespace ModularCafe.Editor
                 catBackStorageToggle.SetValueWithoutNotify(targetBuilder.ShowBackStorage);
 
                 // Stats pills
+                UpdateDayNightButtonText();
                 statFootprint.text = $"Inside: {targetBuilder.Width}m × {targetBuilder.Length}m";
                 statTables.text = $"Tables: {targetBuilder.InsideTableCount} In / {targetBuilder.OutsideTableCount} Out";
                 statWalls.text = $"Panels: B{targetBuilder.BackPanelCount} F{targetBuilder.FrontPanelCount} L{targetBuilder.LeftPanelCount} R{targetBuilder.RightPanelCount}";
@@ -875,6 +896,55 @@ namespace ModularCafe.Editor
             return toggle;
         }
 
+        private void CreateSignPanel(
+            VisualElement parent,
+            string cardTitle,
+            string toggleLabel,
+            string showPropName,
+            string line1PropName,
+            string line2PropName,
+            string scalePropName,
+            string spacingPropName,
+            out Toggle toggle,
+            out VisualElement container,
+            out TextField line1Field,
+            out TextField line2Field,
+            out Slider scaleSlider,
+            out Slider spacingSlider)
+        {
+            var card = CreateCard(cardTitle);
+            toggle = new Toggle(toggleLabel);
+            toggle.style.marginBottom = 6;
+            toggle.RegisterValueChangedCallback(evt =>
+            {
+                if (isRefreshing || targetBuilder == null) return;
+                Undo.RegisterFullObjectHierarchyUndo(targetBuilder.gameObject, $"Toggle {cardTitle}");
+                serializedBuilder.Update();
+                serializedBuilder.FindProperty(showPropName).boolValue = evt.newValue;
+                serializedBuilder.ApplyModifiedProperties();
+                targetBuilder.RebuildCafeSignOnly();
+                EditorUtility.SetDirty(targetBuilder.gameObject);
+                RefreshFromTarget();
+            });
+            card.Add(toggle);
+
+            container = new VisualElement();
+            line1Field = new TextField("Line 1");
+            line1Field.style.marginBottom = 4;
+            line1Field.RegisterValueChangedCallback(evt => ApplySignStringProp(line1PropName, evt.newValue));
+            container.Add(line1Field);
+
+            line2Field = new TextField("Line 2");
+            line2Field.style.marginBottom = 6;
+            line2Field.RegisterValueChangedCallback(evt => ApplySignStringProp(line2PropName, evt.newValue));
+            container.Add(line2Field);
+
+            scaleSlider = AddFloatSlider(container, "Sign Scale", 0.4f, 1.5f, val => ApplySignFloatProp(scalePropName, val));
+            spacingSlider = AddFloatSlider(container, "Letter Spacing", 0.0f, 0.12f, val => ApplySignFloatProp(spacingPropName, val));
+            card.Add(container);
+            parent.Add(card);
+        }
+
         private void ApplySignStringProp(string propName, string val)
         {
             if (isRefreshing || targetBuilder == null || serializedBuilder == null) return;
@@ -884,6 +954,15 @@ namespace ModularCafe.Editor
             serializedBuilder.ApplyModifiedProperties();
             targetBuilder.RebuildCafeSignOnly();
             EditorUtility.SetDirty(targetBuilder.gameObject);
+        }
+
+        // DEVELOPER ONLY - Remove before Asset Store release
+        private void UpdateDayNightButtonText()
+        {
+            if (devDayNightBtn == null) return;
+            devDayNightBtn.text = ModularCafeBuilderEditor.IsNightMode()
+                ? "☀ Day [DEV ONLY]"
+                : "🌙 Night [DEV ONLY]";
         }
 
         private void AddCategorySubheader(VisualElement parent, string title)
