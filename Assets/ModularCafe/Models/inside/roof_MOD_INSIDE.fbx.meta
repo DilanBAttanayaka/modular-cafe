@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_roof
+    second: {fileID: 2100000, guid: e3385c68a3db136419ea15efaecb6505, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_wood_dark.001
     second: {fileID: 2100000, guid: 18c53d0584287c94ba18d3a4d927f61d, type: 2}
   materials:
