@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_wall_light
+    second: {fileID: 2100000, guid: 94e1180319887f345a8106a13eee38c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_window_glass
     second: {fileID: 2100000, guid: 1a72fa7f79ead284aa66220ac4e8f73b, type: 2}
   - first:
