@@ -119,82 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &218917006
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1221364711600121041, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_Name
-      value: ModularCafe_10x8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1893750188935343804, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_Name
-      value: portafilter
-      objectReference: {fileID: 0}
-    - target: {fileID: 2299931046420152849, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_Name
-      value: Back_door
-      objectReference: {fileID: 0}
-    - target: {fileID: 7895938767499331880, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_Name
-      value: portafilter
-      objectReference: {fileID: 0}
-    - target: {fileID: 8188404303266214526, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_Name
-      value: Gauge_pointer
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8509906724731119077, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2299931046420152849, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 448370208}
-  m_SourcePrefab: {fileID: 100100000, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
 --- !u!1 &326253696
 GameObject:
   m_ObjectHideFlags: 0
@@ -524,26 +448,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &448370204 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2299931046420152849, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
-  m_PrefabInstance: {fileID: 218917006}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &448370208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 448370204}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe8ad04218224e344b8d0c42256882c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.DoorInteractable
-  openAngle: 90
-  speed: 120
-  isOpen: 0
 --- !u!1 &531832843
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,6 +807,86 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &977981250
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6329272833871186177, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7659680308404035577, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Name
+      value: ModularCafe_10x8
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8278183507463169052, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 977981252}
+  m_SourcePrefab: {fileID: 100100000, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+--- !u!1 &977981251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8278183507463169052, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 977981250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &977981252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977981251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8ad04218224e344b8d0c42256882c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.DoorInteractable
+  openAngle: 90
+  speed: 120
+  isOpen: 0
 --- !u!1 &1118978148
 GameObject:
   m_ObjectHideFlags: 0
@@ -1091,4 +1075,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1118978149}
   - {fileID: 643516803}
-  - {fileID: 218917006}
+  - {fileID: 977981250}
