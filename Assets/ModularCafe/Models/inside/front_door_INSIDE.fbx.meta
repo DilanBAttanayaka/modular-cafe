@@ -7,6 +7,31 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_Material.002
+    second: {fileID: 2100000, guid: 29cdc01e8d8aed047b8f6d2b22dce532, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Material.006
+    second: {fileID: 2100000, guid: 13e0c41b7f453654e8d5ccca03dd8e6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_dark
+    second: {fileID: 2100000, guid: 2b71a37b8e1427f44b8a7ea6db0871bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_light
+    second: {fileID: 2100000, guid: 39bcc701f4654774291ce6425ed4ddd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wood_Stand
+    second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_Material.001
     second: {fileID: 2100000, guid: 0c76ddeada88343498ac0c9b4d378ea8, type: 2}
   - first:

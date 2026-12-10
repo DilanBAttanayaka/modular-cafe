@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_Material.001
+    second: {fileID: 2100000, guid: 0c76ddeada88343498ac0c9b4d378ea8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_dark_green
     second: {fileID: 2100000, guid: f50f5a521762f934688b3f5a44d7546b, type: 2}
   - first:

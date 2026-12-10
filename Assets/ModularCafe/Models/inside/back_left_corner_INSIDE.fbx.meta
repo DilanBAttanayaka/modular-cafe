@@ -7,6 +7,151 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Amber.001
+    second: {fileID: 2100000, guid: 8a81657b52a193b42b799a0e25016f14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Amber.003
+    second: {fileID: 2100000, guid: 8a81657b52a193b42b799a0e25016f14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_ArtAtlas.003
+    second: {fileID: 2100000, guid: 4e432ce398927644398db02fbc092efe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_ArtAtlas.004
+    second: {fileID: 2100000, guid: 4e432ce398927644398db02fbc092efe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Bronze.003
+    second: {fileID: 2100000, guid: eb5c4c357a648d443be517ffb86d06a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Bulb.003
+    second: {fileID: 2100000, guid: 814b433c96dfa6d4090209c46b2b387f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Cream.001
+    second: {fileID: 2100000, guid: 1db9b0059803c5e4da367ce193829c41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Cream.003
+    second: {fileID: 2100000, guid: 1db9b0059803c5e4da367ce193829c41, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Dark.001
+    second: {fileID: 2100000, guid: efdb2d7c16000a548ad589d9f1b10f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Dark.003
+    second: {fileID: 2100000, guid: efdb2d7c16000a548ad589d9f1b10f28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Gold.003
+    second: {fileID: 2100000, guid: 171f57161ccddd849865b22716676b75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafDark.001
+    second: {fileID: 2100000, guid: bb920dc431e14284fa432a12e66e94a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafDark.003
+    second: {fileID: 2100000, guid: bb920dc431e14284fa432a12e66e94a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafLight.001
+    second: {fileID: 2100000, guid: acc5039ec44333643aafed36f3febbf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafLight.003
+    second: {fileID: 2100000, guid: acc5039ec44333643aafed36f3febbf6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafMid.001
+    second: {fileID: 2100000, guid: adc007af82f11294eaba6aaf4799ad9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafMid.003
+    second: {fileID: 2100000, guid: adc007af82f11294eaba6aaf4799ad9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafVar.001
+    second: {fileID: 2100000, guid: a421e8ba218506a429c6db4cd2fce079, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_LeafVar.003
+    second: {fileID: 2100000, guid: a421e8ba218506a429c6db4cd2fce079, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Olive.001
+    second: {fileID: 2100000, guid: cbb7e795e58be9045989f52b4a2a5cd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Olive.003
+    second: {fileID: 2100000, guid: cbb7e795e58be9045989f52b4a2a5cd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Rope.001
+    second: {fileID: 2100000, guid: 4ac7f24022ccfe647aceb0bdb6ea4b24, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Rope.003
+    second: {fileID: 2100000, guid: 4ac7f24022ccfe647aceb0bdb6ea4b24, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Soil.001
+    second: {fileID: 2100000, guid: 71ef18f28d3896a4d831c391a1f9849e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Soil.003
+    second: {fileID: 2100000, guid: 71ef18f28d3896a4d831c391a1f9849e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_TanBoard.001
+    second: {fileID: 2100000, guid: bdc0691af6894e340bf78d4d5d7e2a01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_TanBoard.003
+    second: {fileID: 2100000, guid: bdc0691af6894e340bf78d4d5d7e2a01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Wood.003
+    second: {fileID: 2100000, guid: c3665d80a72b42e4aa9acabd1f9f698b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Wall_Wood.006
+    second: {fileID: 2100000, guid: c3665d80a72b42e4aa9acabd1f9f698b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_Material.007
     second: {fileID: 2100000, guid: c96e1f1d687f28940902bbc3d9bc41ba, type: 2}
   - first:
