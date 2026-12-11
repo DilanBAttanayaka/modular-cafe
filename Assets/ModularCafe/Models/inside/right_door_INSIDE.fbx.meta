@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_Material.001
+    second: {fileID: 2100000, guid: 0c76ddeada88343498ac0c9b4d378ea8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_Material.002
     second: {fileID: 2100000, guid: 29cdc01e8d8aed047b8f6d2b22dce532, type: 2}
   - first:
@@ -27,23 +32,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Mat_wood_dark
-    second: {fileID: 2100000, guid: 2b71a37b8e1427f44b8a7ea6db0871bb, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_wood_light
-    second: {fileID: 2100000, guid: 39bcc701f4654774291ce6425ed4ddd1, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: Mat_Wood_Stand
     second: {fileID: 2100000, guid: 055d91d08811cdd4295a04a2d2125542, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Material.001
-    second: {fileID: 2100000, guid: 0c76ddeada88343498ac0c9b4d378ea8, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -67,8 +57,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Mat_wood_dark
+    second: {fileID: 2100000, guid: 2b71a37b8e1427f44b8a7ea6db0871bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Mat_wood_dark.001
     second: {fileID: 2100000, guid: 18c53d0584287c94ba18d3a4d927f61d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_wood_light
+    second: {fileID: 2100000, guid: 39bcc701f4654774291ce6425ed4ddd1, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -110,7 +110,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 1
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1

@@ -119,11 +119,40 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &44910161 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2861773084717232398, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &80063059 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5293914239001756903, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
   m_PrefabInstance: {fileID: 786853433}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &167793148 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3751566395728311425, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &167793150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 167793148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fc4e507e9c19e0428c449c39f0608a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.PosInteractable
+  receipt: {fileID: 44910161}
+  dropOffset: {x: 0, y: 0, z: 0.06}
+  dropRotation: {x: 75, y: 0, z: 0}
+  dropDuration: 0.45
+  maxDroppedReceipts: 5
+  printStartOffset: {x: 0, y: -0.08, z: 0}
+  printDuration: 0.5
 --- !u!114 &217500212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -668,6 +697,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 249362935103229245, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 890815143918515828, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.995
+      objectReference: {fileID: 0}
+    - target: {fileID: 2042116650718994510, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.745
+      objectReference: {fileID: 0}
+    - target: {fileID: 2310033035156852100, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.736
+      objectReference: {fileID: 0}
     - target: {fileID: 2520449184681487606, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       propertyPath: m_Name
       value: ModularCafe_10x8
@@ -712,9 +757,77 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2861773084717232398, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0009
+      objectReference: {fileID: 0}
+    - target: {fileID: 3646637072772844906, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Name
+      value: Receipt_machine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773585784268704482, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928952452879501496, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928952452879501496, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Intensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4928952452879501496, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5370152348054959789, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.633
+      objectReference: {fileID: 0}
+    - target: {fileID: 6586239553854419474, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6586239553854419474, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Intensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6586239553854419474, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 6731641814671441632, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       propertyPath: m_Name
       value: Back_door
+      objectReference: {fileID: 0}
+    - target: {fileID: 6966112811815288293, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.754
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913930871796275623, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8212898760225042950, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8212898760225042950, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8878990178668653295, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8878990178668653295, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Intensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8878990178668653295, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -735,6 +848,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 951626204779825530, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1203683096}
+    - targetCorrespondingSourceObject: {fileID: 3751566395728311425, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 167793150}
     - targetCorrespondingSourceObject: {fileID: 588763916547733670, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       insertIndex: -1
       addedObject: {fileID: 786853453}
@@ -756,6 +872,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7529972051806207779, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1837253431}
+    - targetCorrespondingSourceObject: {fileID: 3536997539968835594, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1802096448}
+    - targetCorrespondingSourceObject: {fileID: 4469461432918178775, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2097413441}
     - targetCorrespondingSourceObject: {fileID: 5159267448740003778, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1388105983}
@@ -978,7 +1100,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -1281,6 +1403,11 @@ MonoBehaviour:
   openAngle: 90
   speed: 120
   isOpen: 0
+--- !u!4 &1236471943 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7913930871796275623, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1311969098 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1564386346101550881, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
@@ -1357,6 +1484,11 @@ MonoBehaviour:
   openAngle: -90
   speed: 120
   isOpen: 0
+--- !u!4 &1394494650 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3773585784268704482, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1463055264 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6504533311456726169, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
@@ -1378,6 +1510,11 @@ MonoBehaviour:
   speed: 1.2
   otherDoor: {fileID: 868592563}
   isOpen: 0
+--- !u!4 &1526387991 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 249362935103229245, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1577458914 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2951921529576754288, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
@@ -1404,6 +1541,34 @@ MonoBehaviour:
   speed: 1.2
   otherDoor: {fileID: 1203683096}
   isOpen: 0
+--- !u!4 &1687497803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 890815143918515828, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1802096446 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3536997539968835594, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1802096448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802096446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfda156db73ac5d469a93769052a9e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.AutoSlidingDoor
+  leftDoor: {fileID: 1687497803}
+  rightDoor: {fileID: 1526387991}
+  leftOpenOffset: {x: -0.875, y: 0, z: 0}
+  rightOpenOffset: {x: 0.875, y: 0, z: 0}
+  triggerDistance: 2.5
+  speed: 2
 --- !u!114 &1837253431
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1448,6 +1613,29 @@ MonoBehaviour:
   gaugeAngle: 45
   gaugeOscillateAngle: 8
   gaugeOscillateSpeed: 18
+--- !u!1 &2097413439 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4469461432918178775, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2097413441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097413439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfda156db73ac5d469a93769052a9e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.AutoSlidingDoor
+  leftDoor: {fileID: 1236471943}
+  rightDoor: {fileID: 1394494650}
+  leftOpenOffset: {x: 0, y: 0, z: -0.89}
+  rightOpenOffset: {x: 0, y: 0, z: 0.89}
+  triggerDistance: 2.5
+  speed: 2
 --- !u!114 &2120177430
 MonoBehaviour:
   m_ObjectHideFlags: 0
