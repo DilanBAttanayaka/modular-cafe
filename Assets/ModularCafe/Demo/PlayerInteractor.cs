@@ -29,8 +29,10 @@ namespace ModularCafe.Demo
             foreach (var h in hits)
             {
                 if (h.transform.IsChildOf(transform) || h.distance >= best) continue;
+                var inter = h.collider.GetComponentInParent<Interactable>();
+                if (!inter && h.collider.GetComponentInChildren<Interactable>()) continue;
                 best = h.distance;
-                current = h.collider.GetComponentInParent<Interactable>();
+                current = inter;
             }
             bool pressed = (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) ||
                            (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame);
