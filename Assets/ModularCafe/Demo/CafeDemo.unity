@@ -119,6 +119,40 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &80063059 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5293914239001756903, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &217500212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb46f5522acd30d4f9d52c493bbdcea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.CoffeeMachineInteractable
+  portafilter: {fileID: 1577458914}
+  mug: {fileID: 736200445}
+  gaugePointer: {fileID: 786853444}
+  detachOffset: {x: 0, y: -0.05, z: 0}
+  pullOffset: {x: 0, y: 0, z: 0.12}
+  pullRotation: {x: 25, y: 0, z: 0}
+  stepDuration: 0.35
+  portafilterStayDuration: 1
+  mugUnderPortafilterPos: {x: -0.105, y: 0.2, z: 0.1}
+  mugUnderPortafilterRot: {x: 180, y: 0, z: 0}
+  mugClearanceZ: 0.3
+  mugMoveDuration: 1.8
+  stayDuration: 2.5
+  gaugeAxis: {x: 0, y: 0, z: 1}
+  gaugeAngle: 45
+  gaugeOscillateAngle: 8
+  gaugeOscillateSpeed: 18
 --- !u!1 &326253696
 GameObject:
   m_ObjectHideFlags: 0
@@ -621,6 +655,11 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!4 &736200445 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1771552504994822962, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &786853433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -673,11 +712,179 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6731641814671441632, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      propertyPath: m_Name
+      value: Back_door
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6731641814671441632, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1210210714}
+    - targetCorrespondingSourceObject: {fileID: 6504533311456726169, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1463055268}
+    - targetCorrespondingSourceObject: {fileID: 4109188976153947495, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 868592563}
+    - targetCorrespondingSourceObject: {fileID: 6446224606468369594, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1577592490}
+    - targetCorrespondingSourceObject: {fileID: 951626204779825530, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1203683096}
+    - targetCorrespondingSourceObject: {fileID: 588763916547733670, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 786853453}
+    - targetCorrespondingSourceObject: {fileID: 5787493486903782677, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 786853452}
+    - targetCorrespondingSourceObject: {fileID: 1927189888153020086, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 217500212}
+    - targetCorrespondingSourceObject: {fileID: 1359420383849370597, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1938994314}
+    - targetCorrespondingSourceObject: {fileID: 927950230572806514, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1385532295}
+    - targetCorrespondingSourceObject: {fileID: 2915360152436158241, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2120177430}
+    - targetCorrespondingSourceObject: {fileID: 7529972051806207779, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1837253431}
+    - targetCorrespondingSourceObject: {fileID: 5159267448740003778, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1388105983}
   m_SourcePrefab: {fileID: 100100000, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+--- !u!1 &786853434 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7529972051806207779, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853435 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7882360302391662974, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853436 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5683125625499449768, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853437 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2915360152436158241, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853438 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1803999305159497045, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853439 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4330066064865701257, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &786853440 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 723355175120076789, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853441 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 927950230572806514, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853442 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4443000528144744633, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853443 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1359420383849370597, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853444 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 877208113221068366, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853445 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1927189888153020086, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &786853446 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1252957362571801932, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853447 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2532139023481609043, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853448 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8871576855224008219, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853449 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5787493486903782677, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &786853450 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1004594361049629607, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &786853451 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 588763916547733670, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &786853452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c70c35fd793734e4db88f1ef418e968e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.BlenderInteractable
+  lid: {fileID: 786853447}
+  blades: {fileID: 786853448}
+  ledRenderer: {fileID: 786853446}
+  ledMaterialIndex: 4
+  bounceHeight: 0.08
+  lidDuration: 0.65
+  bladeSpeed: 1440
+  spinDuration: 2.5
+--- !u!114 &786853453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ce2fad114fe3e48a80a64d560debaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.KettleInteractable
+  lid: {fileID: 786853450}
+  bounceHeight: 0.08
+  duration: 0.65
 --- !u!1 &825477987
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +1071,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &868592559 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4109188976153947495, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &868592563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868592559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f705209c01b7be4698b74b8fde33176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.SlidingDoorInteractable
+  slideOffset: {x: -0.35, y: 0, z: 0}
+  speed: 1.2
+  otherDoor: {fileID: 1463055268}
+  isOpen: 0
 --- !u!1 &1118978148
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,6 +1240,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1119358913}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1203683092 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 951626204779825530, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1203683096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203683092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f705209c01b7be4698b74b8fde33176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.SlidingDoorInteractable
+  slideOffset: {x: -0.35, y: 0, z: 0}
+  speed: 1.2
+  otherDoor: {fileID: 1577592490}
+  isOpen: 0
+--- !u!1 &1210210710 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6731641814671441632, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1210210714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210210710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8ad04218224e344b8d0c42256882c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.DoorInteractable
+  openAngle: 90
+  speed: 120
+  isOpen: 0
+--- !u!4 &1311969098 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1564386346101550881, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1371197815
 GameObject:
   m_ObjectHideFlags: 0
@@ -1043,6 +1317,155 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1118978149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1385532295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c70c35fd793734e4db88f1ef418e968e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.BlenderInteractable
+  lid: {fileID: 786853438}
+  blades: {fileID: 786853439}
+  ledRenderer: {fileID: 786853440}
+  ledMaterialIndex: 7
+  bounceHeight: 0.08
+  lidDuration: 0.65
+  bladeSpeed: 1440
+  spinDuration: 2.5
+--- !u!1 &1388105979 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5159267448740003778, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1388105983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388105979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8ad04218224e344b8d0c42256882c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.DoorInteractable
+  openAngle: -90
+  speed: 120
+  isOpen: 0
+--- !u!1 &1463055264 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6504533311456726169, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1463055268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1463055264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f705209c01b7be4698b74b8fde33176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.SlidingDoorInteractable
+  slideOffset: {x: 0.35, y: 0, z: 0}
+  speed: 1.2
+  otherDoor: {fileID: 868592563}
+  isOpen: 0
+--- !u!4 &1577458914 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2951921529576754288, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1577592486 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6446224606468369594, guid: 65450b9b0c0896942b742cad0255e033, type: 3}
+  m_PrefabInstance: {fileID: 786853433}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1577592490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577592486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f705209c01b7be4698b74b8fde33176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.SlidingDoorInteractable
+  slideOffset: {x: 0.35, y: 0, z: 0}
+  speed: 1.2
+  otherDoor: {fileID: 1203683096}
+  isOpen: 0
+--- !u!114 &1837253431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8ad04218224e344b8d0c42256882c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.DoorInteractable
+  openAngle: -90
+  speed: 120
+  isOpen: 0
+--- !u!114 &1938994314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb46f5522acd30d4f9d52c493bbdcea5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.CoffeeMachineInteractable
+  portafilter: {fileID: 80063059}
+  mug: {fileID: 1311969098}
+  gaugePointer: {fileID: 786853442}
+  detachOffset: {x: 0, y: -0.05, z: 0}
+  pullOffset: {x: 0, y: 0, z: 0.12}
+  pullRotation: {x: 25, y: 0, z: 0}
+  stepDuration: 0.35
+  portafilterStayDuration: 3
+  mugUnderPortafilterPos: {x: -0.105, y: 0.2, z: 0.1}
+  mugUnderPortafilterRot: {x: 180, y: 0, z: 0}
+  mugClearanceZ: 0.3
+  mugMoveDuration: 1.8
+  stayDuration: 1
+  gaugeAxis: {x: 0, y: 0, z: 1}
+  gaugeAngle: 45
+  gaugeOscillateAngle: 8
+  gaugeOscillateSpeed: 18
+--- !u!114 &2120177430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 786853437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6241fe1ee1580014fbdc8d7afdbf6cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModularCafe.Demo.BrewMachineInteractable
+  lid: {fileID: 786853436}
+  coffee: {fileID: 786853435}
+  bounceHeight: 0.08
+  lidDuration: 0.65
+  fillDuration: 2
+  stayDuration: 1.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
